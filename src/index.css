@@ -1,7 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&family=Poppins:wght@400;600;700&family=Playfair+Display:wght@400;600;700&family=Inter:wght@400;500;600;700;800&family=Dancing+Script:wght@400;600;700&family=Cabin+Sketch:wght@400;700&display=swap');
-
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body { font-family: 'DM Sans', sans-serif; background: #FFF8EE; color: #1A0E00; overflow-x: hidden; }
 
 :root {
@@ -17,6 +15,65 @@ body { font-family: 'DM Sans', sans-serif; background: #FFF8EE; color: #1A0E00; 
   --white: #FFFFFF;
   --text-muted: #7A5C3A;
   --border: rgba(240,117,0,0.2);
+}
+
+:where(a, button, input, select, textarea, [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 3px solid rgba(240, 117, 0, 0.55);
+  outline-offset: 3px;
+}
+
+.nn-skipLink {
+  position: absolute;
+  left: 12px;
+  top: 10px;
+  z-index: 2500;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(240, 117, 0, 0.25);
+  color: var(--dark);
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  text-decoration: none;
+  transform: translateY(-140%);
+  transition: transform 180ms ease;
+}
+
+.nn-skipLink:focus {
+  transform: translateY(0);
+}
+
+.nn-input {
+  width: 100%;
+  background: rgba(240,117,0,0.04);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 18px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  color: var(--dark);
+  outline: none;
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.nn-input::placeholder {
+  color: rgba(26,14,0,0.35);
+}
+
+.nn-input:focus {
+  background: rgba(240,117,0,0.06);
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px rgba(240,117,0,0.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
 }
 
 .nn-navbar {
