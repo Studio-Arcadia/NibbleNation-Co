@@ -1,5 +1,5 @@
 import { motion, useAnimation } from 'framer-motion'
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import {
   IoBagHandleOutline,
   IoCallOutline,
@@ -12,6 +12,8 @@ import {
   IoTimeOutline,
 } from 'react-icons/io5'
 
+import useMediaQuery from '../hooks/useMediaQuery.js'
+
 const revealProps = (delay = 0) => ({
   initial: { opacity: 0, y: 48 },
   whileInView: { opacity: 1, y: 0 },
@@ -19,44 +21,18 @@ const revealProps = (delay = 0) => ({
   transition: { duration: 0.7, delay },
 })
 
-function useWindowWidth() {
-  const [width, setWidth] = useState(() => (typeof window === 'undefined' ? 1200 : window.innerWidth))
-
-  useEffect(() => {
-    const onResize = () => setWidth(window.innerWidth)
-    window.addEventListener('resize', onResize)
-    return () => window.removeEventListener('resize', onResize)
-  }, [])
-
-  return width
-}
-
 export default function Contact() {
-  const width = useWindowWidth()
-  const showHeroDecor = width >= 900
+  const isLgUp = useMediaQuery('(min-width: 900px)')
+  const showHeroDecor = isLgUp
   const submitControls = useAnimation()
 
   const [submitted, setSubmitted] = useState(false)
-  const [focusedField, setFocusedField] = useState(null)
 
   const [name, setName] = useState('')
   const [handle, setHandle] = useState('')
   const [room, setRoom] = useState('')
   const [order, setOrder] = useState('Mix — surprise me!')
   const [notes, setNotes] = useState('')
-
-  const fieldStyle = (isFocused) => ({
-    width: '100%',
-    background: isFocused ? 'rgba(240,117,0,0.06)' : 'rgba(240,117,0,0.04)',
-    border: `1.5px solid ${isFocused ? 'var(--orange)' : 'var(--border)'}`,
-    borderRadius: 12,
-    padding: '14px 18px',
-    fontFamily: "'DM Sans', sans-serif",
-    fontSize: 15,
-    color: 'var(--dark)',
-    outline: 'none',
-    transition: 'border-color 0.2s ease, background 0.2s ease',
-  })
 
   const orderOptions = useMemo(
     () => [
@@ -121,7 +97,7 @@ export default function Contact() {
           position: 'relative',
           overflow: 'hidden',
           background: 'linear-gradient(135deg, #1A0E00 0%, #7B3F00 60%, #C47A00 100%)',
-          padding: '160px 6vw 80px',
+          padding: 'clamp(120px, 18vh, 160px) 6vw 80px',
         }}
       >
         <div style={{ maxWidth: 1080, margin: '0 auto', position: 'relative', zIndex: 1 }}>
@@ -146,7 +122,7 @@ export default function Contact() {
               style={{
                 margin: 0,
                 fontFamily: "'Bebas Neue', sans-serif",
-                fontSize: 'clamp(64px, 10vw, 120px)',
+                fontSize: 'clamp(54px, 10vw, 120px)',
                 lineHeight: 0.85,
                 color: 'white',
                 letterSpacing: 1,
@@ -246,8 +222,8 @@ export default function Contact() {
             maxWidth: 1080,
             margin: '0 auto',
             display: 'grid',
-            gridTemplateColumns: width >= 900 ? '1fr 1.2fr' : '1fr',
-            gap: width >= 900 ? 80 : 44,
+            gridTemplateColumns: isLgUp ? '1fr 1.2fr' : '1fr',
+            gap: isLgUp ? 80 : 44,
             alignItems: 'start',
           }}
         >
@@ -475,93 +451,107 @@ export default function Contact() {
                 onSubmit={onSubmit}
                 style={{ display: 'flex', flexDirection: 'column', gap: 18 }}
               >
-                <div style={{ display: 'grid', gridTemplateColumns: width >= 900 ? '1fr 1fr' : '1fr', gap: 16 }}>
+                <div style={{ display: 'grid', gridTemplateColumns: isLgUp ? '1fr 1fr' : '1fr', gap: 16 }}>
                   <div>
-                    <div
+                    <label
+                      htmlFor="contact-name"
                       style={{
                         fontFamily: "'DM Sans', sans-serif",
                         fontSize: 12,
                         fontWeight: 700,
                         color: 'var(--dark)',
                         marginBottom: 8,
+                        display: 'block',
                       }}
                     >
                       Your Name
-                    </div>
+                    </label>
                     <input
+                      id="contact-name"
+                      name="name"
+                      type="text"
+                      autoComplete="name"
                       required
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      onFocus={() => setFocusedField('name')}
-                      onBlur={() => setFocusedField((f) => (f === 'name' ? null : f))}
                       placeholder="e.g. Ama Asante"
-                      style={fieldStyle(focusedField === 'name')}
+                      className="nn-input"
                     />
                   </div>
                   <div>
-                    <div
+                    <label
+                      htmlFor="contact-handle"
                       style={{
                         fontFamily: "'DM Sans', sans-serif",
                         fontSize: 12,
                         fontWeight: 700,
                         color: 'var(--dark)',
                         marginBottom: 8,
+                        display: 'block',
                       }}
                     >
                       Phone / Snapchat
-                    </div>
+                    </label>
                     <input
+                      id="contact-handle"
+                      name="handle"
+                      type="text"
+                      autoComplete="tel"
                       required
                       value={handle}
                       onChange={(e) => setHandle(e.target.value)}
-                      onFocus={() => setFocusedField('handle')}
-                      onBlur={() => setFocusedField((f) => (f === 'handle' ? null : f))}
                       placeholder="0XX XXX XXXX or @snap"
-                      style={fieldStyle(focusedField === 'handle')}
+                      className="nn-input"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <div
+                  <label
+                    htmlFor="contact-room"
                     style={{
                       fontFamily: "'DM Sans', sans-serif",
                       fontSize: 12,
                       fontWeight: 700,
                       color: 'var(--dark)',
                       marginBottom: 8,
+                      display: 'block',
                     }}
                   >
                     Room &amp; Block
-                  </div>
+                  </label>
                   <input
+                    id="contact-room"
+                    name="room"
+                    type="text"
+                    autoComplete="off"
                     value={room}
                     onChange={(e) => setRoom(e.target.value)}
-                    onFocus={() => setFocusedField('room')}
-                    onBlur={() => setFocusedField((f) => (f === 'room' ? null : f))}
                     placeholder="e.g. Pentagon Hostel, Room 204"
-                    style={fieldStyle(focusedField === 'room')}
+                    className="nn-input"
                   />
                 </div>
 
                 <div>
-                  <div
+                  <label
+                    htmlFor="contact-order"
                     style={{
                       fontFamily: "'DM Sans', sans-serif",
                       fontSize: 12,
                       fontWeight: 700,
                       color: 'var(--dark)',
                       marginBottom: 8,
+                      display: 'block',
                     }}
                   >
                     What are you ordering?
-                  </div>
+                  </label>
                   <select
+                    id="contact-order"
+                    name="order"
                     value={order}
                     onChange={(e) => setOrder(e.target.value)}
-                    onFocus={() => setFocusedField('order')}
-                    onBlur={() => setFocusedField((f) => (f === 'order' ? null : f))}
-                    style={fieldStyle(focusedField === 'order')}
+                    className="nn-input"
                   >
                     {orderOptions.map((opt) => (
                       <option key={opt} value={opt}>
@@ -572,25 +562,28 @@ export default function Contact() {
                 </div>
 
                 <div>
-                  <div
+                  <label
+                    htmlFor="contact-notes"
                     style={{
                       fontFamily: "'DM Sans', sans-serif",
                       fontSize: 12,
                       fontWeight: 700,
                       color: 'var(--dark)',
                       marginBottom: 8,
+                      display: 'block',
                     }}
                   >
                     Message / Special Notes
-                  </div>
+                  </label>
                   <textarea
+                    id="contact-notes"
+                    name="notes"
                     rows={4}
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
-                    onFocus={() => setFocusedField('notes')}
-                    onBlur={() => setFocusedField((f) => (f === 'notes' ? null : f))}
                     placeholder="Extra ginger? Extra crispy? Let us know!"
-                    style={{ ...fieldStyle(focusedField === 'notes'), resize: 'vertical' }}
+                    className="nn-input"
+                    style={{ resize: 'vertical' }}
                   />
                 </div>
 
