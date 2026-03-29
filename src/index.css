@@ -1,0 +1,601 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&family=Poppins:wght@400;600;700&family=Playfair+Display:wght@400;600;700&family=Inter:wght@400;500;600;700;800&family=Dancing+Script:wght@400;600;700&family=Cabin+Sketch:wght@400;700&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'DM Sans', sans-serif; background: #FFF8EE; color: #1A0E00; overflow-x: hidden; }
+
+:root {
+  --orange: #F07500;
+  --orange-deep: #C85A00;
+  --orange-light: #FFB347;
+  --yellow: #FFD93D;
+  --yellow-deep: #F0B800;
+  --red: #C0392B;
+  --cream: #FFF8EE;
+  --dark: #1A0E00;
+  --dark2: #2C1800;
+  --white: #FFFFFF;
+  --text-muted: #7A5C3A;
+  --border: rgba(240,117,0,0.2);
+}
+
+.nn-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 1000;
+  padding: 0 6vw;
+  background: rgba(255,248,238,0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(240,117,0,0.10);
+  transition: background 220ms ease, box-shadow 220ms ease, backdrop-filter 220ms ease, border-color 220ms ease;
+}
+
+.nn-navbar.scrolled {
+  background: rgba(255,248,238,0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 2px 32px rgba(240,117,0,0.12);
+  border-bottom-color: rgba(240,117,0,0.14);
+}
+
+.nn-nav-inner {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  min-height: 72px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  column-gap: 16px;
+}
+
+.nn-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  user-select: none;
+}
+
+.nn-brandLogo {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: contain;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  filter: drop-shadow(0 10px 24px rgba(0,0,0,0.12));
+}
+
+.nn-brandName {
+  color: var(--dark);
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 31px;
+  letter-spacing: 0.5px;
+  line-height: 1;
+}
+
+.nn-nav-links {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 8px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.55);
+  border: 1px solid rgba(240,117,0,0.14);
+}
+
+.nn-nav-actions {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nn-link {
+  color: var(--dark);
+  text-decoration: none;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 10px 12px;
+  border-radius: 999px;
+  transition: color 180ms ease, background 180ms ease;
+}
+
+.nn-link:hover {
+  background: rgba(240,117,0,0.10);
+}
+
+.nn-link.active {
+  color: var(--orange-deep);
+}
+
+.nn-linkLabel {
+  position: relative;
+  display: inline-block;
+}
+
+.nn-linkLabel::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 220ms ease;
+}
+
+.nn-link:hover .nn-linkLabel::after,
+.nn-link.active .nn-linkLabel::after {
+  transform: scaleX(1);
+}
+
+.nn-orderBtn {
+  position: relative;
+  border: none;
+  cursor: pointer;
+  border-radius: 999px;
+  background: var(--orange);
+  color: var(--white);
+  padding: 10px 18px;
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.2px;
+  box-shadow: 0 14px 34px rgba(240,117,0,0.22);
+  transition: background 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+.nn-cartBadge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--orange);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 10px;
+  line-height: 1;
+  pointer-events: none;
+  border: 2px solid var(--cream);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.12);
+}
+
+.nn-orderBtn:hover {
+  background: var(--orange-deep);
+  transform: translateY(-1px) scale(1.02);
+  box-shadow: 0 18px 44px rgba(240,117,0,0.28);
+}
+
+.nn-hamburger {
+  display: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  border: 1px solid rgba(240,117,0,0.18);
+  background: rgba(255,255,255,0.5);
+  cursor: pointer;
+  padding: 0;
+  transition: background 180ms ease, transform 180ms ease, border-color 180ms ease;
+}
+
+.nn-hamburger:hover {
+  background: rgba(255,255,255,0.75);
+  transform: translateY(-1px);
+  border-color: rgba(240,117,0,0.26);
+}
+
+.nn-hamburgerBars {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.nn-hamburgerBars span {
+  width: 24px;
+  height: 2px;
+  background: var(--dark2);
+  display: block;
+  border-radius: 999px;
+}
+
+@media (max-width: 900px) {
+  .nn-navbar {
+    padding: 0 5vw;
+  }
+
+  .nn-nav-inner {
+    min-height: 64px;
+    column-gap: 12px;
+  }
+
+  .nn-brandLogo {
+    width: 60px;
+    height: 60px;
+  }
+
+  .nn-brandName {
+    font-size: 22px;
+  }
+
+  .nn-nav-links {
+    display: none;
+  }
+
+  .nn-orderBtn {
+    padding: 9px 14px;
+    font-size: 13px;
+    box-shadow: 0 12px 30px rgba(240,117,0,0.22);
+  }
+
+  .nn-hamburger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+.nn-mobileBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1500;
+  background: rgba(26,14,0,0.35);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 90px 6vw 24px;
+}
+
+.nn-mobilePanel {
+  width: 100%;
+  max-width: 520px;
+  background: var(--cream);
+  border-radius: 24px;
+  border: 1px solid var(--border);
+  box-shadow: 0 30px 90px rgba(0,0,0,0.35);
+  padding: 18px 18px 16px;
+}
+
+.nn-mobileTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.nn-mobileBrand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nn-mobileBrandLogo {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: contain;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  filter: drop-shadow(0 10px 24px rgba(0,0,0,0.12));
+}
+
+.nn-mobileBrandName {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 23px;
+  color: var(--dark);
+  letter-spacing: 0.5px;
+  line-height: 1;
+}
+
+.nn-mobileClose {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid rgba(0,0,0,0.08);
+  background: rgba(0,0,0,0.06);
+  cursor: pointer;
+  color: var(--dark);
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  transition: background 180ms ease;
+}
+
+.nn-mobileClose:hover {
+  background: rgba(0,0,0,0.10);
+}
+
+.nn-mobileNav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 0 14px;
+}
+
+.nn-mobileLink {
+  display: block;
+  text-decoration: none;
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--dark);
+  padding: 12px 12px;
+  border-radius: 14px;
+  transition: background 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.nn-mobileLink:hover {
+  background: rgba(240,117,0,0.10);
+  color: var(--orange-deep);
+  transform: translateX(2px);
+}
+
+.nn-mobileLink.active {
+  background: rgba(240,117,0,0.14);
+  color: var(--orange-deep);
+}
+
+.nn-mobileOrderBtn {
+  width: 100%;
+  border: none;
+  cursor: pointer;
+  border-radius: 999px;
+  background: var(--orange);
+  color: var(--white);
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  padding: 14px 18px;
+  box-shadow: 0 14px 34px rgba(240,117,0,0.22);
+  transition: background 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+.nn-mobileOrderBtn:hover {
+  background: var(--orange-deep);
+  transform: translateY(-1px);
+  box-shadow: 0 18px 44px rgba(240,117,0,0.28);
+}
+
+.nn-footer {
+  background: #110900;
+  padding: 72px 6vw 32px;
+}
+
+.nn-footer-container {
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.nn-footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 60px;
+  margin-bottom: 56px;
+}
+
+.nn-footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  text-decoration: none;
+}
+
+.nn-footerBrandLogo {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: contain;
+  background: transparent;
+  border: none;
+  padding: 0;
+  filter: drop-shadow(0 10px 24px rgba(0,0,0,0.35));
+}
+
+.nn-footerBrandLogoIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #C0392B;
+  border: 1px solid rgba(255,255,255,0.12);
+  color: var(--white);
+}
+
+.nn-footerBrandName {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 31px;
+  color: var(--white);
+  letter-spacing: 0.5px;
+  line-height: 1;
+}
+
+.nn-footer-mark {
+  width: 44px;
+  height: 44px;
+  background: #C0392B;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+}
+
+.nn-footer-markText {
+  color: var(--white);
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  line-height: 1.05;
+  text-align: center;
+}
+
+.nn-footer-brandName {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 22px;
+  color: var(--white);
+  letter-spacing: 0.2px;
+}
+
+.nn-footer-tagline {
+  margin: 0;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  color: rgba(255,255,255,0.4);
+  line-height: 1.75;
+  max-width: 280px;
+}
+
+.nn-footer-social {
+  margin-top: 24px;
+  display: flex;
+  gap: 10px;
+}
+
+.nn-footer-iconBtn {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  cursor: pointer;
+  color: var(--white);
+  transition: background 0.2s ease;
+}
+
+.nn-footer-iconBtn:hover {
+  background: var(--orange);
+}
+
+.nn-footer-colTitle {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--white);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.nn-footer-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.nn-footer-link {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  color: rgba(255,255,255,0.45);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.nn-footer-link:hover {
+  color: var(--orange);
+}
+
+.nn-footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding-top: 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.nn-footer-bottomText {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  color: rgba(255,255,255,0.3);
+}
+
+.nn-footer-bottomRight {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  color: rgba(255,255,255,0.3);
+}
+
+.nn-footer-pill {
+  background: rgba(240,117,0,0.15);
+  color: rgba(240,117,0,0.8);
+  border-radius: 100px;
+  padding: 4px 12px;
+  margin-left: 12px;
+  font-size: 11px;
+  font-family: 'Syne', sans-serif;
+  font-weight: 600;
+}
+
+.nn-footer-cols {
+  display: contents;
+}
+
+@media (max-width: 768px) {
+  .nn-footer-grid {
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
+
+  .nn-footer-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+
+  .nn-footer-bottom {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .nn-footer-bottomRight {
+    justify-content: center;
+  }
+
+  .nn-footerBrandLogo {
+    width: 62px;
+    height: 62px;
+  }
+
+  .nn-footerBrandName {
+    font-size: 26px;
+  }
+}
