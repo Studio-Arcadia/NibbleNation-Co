@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { useState } from 'react'
+import { memo, useCallback, useEffect, useRef, useState } from 'react'
 import { IoAddOutline, IoBagHandleOutline, IoCallOutline, IoChevronBack, IoChevronForward, IoLogoWhatsapp } from 'react-icons/io5'
 
 import pineFusion from '../assets/hero/pine-fusion.png'
@@ -231,6 +231,8 @@ function LogoWatermark() {
   )
 }
 
+export default memo(Menu)
+
 function MenuItem({ item, accent, side, index, onAddToCart, showToast }) {
   const handleAdd = () => {
     onAddToCart?.(item.name, item.price350 || item.price || 0)
@@ -245,12 +247,9 @@ function MenuItem({ item, accent, side, index, onAddToCart, showToast }) {
       whileHover={{
         scale: 1.02,
       }}
-      onClick={handleAdd}
       style={{
         position: 'relative',
         zIndex: 1,
-        cursor: 'pointer',
-        transition: 'all 0.3s',
       }}
     >
       <div
@@ -280,6 +279,10 @@ function MenuItem({ item, accent, side, index, onAddToCart, showToast }) {
           <img
             src={item.image}
             alt={item.name}
+            draggable={false}
+            loading="lazy"
+            decoding="async"
+            fetchPriority="low"
             style={{
               width: '100%',
               height: '100%',
@@ -598,20 +601,29 @@ function Page({ data, side, pageNumber, onAddToCart, showToast }) {
   )
 }
 
-export default function Menu({ onAddToCart }) {
+function Menu({ onAddToCart }) {
   const [currentSpread, setCurrentSpread] = useState(0)
   const [direction, setDirection] = useState(1)
   const [toast, setToast] = useState(null)
 
-  const showToast = (name) => {
-    setToast(name)
-    setTimeout(() => setToast(null), 2200)
-  }
+  const toastTimerRef = useRef(0)
 
-  const openWhatsApp = () => {
+  const showToast = useCallback((name) => {
+    setToast(name)
+    if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current)
+    toastTimerRef.current = window.setTimeout(() => setToast(null), 2200)
+  }, [])
+
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current)
+    }
+  }, [])
+
+  const openWhatsApp = useCallback(() => {
     const message = encodeURIComponent("Hi Nibble Nation! I'd like to place an order.")
     window.open(`https://wa.me/233502780785?text=${message}`, '_blank', 'noopener,noreferrer')
-  }
+  }, [])
 
   return (
     <main style={{ fontFamily: "'DM Sans', sans-serif" }}>
@@ -620,7 +632,7 @@ export default function Menu({ onAddToCart }) {
           position: 'relative',
           overflow: 'hidden',
           background: 'linear-gradient(135deg, #F07500 0%, #FFB347 100%)',
-          padding: '160px 6vw 72px',
+          padding: 'clamp(120px, 18vh, 160px) 6vw 72px',
         }}
       >
         <div
@@ -680,7 +692,7 @@ export default function Menu({ onAddToCart }) {
                 fontFamily: "'Playfair Display', serif",
                 fontStyle: 'italic',
                 fontWeight: 700,
-                fontSize: 'clamp(64px, 10vw, 120px)',
+                fontSize: 'clamp(54px, 10vw, 120px)',
                 lineHeight: 0.85,
                 color: 'white',
                 letterSpacing: '-0.6px',
@@ -827,7 +839,9 @@ export default function Menu({ onAddToCart }) {
           style={{
             display: 'flex',
             alignItems: 'center',
-            gap: '20px',
+            justifyContent: 'center',
+            flexWrap: 'wrap',
+            gap: 14,
             marginTop: '24px',
             zIndex: 1,
             position: 'relative',
@@ -864,8 +878,11 @@ export default function Menu({ onAddToCart }) {
 
           <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
             {spreads.map((_, i) => (
-              <motion.div
+              <motion.button
                 key={i}
+                type="button"
+                aria-label={`Go to page ${i + 1}`}
+                aria-current={i === currentSpread ? 'page' : undefined}
                 animate={{
                   width: i === currentSpread ? '28px' : '8px',
                   background: i === currentSpread ? '#FFD93D' : 'rgba(255,255,255,0.25)',
@@ -875,6 +892,8 @@ export default function Menu({ onAddToCart }) {
                   borderRadius: '4px',
                   cursor: 'pointer',
                   transition: 'all 0.3s',
+                  border: 'none',
+                  padding: 0,
                 }}
                 onClick={() => {
                   setDirection(i > currentSpread ? 1 : -1)
@@ -921,9 +940,11 @@ export default function Menu({ onAddToCart }) {
             initial={{ opacity: 0, y: 20, scale: 0.9 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10, scale: 0.95 }}
+            role="status"
+            aria-live="polite"
             style={{
               position: 'fixed',
-              bottom: '32px',
+              bottom: 'clamp(16px, 3vh, 32px)',
               left: '50%',
               transform: 'translateX(-50%)',
               background: '#1A0E00',
@@ -931,14 +952,19 @@ export default function Menu({ onAddToCart }) {
               fontFamily: "'Syne', sans-serif",
               fontWeight: 600,
               fontSize: '14px',
-              padding: '12px 24px',
-              borderRadius: '100px',
+              lineHeight: 1.4,
+              padding: '12px 18px',
+              borderRadius: 18,
               display: 'flex',
               alignItems: 'center',
               gap: '10px',
+              flexWrap: 'wrap',
+              justifyContent: 'center',
               boxShadow: '0 8px 32px rgba(0,0,0,0.3)',
               zIndex: 9999,
-              whiteSpace: 'nowrap',
+              maxWidth: 'calc(100vw - 24px)',
+              textAlign: 'center',
+              whiteSpace: 'normal',
             }}
           >
             <IoBagHandleOutline size={18} color="#FFD93D" />
