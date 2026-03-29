@@ -1,14 +1,53 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { useLayoutEffect, useState } from 'react'
+import { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { IoAddOutline, IoCallOutline, IoCloseOutline, IoLogoWhatsapp, IoRemoveOutline } from 'react-icons/io5'
 import { HashRouter, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 
 import Footer from './components/Footer.jsx'
 import Navbar from './components/Navbar.jsx'
-import About from './pages/About.jsx'
-import Contact from './pages/Contact.jsx'
+import useBodyScrollLock from './hooks/useBodyScrollLock.js'
+import useFocusTrap from './hooks/useFocusTrap.js'
 import Home from './pages/Home.jsx'
-import Menu from './pages/Menu.jsx'
+
+const About = lazy(() => import('./pages/About.jsx'))
+const Contact = lazy(() => import('./pages/Contact.jsx'))
+const Menu = lazy(() => import('./pages/Menu.jsx'))
+
+const RouteFallback = () => (
+  <div
+    role="status"
+    aria-busy="true"
+    style={{
+      padding: '140px 6vw 80px',
+      maxWidth: 1080,
+      margin: '0 auto',
+      fontFamily: "'DM Sans', sans-serif",
+      color: 'var(--text-muted)',
+    }}
+  >
+    Loading…
+  </div>
+)
+
+const ROUTE_META = {
+  '/': {
+    title: 'Nibble Nation | Fresh Juices & Crispy Treats',
+    description:
+      'Fresh handcrafted juices and crispy treats at the University of Ghana (Pentagon Hostel). Order via WhatsApp for quick campus delivery.',
+  },
+  '/about': {
+    title: 'About | Nibble Nation',
+    description: 'Our story — a student-run venture bringing fresh juices and crispy treats to campus.',
+  },
+  '/menu': {
+    title: 'Menu | Nibble Nation',
+    description: 'Explore our juices, treats, and specials — crafted fresh and packed with bold flavours.',
+  },
+  '/contact': {
+    title: 'Contact | Nibble Nation',
+    description: 'Call, WhatsApp, or send a message to place an order or ask a question.',
+  },
+}
 
 const PageWrapper = ({ children }) => (
   <motion.div
@@ -22,6 +61,10 @@ const PageWrapper = ({ children }) => (
 )
 
 function CartModal({ open, onClose, cart, total, onChangeQty }) {
+  const modalRef = useRef(null)
+  useBodyScrollLock(open)
+  useFocusTrap(open, modalRef, { onEscape: onClose })
+
   const cartCount = Object.values(cart).reduce((sum, i) => sum + i.qty, 0)
   const entries = Object.entries(cart)
 
@@ -66,6 +109,11 @@ function CartModal({ open, onClose, cart, total, onChangeQty }) {
             exit={{ scale: 0.88, y: 32, opacity: 0 }}
             transition={{ type: 'spring', stiffness: 280, damping: 22 }}
             onClick={(e) => e.stopPropagation()}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Your order"
+            tabIndex={-1}
+            ref={modalRef}
             style={{
               background: 'var(--cream)',
               borderRadius: 28,
@@ -402,7 +450,9 @@ function AnimatedRoutes({ addToCart, openCart }) {
           path="/about"
           element={
             <PageWrapper>
-              <About />
+              <Suspense fallback={<RouteFallback />}>
+                <About />
+              </Suspense>
             </PageWrapper>
           }
         />
@@ -410,7 +460,9 @@ function AnimatedRoutes({ addToCart, openCart }) {
           path="/menu"
           element={
             <PageWrapper>
-              <Menu onAddToCart={addToCart} />
+              <Suspense fallback={<RouteFallback />}>
+                <Menu onAddToCart={addToCart} />
+              </Suspense>
             </PageWrapper>
           }
         />
@@ -418,7 +470,9 @@ function AnimatedRoutes({ addToCart, openCart }) {
           path="/contact"
           element={
             <PageWrapper>
-              <Contact />
+              <Suspense fallback={<RouteFallback />}>
+                <Contact />
+              </Suspense>
             </PageWrapper>
           }
         />
@@ -433,7 +487,30 @@ function ScrollToTop() {
   useLayoutEffect(() => {
     if (typeof window === 'undefined') return
     if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual'
-    window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
+
+    const root = document.documentElement
+    const previousScrollBehavior = root.style.scrollBehavior
+    root.style.scrollBehavior = 'auto'
+    try {
+      window.scrollTo(0, 0)
+    } finally {
+      root.style.scrollBehavior = previousScrollBehavior
+    }
+    document.getElementById('main-content')?.focus?.({ preventScroll: true })
+  }, [location.pathname])
+
+  return null
+}
+
+function RouteMeta() {
+  const location = useLocation()
+
+  useEffect(() => {
+    const meta = ROUTE_META[location.pathname] ?? ROUTE_META['/']
+    if (meta?.title) document.title = meta.title
+
+    const desc = document.querySelector('meta[name="description"]')
+    if (desc && meta?.description) desc.setAttribute('content', meta.description)
   }, [location.pathname])
 
   return null
@@ -443,15 +520,18 @@ export default function App() {
   const [cart, setCart] = useState({})
   const [cartOpen, setCartOpen] = useState(false)
 
-  const addToCart = (name, price) => {
+  const openCart = useCallback(() => setCartOpen(true), [])
+  const closeCart = useCallback(() => setCartOpen(false), [])
+
+  const addToCart = useCallback((name, price) => {
     setCart((prev) => ({
       ...prev,
       [name]: prev[name] ? { ...prev[name], qty: prev[name].qty + 1 } : { price, qty: 1 },
     }))
-    setCartOpen(true)
-  }
+    openCart()
+  }, [openCart])
 
-  const changeQty = (name, delta) => {
+  const changeQty = useCallback((name, delta) => {
     setCart((prev) => {
       const updated = { ...prev }
       if (!updated[name]) return updated
@@ -459,25 +539,36 @@ export default function App() {
       if (updated[name].qty <= 0) delete updated[name]
       return updated
     })
-  }
+  }, [])
 
-  const cartTotal = Object.values(cart).reduce((sum, i) => sum + i.price * i.qty, 0)
-  const cartCount = Object.values(cart).reduce((sum, i) => sum + i.qty, 0)
+  const { cartTotal, cartCount } = useMemo(() => {
+    let total = 0
+    let count = 0
+    for (const item of Object.values(cart)) {
+      total += item.price * item.qty
+      count += item.qty
+    }
+    return { cartTotal: total, cartCount: count }
+  }, [cart])
 
   return (
     <HashRouter>
       <ScrollToTop />
-      <Navbar onOrderClick={() => setCartOpen(true)} cartCount={cartCount} />
+      <RouteMeta />
+      <a className="nn-skipLink" href="#main-content">
+        Skip to content
+      </a>
+      <Navbar onOrderClick={openCart} cartCount={cartCount} />
 
-      <main style={{ paddingTop: 0 }}>
-        <AnimatedRoutes addToCart={addToCart} openCart={() => setCartOpen(true)} />
-      </main>
+      <div id="main-content" tabIndex={-1} style={{ paddingTop: 0 }}>
+        <AnimatedRoutes addToCart={addToCart} openCart={openCart} />
+      </div>
 
       <Footer />
 
       <CartModal
         open={cartOpen}
-        onClose={() => setCartOpen(false)}
+        onClose={closeCart}
         cart={cart}
         total={cartTotal}
         onChangeQty={changeQty}
