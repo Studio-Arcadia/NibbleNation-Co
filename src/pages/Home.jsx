@@ -1,7 +1,9 @@
-import { AnimatePresence, m, motion } from 'framer-motion'
-import { useEffect, useMemo, useState } from 'react'
+import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'framer-motion'
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { IoBagHandleOutline, IoChevronForward } from 'react-icons/io5'
 import { NavLink } from 'react-router-dom'
+
+import useMediaQuery from '../hooks/useMediaQuery.js'
 
 import pineFusion from '../assets/hero/pine-fusion.png'
 import springRolls from '../assets/hero/spring-rolls.png'
@@ -14,7 +16,6 @@ import friedSamosa from '../assets/hero/samosa-frying.png'
 import mango from '../assets/hero/mango.png'
 import uncookedRolls from '../assets/hero/uncooked-rolls.png'
 import mint from '../assets/hero/mint.png'
-
 
 import whyNatural from '../assets/why/natural.png'
 import whyFresh from '../assets/why/fresh.png'
@@ -172,25 +173,29 @@ const revealProps = (delay = 0) => ({
   transition: { duration: 0.7, ease: [0.4, 0, 0.2, 1], delay },
 })
 
-function useWindowWidth() {
-  const [width, setWidth] = useState(() => (typeof window === 'undefined' ? 1200 : window.innerWidth))
+function Home({ onOrderClick }) {
+  const isLgUp = useMediaQuery('(min-width: 900px)')
+  const isMdUp = useMediaQuery('(min-width: 760px)')
+  const isXlUp = useMediaQuery('(min-width: 1100px)')
 
-  useEffect(() => {
-    const onResize = () => setWidth(window.innerWidth)
-    window.addEventListener('resize', onResize)
-    return () => window.removeEventListener('resize', onResize)
-  }, [])
-
-  return width
-}
-
-export default function Home({ onOrderClick }) {
-  const width = useWindowWidth()
-  const showVisuals = width >= 900
+  const showVisuals = isLgUp
   const baseProductScale = 1.8
 
   const [current, setCurrent] = useState(0)
-  const [mousePos, setMousePos] = useState({ x: 0, y: 0 })
+
+  const shouldReduceMotion = useReducedMotion()
+  const heroRef = useRef(null)
+  const rafRef = useRef(0)
+  const pointerClientRef = useRef({ x: 0, y: 0 })
+
+  const pointerX = useMotionValue(0)
+  const pointerY = useMotionValue(0)
+  const pointerXSmooth = useSpring(pointerX, { stiffness: 120, damping: 22 })
+  const pointerYSmooth = useSpring(pointerY, { stiffness: 120, damping: 22 })
+  const tiltY = useTransform(pointerXSmooth, (v) => v * 8)
+  const tiltX = useTransform(pointerYSmooth, (v) => v * -5)
+  const productX = useTransform(pointerXSmooth, (v) => v * -22)
+  const productY = useTransform(pointerYSmooth, (v) => v * -14)
 
   const slide = slides[current]
   const isHeroFocusSlide = slide.id === 1 || slide.id === 3
@@ -252,17 +257,59 @@ export default function Home({ onOrderClick }) {
     )
   }
 
-  const handleMouseMove = (e) => {
-    const rect = e.currentTarget.getBoundingClientRect()
-    const cx = (e.clientX - rect.left) / rect.width - 0.5
-    const cy = (e.clientY - rect.top) / rect.height - 0.5
-    setMousePos({ x: cx, y: cy })
-  }
+  const updatePointer = useCallback(() => {
+    rafRef.current = 0
+    const el = heroRef.current
+    if (!el) return
+
+    const rect = el.getBoundingClientRect()
+    if (!rect.width || !rect.height) return
+
+    const cx = (pointerClientRef.current.x - rect.left) / rect.width - 0.5
+    const cy = (pointerClientRef.current.y - rect.top) / rect.height - 0.5
+
+    pointerX.set(cx)
+    pointerY.set(cy)
+  }, [pointerX, pointerY])
+
+  const resetPointer = useCallback(() => {
+    pointerX.set(0)
+    pointerY.set(0)
+  }, [pointerX, pointerY])
+
+  const handlePointerMove = useCallback(
+    (e) => {
+      if (!showVisuals || shouldReduceMotion) return
+      pointerClientRef.current.x = e.clientX
+      pointerClientRef.current.y = e.clientY
+      if (rafRef.current) return
+      rafRef.current = window.requestAnimationFrame(updatePointer)
+    },
+    [showVisuals, shouldReduceMotion, updatePointer],
+  )
+
+  const handlePointerLeave = useCallback(() => {
+    resetPointer()
+    if (rafRef.current) {
+      window.cancelAnimationFrame(rafRef.current)
+      rafRef.current = 0
+    }
+  }, [resetPointer])
+
+  useEffect(() => {
+    if (!showVisuals || shouldReduceMotion) resetPointer()
+  }, [resetPointer, shouldReduceMotion, showVisuals])
+
+  useEffect(() => {
+    return () => {
+      if (rafRef.current) window.cancelAnimationFrame(rafRef.current)
+    }
+  }, [])
 
   useEffect(() => {
     const id = window.setInterval(() => {
       setCurrent((c) => (c + 1) % slides.length)
-    }, 2000)
+    }, 4500)
     return () => window.clearInterval(id)
   }, [])
 
@@ -287,10 +334,11 @@ export default function Home({ onOrderClick }) {
   return (
     <>
       <section
-      onMouseMove={handleMouseMove}
-      onMouseLeave={() => setMousePos({ x: 0, y: 0 })}
-      style={{ height: '100vh', position: 'relative', overflow: 'hidden' }}
-    >
+        ref={heroRef}
+        onPointerMove={handlePointerMove}
+        onPointerLeave={handlePointerLeave}
+        style={{ minHeight: '100vh', height: '100dvh', position: 'relative', overflow: 'hidden' }}
+      >
       <AnimatePresence>
         <motion.div
           key={current}
@@ -302,18 +350,21 @@ export default function Home({ onOrderClick }) {
         />
       </AnimatePresence>
 
-      <div
-        style={{
-          position: 'absolute',
-          inset: 0,
-          zIndex: 0,
-          pointerEvents: 'none',
-          transform: `rotateY(${mousePos.x * 8}deg) rotateX(${mousePos.y * -5}deg)`,
-          transformStyle: 'preserve-3d',
-          perspective: 1000,
-          transition: 'transform 140ms ease',
-        }}
-      >
+      {showVisuals && (
+        <motion.div
+          aria-hidden="true"
+          style={{
+            position: 'absolute',
+            inset: 0,
+            zIndex: 0,
+            pointerEvents: 'none',
+            transformStyle: 'preserve-3d',
+            perspective: 1000,
+            rotateY: shouldReduceMotion ? 0 : tiltY,
+            rotateX: shouldReduceMotion ? 0 : tiltX,
+            willChange: 'transform',
+          }}
+        >
         <motion.div
           key={`${current}-blob1`}
           initial={{ opacity: 0, x: -20 }}
@@ -344,6 +395,9 @@ export default function Home({ onOrderClick }) {
               src={slide.blob1}
               alt=""
               draggable={false}
+              loading="lazy"
+              decoding="async"
+              fetchPriority="low"
               style={{
                 width: '92%',
                 height: '92%',
@@ -385,6 +439,9 @@ export default function Home({ onOrderClick }) {
               src={slide.blob2}
               alt=""
               draggable={false}
+              loading="lazy"
+              decoding="async"
+              fetchPriority="low"
               style={{
                 width: '92%',
                 height: '92%',
@@ -396,7 +453,8 @@ export default function Home({ onOrderClick }) {
             />
           )}
         </motion.div>
-      </div>
+        </motion.div>
+      )}
 
       <div
         style={{
@@ -624,6 +682,9 @@ export default function Home({ onOrderClick }) {
                 src={slide.image}
                 alt={slide.title.join(' ')}
                 draggable={false}
+                loading="eager"
+                decoding="async"
+                fetchPriority="high"
                 onError={(e) => {
                   const img = e.currentTarget
                   img.style.display = 'none'
@@ -641,13 +702,12 @@ export default function Home({ onOrderClick }) {
                   userSelect: 'none',
                   WebkitUserDrag: 'none',
                   transformOrigin: 'center bottom',
+                  x: shouldReduceMotion ? 0 : productX,
+                  y: shouldReduceMotion ? 0 : productY,
+                  willChange: 'transform',
                 }}
                 initial={{ scale: productScale }}
-                animate={{
-                  x: mousePos.x * -22,
-                  y: mousePos.y * -14,
-                  scale: productScale,
-                }}
+                animate={{ scale: productScale }}
                 transition={{ type: 'spring', stiffness: 80, damping: 20 }}
               />
 
@@ -744,7 +804,7 @@ export default function Home({ onOrderClick }) {
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: width >= 900 ? 'repeat(3, 1fr)' : '1fr',
+            gridTemplateColumns: isLgUp ? 'repeat(3, 1fr)' : '1fr',
             gap: 32,
           }}
         >
@@ -779,6 +839,9 @@ export default function Home({ onOrderClick }) {
                   src={item.image}
                   alt=""
                   draggable={false}
+                  loading="lazy"
+                  decoding="async"
+                  fetchPriority="low"
                   onError={(e) => {
                     const img = e.currentTarget
                     img.style.display = 'none'
@@ -902,7 +965,7 @@ export default function Home({ onOrderClick }) {
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: width >= 1100 ? 'repeat(4, minmax(0, 1fr))' : width >= 760 ? 'repeat(2, 1fr)' : '1fr',
+            gridTemplateColumns: isXlUp ? 'repeat(4, minmax(0, 1fr))' : isMdUp ? 'repeat(2, 1fr)' : '1fr',
             gap: 22,
           }}
         >
@@ -949,6 +1012,9 @@ export default function Home({ onOrderClick }) {
                   src={item.image}
                   alt={item.name}
                   draggable={false}
+                  loading="lazy"
+                  decoding="async"
+                  fetchPriority="low"
                   onError={(e) => {
                     const img = e.currentTarget
                     img.style.display = 'none'
@@ -1084,3 +1150,5 @@ export default function Home({ onOrderClick }) {
     </>
   )
 }
+
+export default memo(Home)
