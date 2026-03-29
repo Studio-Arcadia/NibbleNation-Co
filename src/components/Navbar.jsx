@@ -1,7 +1,10 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { IoBagHandleOutline, IoCloseOutline } from 'react-icons/io5'
 import { NavLink, useLocation } from 'react-router-dom'
+
+import useBodyScrollLock from '../hooks/useBodyScrollLock.js'
+import useFocusTrap from '../hooks/useFocusTrap.js'
 
 const navItems = [
   { label: 'Home', to: '/', end: true },
@@ -14,6 +17,8 @@ export default function Navbar({ onOrderClick, cartCount = 0 }) {
   const location = useLocation()
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
+  const mobilePanelRef = useRef(null)
+  const hamburgerRef = useRef(null)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 60)
@@ -27,31 +32,26 @@ export default function Navbar({ onOrderClick, cartCount = 0 }) {
     setMobileOpen(false)
   }, [location.pathname])
 
+  const closeMobileMenu = useCallback(() => setMobileOpen(false), [])
+
+  useBodyScrollLock(mobileOpen)
+  useFocusTrap(mobileOpen, mobilePanelRef, { onEscape: closeMobileMenu })
+
   useEffect(() => {
     if (!mobileOpen) return
 
-    const previousOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-
-    const onKeyDown = (e) => {
-      if (e.key === 'Escape') setMobileOpen(false)
-    }
-
     const onResize = () => {
-      if (window.innerWidth > 900) setMobileOpen(false)
+      if (window.innerWidth > 900) closeMobileMenu()
     }
 
-    window.addEventListener('keydown', onKeyDown)
     window.addEventListener('resize', onResize)
     return () => {
-      document.body.style.overflow = previousOverflow
-      window.removeEventListener('keydown', onKeyDown)
       window.removeEventListener('resize', onResize)
     }
-  }, [mobileOpen])
+  }, [closeMobileMenu, mobileOpen])
 
   const handleOrderClick = () => {
-    setMobileOpen(false)
+    closeMobileMenu()
     onOrderClick?.()
   }
 
@@ -60,7 +60,7 @@ export default function Navbar({ onOrderClick, cartCount = 0 }) {
       <header className={`nn-navbar${scrolled ? ' scrolled' : ''}`}>
         <div className="nn-nav-inner">
           <NavLink to="/" end className="nn-brand" onClick={() => setMobileOpen(false)} aria-label="Nibble Nation Home">
-            <img className="nn-brandLogo" src="/logo.png" alt="Nibble Nation" />
+            <img className="nn-brandLogo" src="/logo.png" alt="Nibble Nation" width="72" height="72" decoding="async" />
             <span className="nn-brandName">Nibble Nation</span>
           </NavLink>
 
@@ -152,7 +152,9 @@ export default function Navbar({ onOrderClick, cartCount = 0 }) {
               className="nn-hamburger"
               aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={mobileOpen}
+              aria-controls="nn-mobile-menu"
               whileTap={{ scale: 0.96 }}
+              ref={hamburgerRef}
               onClick={() => setMobileOpen((open) => !open)}
             >
               <span className="nn-hamburgerBars" aria-hidden="true">
@@ -177,6 +179,12 @@ export default function Navbar({ onOrderClick, cartCount = 0 }) {
           >
             <motion.div
               className="nn-mobilePanel"
+              id="nn-mobile-menu"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Menu"
+              tabIndex={-1}
+              ref={mobilePanelRef}
               initial={{ opacity: 0, y: -12, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -12, scale: 0.98 }}
@@ -185,7 +193,7 @@ export default function Navbar({ onOrderClick, cartCount = 0 }) {
             >
               <div className="nn-mobileTop">
                 <div className="nn-mobileBrand" aria-label="Nibble Nation">
-                  <img className="nn-mobileBrandLogo" src="/logo.png" alt="" aria-hidden="true" />
+                  <img className="nn-mobileBrandLogo" src="/logo.png" alt="" aria-hidden="true" width="42" height="42" decoding="async" />
                   <div className="nn-mobileBrandName">Nibble Nation</div>
                 </div>
 
