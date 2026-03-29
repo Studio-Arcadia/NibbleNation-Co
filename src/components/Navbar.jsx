@@ -1,0 +1,270 @@
+import { AnimatePresence, motion } from 'framer-motion'
+import { useEffect, useState } from 'react'
+import { IoBagHandleOutline, IoCloseOutline } from 'react-icons/io5'
+import { NavLink, useLocation } from 'react-router-dom'
+
+const navItems = [
+  { label: 'Home', to: '/', end: true },
+  { label: 'About', to: '/about' },
+  { label: 'Menu', to: '/menu' },
+  { label: 'Contact', to: '/contact' },
+]
+
+export default function Navbar({ onOrderClick, cartCount = 0 }) {
+  const location = useLocation()
+  const [scrolled, setScrolled] = useState(false)
+  const [mobileOpen, setMobileOpen] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 60)
+
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  useEffect(() => {
+    setMobileOpen(false)
+  }, [location.pathname])
+
+  useEffect(() => {
+    if (!mobileOpen) return
+
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setMobileOpen(false)
+    }
+
+    const onResize = () => {
+      if (window.innerWidth > 900) setMobileOpen(false)
+    }
+
+    window.addEventListener('keydown', onKeyDown)
+    window.addEventListener('resize', onResize)
+    return () => {
+      document.body.style.overflow = previousOverflow
+      window.removeEventListener('keydown', onKeyDown)
+      window.removeEventListener('resize', onResize)
+    }
+  }, [mobileOpen])
+
+  const handleOrderClick = () => {
+    setMobileOpen(false)
+    onOrderClick?.()
+  }
+
+  return (
+    <>
+      <header className={`nn-navbar${scrolled ? ' scrolled' : ''}`}>
+        <div className="nn-nav-inner">
+          <NavLink to="/" end className="nn-brand" onClick={() => setMobileOpen(false)} aria-label="Nibble Nation Home">
+            <img className="nn-brandLogo" src="/logo.png" alt="Nibble Nation" />
+            <span className="nn-brandName">Nibble Nation</span>
+          </NavLink>
+
+          <nav className="nn-nav-links" aria-label="Primary">
+            {navItems.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.end}
+                className={({ isActive }) => `nn-link${isActive ? ' active' : ''}`}
+              >
+                <span className="nn-linkLabel">{item.label}</span>
+              </NavLink>
+            ))}
+          </nav>
+
+          <div className="nn-nav-actions">
+            <motion.button
+              type="button"
+              whileHover={{ scale: 1.04 }}
+              whileTap={{ scale: 0.97 }}
+              onClick={handleOrderClick}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '8px',
+                background: 'var(--orange)',
+                color: 'white',
+                fontFamily: "'Syne', sans-serif",
+                fontWeight: 700,
+                fontSize: '14px',
+                padding: '0 6px 0 18px',
+                borderRadius: '100px',
+                border: 'none',
+                cursor: 'pointer',
+                height: '44px',
+                position: 'relative',
+              }}
+            >
+              Order Now
+              <span
+                style={{
+                  width: '32px',
+                  height: '32px',
+                  borderRadius: '50%',
+                  background: 'var(--orange-deep)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  flexShrink: 0,
+                }}
+              >
+                <IoBagHandleOutline size={16} />
+              </span>
+              <AnimatePresence>
+                {cartCount > 0 ? (
+                  <motion.span
+                    key="nav-cart-badge"
+                    initial={{ scale: 0 }}
+                    animate={{ scale: 1 }}
+                    exit={{ scale: 0 }}
+                    transition={{ type: 'spring', stiffness: 420, damping: 18 }}
+                    style={{
+                      position: 'absolute',
+                      top: '-6px',
+                      right: '-4px',
+                      width: '20px',
+                      height: '20px',
+                      borderRadius: '50%',
+                      background: '#FFD93D',
+                      color: '#1A0E00',
+                      fontFamily: "'Syne', sans-serif",
+                      fontWeight: 800,
+                      fontSize: '10px',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      border: '2px solid white',
+                    }}
+                  >
+                    {cartCount}
+                  </motion.span>
+                ) : null}
+              </AnimatePresence>
+            </motion.button>
+
+            <motion.button
+              type="button"
+              className="nn-hamburger"
+              aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={mobileOpen}
+              whileTap={{ scale: 0.96 }}
+              onClick={() => setMobileOpen((open) => !open)}
+            >
+              <span className="nn-hamburgerBars" aria-hidden="true">
+                <span />
+                <span />
+                <span />
+              </span>
+            </motion.button>
+          </div>
+        </div>
+      </header>
+
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            className="nn-mobileBackdrop"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            onClick={() => setMobileOpen(false)}
+          >
+            <motion.div
+              className="nn-mobilePanel"
+              initial={{ opacity: 0, y: -12, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -12, scale: 0.98 }}
+              transition={{ duration: 0.22, ease: [0.4, 0, 0.2, 1] }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="nn-mobileTop">
+                <div className="nn-mobileBrand" aria-label="Nibble Nation">
+                  <img className="nn-mobileBrandLogo" src="/logo.png" alt="" aria-hidden="true" />
+                  <div className="nn-mobileBrandName">Nibble Nation</div>
+                </div>
+
+                <motion.button
+                  type="button"
+                  className="nn-mobileClose"
+                  aria-label="Close menu"
+                  whileTap={{ scale: 0.96 }}
+                  onClick={() => setMobileOpen(false)}
+                >
+                  <IoCloseOutline size={22} />
+                </motion.button>
+              </div>
+
+              <nav className="nn-mobileNav" aria-label="Mobile navigation">
+                {navItems.map((item, index) => (
+                  <motion.div
+                    key={item.to}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: 10 }}
+                    transition={{ duration: 0.22, delay: 0.04 * index, ease: [0.4, 0, 0.2, 1] }}
+                  >
+                    <NavLink
+                      to={item.to}
+                      end={item.end}
+                      className={({ isActive }) => `nn-mobileLink${isActive ? ' active' : ''}`}
+                      onClick={() => setMobileOpen(false)}
+                    >
+                      {item.label}
+                    </NavLink>
+                  </motion.div>
+                ))}
+              </nav>
+
+              <motion.button
+                type="button"
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
+                onClick={handleOrderClick}
+                style={{
+                  width: '100%',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: '10px',
+                  background: 'var(--orange)',
+                  color: 'white',
+                  fontFamily: "'Syne', sans-serif",
+                  fontWeight: 700,
+                  fontSize: '15px',
+                  padding: '0 8px 0 20px',
+                  borderRadius: '100px',
+                  border: 'none',
+                  cursor: 'pointer',
+                  height: '52px',
+                }}
+              >
+                <span>Order Now</span>
+                <span
+                  style={{
+                    width: '36px',
+                    height: '36px',
+                    borderRadius: '50%',
+                    background: 'var(--orange-deep)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    color: 'white',
+                    flexShrink: 0,
+                  }}
+                >
+                  <IoBagHandleOutline size={18} />
+                </span>
+              </motion.button>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
+  )
+}
