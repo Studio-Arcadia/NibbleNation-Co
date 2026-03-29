@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
-import { useEffect, useState } from 'react'
 import { IoCallOutline, IoRestaurantOutline } from 'react-icons/io5'
+
+import useMediaQuery from '../hooks/useMediaQuery.js'
 
 import aboutHero1 from '../assets/about/hero-1.png'
 import aboutHero2 from '../assets/about/hero-2.png'
@@ -42,23 +43,13 @@ const values = [
   },
 ]
 
-function useWindowWidth() {
-  const [width, setWidth] = useState(() => (typeof window === 'undefined' ? 1200 : window.innerWidth))
-
-  useEffect(() => {
-    const onResize = () => setWidth(window.innerWidth)
-    window.addEventListener('resize', onResize)
-    return () => window.removeEventListener('resize', onResize)
-  }, [])
-
-  return width
-}
-
 export default function About() {
-  const width = useWindowWidth()
-  const originColumns = width >= 900 ? '1.1fr 0.9fr' : '1fr'
-  const statsColumns = width >= 900 ? 'repeat(4, 1fr)' : width >= 560 ? 'repeat(2, 1fr)' : '1fr'
-  const valueColumns = width >= 900 ? 'repeat(3, 1fr)' : '1fr'
+  const isLgUp = useMediaQuery('(min-width: 900px)')
+  const isSmUp = useMediaQuery('(min-width: 560px)')
+
+  const originColumns = isLgUp ? '1.1fr 0.9fr' : '1fr'
+  const statsColumns = isLgUp ? 'repeat(4, 1fr)' : isSmUp ? 'repeat(2, 1fr)' : '1fr'
+  const valueColumns = isLgUp ? 'repeat(3, 1fr)' : '1fr'
 
   return (
     <main>
@@ -68,7 +59,7 @@ export default function About() {
           position: 'relative',
           overflow: 'hidden',
           background: 'linear-gradient(135deg, #E06500 0%, #C07000 100%)',
-          padding: '160px 6vw 80px',
+          padding: 'clamp(120px, 18vh, 160px) 6vw 80px',
         }}
       >
         <div style={{ maxWidth: 1080, margin: '0 auto', position: 'relative', zIndex: 1 }}>
@@ -94,7 +85,7 @@ export default function About() {
                 margin: 0,
                 fontFamily: "'Sketchino', 'Cabin Sketch', cursive",
                 fontWeight: 700,
-                fontSize: 'clamp(60px, 10vw, 130px)',
+                fontSize: 'clamp(52px, 10vw, 130px)',
                 lineHeight: 0.9,
                 letterSpacing: 0.6,
               }}
@@ -140,7 +131,7 @@ export default function About() {
           NN
         </div>
 
-        {width >= 900 && (
+        {isLgUp && (
           <div aria-hidden="true" style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>
             {[
               { src: aboutHero1, top: '18%', right: '6vw', size: 'clamp(150px, 18vw, 220px)', delay: 0.15 },
@@ -170,6 +161,9 @@ export default function About() {
                   src={c.src}
                   alt=""
                   draggable={false}
+                  loading="lazy"
+                  decoding="async"
+                  fetchPriority="low"
                   onError={(e) => {
                     e.currentTarget.style.display = 'none'
                   }}
@@ -196,7 +190,7 @@ export default function About() {
             margin: '0 auto',
             display: 'grid',
             gridTemplateColumns: originColumns,
-            gap: width >= 900 ? 80 : 44,
+            gap: isLgUp ? 80 : 44,
             alignItems: 'center',
           }}
         >
@@ -273,7 +267,7 @@ export default function About() {
             </motion.p>
           </div>
 
-          <div style={{ position: 'relative', justifySelf: width >= 900 ? 'end' : 'start', width: '100%' }}>
+          <div style={{ position: 'relative', justifySelf: isLgUp ? 'end' : 'start', width: '100%' }}>
             <motion.div
               {...revealProps(0.15)}
               style={{
@@ -286,13 +280,16 @@ export default function About() {
                 alignItems: 'center',
                 justifyContent: 'center',
                 maxWidth: 420,
-                marginLeft: width >= 900 ? 'auto' : 0,
+                marginLeft: isLgUp ? 'auto' : 0,
               }}
             >
               <img
                 src={howItStartedImg}
                 alt="How it started"
                 draggable={false}
+                loading="lazy"
+                decoding="async"
+                fetchPriority="low"
                 onError={(e) => {
                   e.currentTarget.style.display = 'none'
                 }}
