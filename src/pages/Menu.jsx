@@ -2,13 +2,8 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { memo, useCallback, useEffect, useRef, useState } from 'react'
 import { IoAddOutline, IoBagHandleOutline, IoCallOutline, IoChevronBack, IoChevronForward, IoLogoWhatsapp } from 'react-icons/io5'
 
-import pineFusion from '../assets/hero/pine-fusion.png'
-import mangoEcstasy from '../assets/hero/mango-ecstasy.png'
-import springRolls from '../assets/hero/spring-rolls.png'
-import samosa from '../assets/hero/samosa.png'
-import sobolo from '../assets/menu/sobolo.png'
-import mashke from '../assets/menu/mashke.png'
-import customOrderImg from '../assets/hero/hero-1.png'
+import OptimizedPicture from '../components/OptimizedPicture.jsx'
+import { menuImages, productImages } from '../assets/imageSources.js'
 
 const menuData = [
   {
@@ -16,7 +11,7 @@ const menuData = [
     category: 'juice',
     name: 'Pine Fusion',
     emoji: '🍍',
-    image: pineFusion,
+    image: productImages.pineFusion,
     desc: 'Pineapple & ginger — zesty, fresh, energising. Our original bestseller.',
     price350: 10,
     price500: 20,
@@ -29,7 +24,7 @@ const menuData = [
     category: 'juice',
     name: 'Mango Ecstasy',
     emoji: '🥭',
-    image: mangoEcstasy,
+    image: productImages.mangoEcstasy,
     desc: 'Ripe mango & ginger — tropical, bold, divine. You will not stop at one.',
     price350: 10,
     price500: 20,
@@ -42,7 +37,7 @@ const menuData = [
     category: 'juice',
     name: 'Pine Mist',
     emoji: '🌿',
-    image: pineFusion,
+    image: productImages.pineFusion,
     desc: 'Pineapple, ginger & mint — refreshing, cool and clean.',
     price350: 10,
     price500: 20,
@@ -55,7 +50,7 @@ const menuData = [
     category: 'special',
     name: 'Floral Elixir',
     emoji: '🌺',
-    image: sobolo,
+    image: menuImages.sobolo,
     desc: 'Sobolo (hibiscus) — deep, floral, slightly tart. A Ghanaian classic.',
     price350: 10,
     price500: null,
@@ -68,7 +63,7 @@ const menuData = [
     category: 'treat',
     name: 'Spring Rolls',
     emoji: '🥟',
-    image: springRolls,
+    image: productImages.springRolls,
     desc: 'Golden, perfectly crispy spring rolls with a savoury filling. Pack of 7 pieces.',
     price: 30,
     isCombo: true,
@@ -81,7 +76,7 @@ const menuData = [
     category: 'treat',
     name: 'Samosa',
     emoji: '🫔',
-    image: samosa,
+    image: productImages.samosa,
     desc: 'Flaky, golden samosas with spiced filling. Crispy on the outside, soft inside. Pack of 6.',
     price: 30,
     isCombo: true,
@@ -94,7 +89,7 @@ const menuData = [
     category: 'special',
     name: 'MashKe',
     emoji: '☕',
-    image: mashke,
+    image: menuImages.mashke,
     desc: "A creamy, warming signature Nibble Nation blend. Ask us about today's flavour.",
     price: null,
     bg: 'linear-gradient(135deg,#FFF8E0,#FFE680)',
@@ -106,7 +101,7 @@ const menuData = [
     category: 'special',
     name: 'Custom Order',
     emoji: '✨',
-    image: customOrderImg,
+    image: menuImages.customOrder,
     desc: "Can't find what you're looking for? Let us create something special just for you.",
     price: null,
     bg: 'linear-gradient(135deg,#F5F5F5,#E0E0E0)',
@@ -276,8 +271,11 @@ function MenuItem({ item, accent, side, index, onAddToCart, showToast }) {
           }}
         />
         {item.image ? (
-          <img
-            src={item.image}
+          <OptimizedPicture
+            avifSrcSet={item.image.avifSrcSet}
+            webpSrcSet={item.image.webpSrcSet}
+            sizes="(min-width: 900px) 420px, 86vw"
+            src={item.image.src}
             alt={item.name}
             draggable={false}
             loading="lazy"
