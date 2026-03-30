@@ -60,7 +60,19 @@ export default function Navbar({ onOrderClick, cartCount = 0 }) {
       <header className={`nn-navbar${scrolled ? ' scrolled' : ''}`}>
         <div className="nn-nav-inner">
           <NavLink to="/" end className="nn-brand" onClick={() => setMobileOpen(false)} aria-label="Nibble Nation Home">
-            <img className="nn-brandLogo" src="/logo.png" alt="Nibble Nation" width="72" height="72" decoding="async" />
+            <picture>
+              <source type="image/avif" srcSet="/logo-72.avif 72w, /logo-144.avif 144w" sizes="72px" />
+              <source type="image/webp" srcSet="/logo-72.webp 72w, /logo-144.webp 144w" sizes="72px" />
+              <img
+                className="nn-brandLogo"
+                src="/logo.png"
+                alt="Nibble Nation"
+                width="72"
+                height="72"
+                decoding="async"
+                fetchPriority="high"
+              />
+            </picture>
             <span className="nn-brandName">Nibble Nation</span>
           </NavLink>
 
@@ -193,7 +205,21 @@ export default function Navbar({ onOrderClick, cartCount = 0 }) {
             >
               <div className="nn-mobileTop">
                 <div className="nn-mobileBrand" aria-label="Nibble Nation">
-                  <img className="nn-mobileBrandLogo" src="/logo.png" alt="" aria-hidden="true" width="42" height="42" decoding="async" />
+                  <picture>
+                    <source type="image/avif" srcSet="/logo-42.avif 42w, /logo-84.avif 84w" sizes="42px" />
+                    <source type="image/webp" srcSet="/logo-42.webp 42w, /logo-84.webp 84w" sizes="42px" />
+                    <img
+                      className="nn-mobileBrandLogo"
+                      src="/logo.png"
+                      alt=""
+                      aria-hidden="true"
+                      width="42"
+                      height="42"
+                      decoding="async"
+                      loading="lazy"
+                      fetchPriority="low"
+                    />
+                  </picture>
                   <div className="nn-mobileBrandName">Nibble Nation</div>
                 </div>
 
