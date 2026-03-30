@@ -1,12 +1,9 @@
 import { motion } from 'framer-motion'
 import { IoCallOutline, IoRestaurantOutline } from 'react-icons/io5'
 
+import OptimizedPicture from '../components/OptimizedPicture.jsx'
 import useMediaQuery from '../hooks/useMediaQuery.js'
-
-import aboutHero1 from '../assets/about/hero-1.png'
-import aboutHero2 from '../assets/about/hero-2.png'
-import aboutHero3 from '../assets/about/hero-3.png'
-import howItStartedImg from '../assets/about/how-it-started.png'
+import { aboutImages, menuImages } from '../assets/imageSources.js'
 
 const revealProps = (delay = 0) => ({
   initial: { opacity: 0, y: 48 },
@@ -134,9 +131,9 @@ export default function About() {
         {isLgUp && (
           <div aria-hidden="true" style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>
             {[
-              { src: aboutHero1, top: '18%', right: '6vw', size: 'clamp(150px, 18vw, 220px)', delay: 0.15 },
-              { src: aboutHero2, top: '46%', right: '16vw', size: 'clamp(120px, 15vw, 190px)', delay: 0.25 },
-              { src: aboutHero3, bottom: '10%', right: '8vw', size: 'clamp(105px, 13vw, 170px)', delay: 0.35 },
+              { image: menuImages.customOrder, top: '18%', right: '6vw', size: 'clamp(150px, 18vw, 220px)', delay: 0.15 },
+              { image: aboutImages.hero2, top: '46%', right: '16vw', size: 'clamp(120px, 15vw, 190px)', delay: 0.25 },
+              { image: aboutImages.hero3, bottom: '10%', right: '8vw', size: 'clamp(105px, 13vw, 170px)', delay: 0.35 },
             ].map((c) => (
               <motion.div
                 key={`about-hero-circle-${c.right}-${c.top ?? c.bottom}`}
@@ -157,8 +154,11 @@ export default function About() {
                   boxShadow: '0 24px 72px rgba(0,0,0,0.22)',
                 }}
               >
-                <img
-                  src={c.src}
+                <OptimizedPicture
+                  avifSrcSet={c.image.avifSrcSet}
+                  webpSrcSet={c.image.webpSrcSet}
+                  sizes="220px"
+                  src={c.image.src}
                   alt=""
                   draggable={false}
                   loading="lazy"
@@ -283,8 +283,11 @@ export default function About() {
                 marginLeft: isLgUp ? 'auto' : 0,
               }}
             >
-              <img
-                src={howItStartedImg}
+              <OptimizedPicture
+                avifSrcSet={aboutImages.howItStarted.avifSrcSet}
+                webpSrcSet={aboutImages.howItStarted.webpSrcSet}
+                sizes="(min-width: 900px) 420px, 86vw"
+                src={aboutImages.howItStarted.src}
                 alt="How it started"
                 draggable={false}
                 loading="lazy"
