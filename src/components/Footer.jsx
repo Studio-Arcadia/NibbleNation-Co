@@ -30,17 +30,21 @@ export default function Footer() {
           <div className="nn-footer-grid">
             <div className="nn-footer-brand">
               <NavLink to="/" end className="nn-footer-logo">
-                <img
-                  className="nn-footerBrandLogo"
-                  src="/logo.png"
-                  alt="Nibble Nation"
-                  draggable={false}
-                  width="72"
-                  height="72"
-                  loading="lazy"
-                  decoding="async"
-                  fetchPriority="low"
-                />
+                <picture>
+                  <source type="image/avif" srcSet="/logo-72.avif 72w, /logo-144.avif 144w" sizes="72px" />
+                  <source type="image/webp" srcSet="/logo-72.webp 72w, /logo-144.webp 144w" sizes="72px" />
+                  <img
+                    className="nn-footerBrandLogo"
+                    src="/logo.png"
+                    alt="Nibble Nation"
+                    draggable={false}
+                    width="72"
+                    height="72"
+                    loading="lazy"
+                    decoding="async"
+                    fetchPriority="low"
+                  />
+                </picture>
                 <span className="nn-footerBrandName">Nibble Nation</span>
               </NavLink>
 
