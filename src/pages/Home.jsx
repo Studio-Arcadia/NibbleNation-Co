@@ -3,23 +3,9 @@ import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { IoBagHandleOutline, IoChevronForward } from 'react-icons/io5'
 import { NavLink } from 'react-router-dom'
 
+import OptimizedPicture from '../components/OptimizedPicture.jsx'
 import useMediaQuery from '../hooks/useMediaQuery.js'
-
-import pineFusion from '../assets/hero/pine-fusion.png'
-import springRolls from '../assets/hero/spring-rolls.png'
-import mangoEcstasy from '../assets/hero/mango-ecstasy.png'
-import samosa from '../assets/hero/samosa.png'
-import ginger from '../assets/hero/ginger.png'
-import pineapple from '../assets/hero/pineapple.png'
-import mincedMeat from '../assets/hero/minced-meat.png'
-import friedSamosa from '../assets/hero/samosa-frying.png'
-import mango from '../assets/hero/mango.png'
-import uncookedRolls from '../assets/hero/uncooked-rolls.png'
-import mint from '../assets/hero/mint.png'
-
-import whyNatural from '../assets/why/natural.png'
-import whyFresh from '../assets/why/fresh.png'
-import whyDelivery from '../assets/why/delivery.png'
+import { blobImages, productImages, whyImages } from '../assets/imageSources.js'
 
 
 const slides = [
@@ -30,11 +16,11 @@ const slides = [
     subtitle:
       'Pineapple and ginger blended to perfection. Fresh, zesty, and naturally energizing, made every morning just for you.',
     price: '350ml — ₵10  |  500ml — ₵20',
-    image: pineFusion,
+    image: productImages.pineFusion,
     fallbackEmoji: '🥤',
     bg: 'linear-gradient(135deg, #E06500 0%, #FF9500 60%, #FFB347 100%)',
-    blob1: pineapple,
-    blob2: ginger,
+    blob1: blobImages.pineapple,
+    blob2: blobImages.ginger,
   },
   {
     id: 2,
@@ -43,11 +29,11 @@ const slides = [
     subtitle:
       'Golden, crispy spring rolls filled with rich, savory goodness. Comes in a pack of 7, perfect for a quick bite anytime.',
     price: 'Pack of 7 — ₵30 (with Samosa)',
-    image: springRolls,
+    image: productImages.springRolls,
     fallbackEmoji: '🥟',
     bg: 'linear-gradient(135deg, #9B2D00 0%, #D94F00 50%, #FF7A3D 100%)',
-    blob1: mincedMeat,
-    blob2: uncookedRolls,
+    blob1: blobImages.mincedMeat,
+    blob2: blobImages.uncookedRolls,
   },
   {
     id: 3,
@@ -56,11 +42,11 @@ const slides = [
     subtitle:
       'Ripe mango meets fresh ginger in the most luxurious tropical juice blend. Pure ecstasy in a bottle.',
     price: '350ml — ₵10  |  500ml — ₵20',
-    image: mangoEcstasy,
+    image: productImages.mangoEcstasy,
     fallbackEmoji: '🥭',
     bg: 'linear-gradient(135deg, #C07000 0%, #F0A000 55%, #FFD93D 100%)',
-    blob1: mango,
-    blob2: mint,
+    blob1: blobImages.mango,
+    blob2: blobImages.mint,
   },
   {
     id: 4,
@@ -69,38 +55,13 @@ const slides = [
     subtitle:
       'Flaky, golden samosas with a perfectly spiced filling. Comes in a pack of 6, a true UG campus favorite.',
     price: 'Pack of 6 — ₵30 (with Spring Rolls)',
-    image: samosa,
+    image: productImages.samosa,
     fallbackEmoji: '🫔',
     bg: 'linear-gradient(135deg, #2E1A00 0%, #7B3F00 50%, #C47A00 100%)',
-    blob1: friedSamosa,
-    blob2: mincedMeat,
+    blob1: blobImages.friedSamosa,
+    blob2: blobImages.mincedMeat,
   },
 ]
-
-const blobLooksLikeColorOrGradient = (v) =>
-  v.startsWith('#') || v.startsWith('rgb') || v.startsWith('hsl') || v.includes('gradient(') || v.startsWith('url(')
-
-const blobIsImage = (value) => {
-  if (!value || typeof value !== 'string') return false
-  const v = value.trim()
-  if (!v) return false
-  return !blobLooksLikeColorOrGradient(v)
-}
-
-const blobFillStyle = (value) => {
-  if (!value || typeof value !== 'string') return { background: 'transparent' }
-  const v = value.trim()
-  if (!v) return { background: 'transparent' }
-
-  if (blobLooksLikeColorOrGradient(v)) return { background: v }
-
-  return {
-    backgroundImage: `url(${v})`,
-    backgroundRepeat: 'no-repeat',
-    backgroundPosition: 'center',
-    backgroundSize: 'contain',
-  }
-}
 
 const marqueeItems = [
   'Pine Fusion',
@@ -116,19 +77,19 @@ const marqueeItems = [
 
 const whyItems = [
   {
-    image: whyNatural,
+    image: whyImages.natural,
     emoji: '🌿',
     title: '100% Natural',
     desc: 'No preservatives, no shortcuts. Just real fruit, freshly blended every morning.',
   },
   {
-    image: whyFresh,
+    image: whyImages.fresh,
     emoji: '⚡',
     title: 'Made Fresh Daily',
     desc: 'Every batch prepared on-site at Pent Block A so you always get peak freshness.',
   },
   {
-    image: whyDelivery,
+    image: whyImages.delivery,
     emoji: '🚀',
     title: 'Campus Delivery',
     desc: 'Order via WhatsApp or call and we bring it straight to your door at Pentagon.',
@@ -137,28 +98,28 @@ const whyItems = [
 
 const menuPreviewItems = [
   {
-    image: pineFusion,
+    image: productImages.pineFusion,
     fallbackEmoji: '🍍',
     name: 'Pine Fusion',
     price: '₵10 / ₵20',
     grad: 'linear-gradient(135deg,#FFF3CD,#FFD93D)',
   },
   {
-    image: mangoEcstasy,
+    image: productImages.mangoEcstasy,
     fallbackEmoji: '🥭',
     name: 'Mango Ecstasy',
     price: '₵10 / ₵20',
     grad: 'linear-gradient(135deg,#FFF0CC,#FFB347)',
   },
   {
-    image: springRolls,
+    image: productImages.springRolls,
     fallbackEmoji: '🥟',
     name: 'Spring Rolls',
     price: '₵30 combo',
     grad: 'linear-gradient(135deg,#FFF0E0,#FFB870)',
   },
   {
-    image: samosa,
+    image: productImages.samosa,
     fallbackEmoji: '🫔',
     name: 'Samosa',
     price: '₵30 combo',
@@ -203,8 +164,6 @@ function Home({ onOrderClick }) {
   const blobScale = 0.75
   const blob1Size = (isHeroFocusSlide ? 240 : 200) * blobScale
   const blob2Size = (isHeroFocusSlide ? 180 : 150) * blobScale
-  const blob1IsImg = blobIsImage(slide.blob1)
-  const blob2IsImg = blobIsImage(slide.blob2)
 
   const priceParts = slide.price.split('|').map((p) => p.trim()).filter(Boolean)
   const renderPricePart = (part) => {
@@ -368,7 +327,7 @@ function Home({ onOrderClick }) {
         <motion.div
           key={`${current}-blob1`}
           initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: blob1IsImg ? 0.85 : 0.35, x: 0 }}
+          animate={{ opacity: 0.85, x: 0 }}
           transition={{ duration: 0.8 }}
           style={{
             position: 'absolute',
@@ -377,42 +336,42 @@ function Home({ onOrderClick }) {
             top: '5%',
             right: '22%',
             borderRadius: '50%',
-            filter: blob1IsImg ? 'none' : 'blur(70px)',
-            boxShadow: blob1IsImg ? '0 30px 90px rgba(0,0,0,0.14)' : undefined,
-            display: blob1IsImg ? 'flex' : undefined,
-            alignItems: blob1IsImg ? 'center' : undefined,
-            justifyContent: blob1IsImg ? 'center' : undefined,
-            background: blob1IsImg ? 'rgba(255,255,255,0.08)' : undefined,
-            border: blob1IsImg ? '1.5px solid rgba(255,255,255,0.18)' : undefined,
-            backdropFilter: blob1IsImg ? 'blur(10px)' : undefined,
-            WebkitBackdropFilter: blob1IsImg ? 'blur(10px)' : undefined,
-            overflow: blob1IsImg ? 'hidden' : undefined,
-            ...(blob1IsImg ? {} : blobFillStyle(slide.blob1)),
+            filter: 'none',
+            boxShadow: '0 30px 90px rgba(0,0,0,0.14)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            background: 'rgba(255,255,255,0.08)',
+            border: '1.5px solid rgba(255,255,255,0.18)',
+            backdropFilter: 'blur(10px)',
+            WebkitBackdropFilter: 'blur(10px)',
+            overflow: 'hidden',
           }}
         >
-          {blob1IsImg && (
-            <img
-              src={slide.blob1}
-              alt=""
-              draggable={false}
-              loading="lazy"
-              decoding="async"
-              fetchPriority="low"
-              style={{
-                width: '92%',
-                height: '92%',
-                objectFit: 'contain',
-                filter: 'drop-shadow(0 18px 46px rgba(0,0,0,0.25))',
-                userSelect: 'none',
-                transform: 'none',
-              }}
-            />
-          )}
+          <OptimizedPicture
+            avifSrcSet={slide.blob1.avifSrcSet}
+            webpSrcSet={slide.blob1.webpSrcSet}
+            sizes={`${Math.round(blob1Size)}px`}
+            src={slide.blob1.src}
+            alt=""
+            draggable={false}
+            loading="lazy"
+            decoding="async"
+            fetchPriority="low"
+            style={{
+              width: '92%',
+              height: '92%',
+              objectFit: 'contain',
+              filter: 'drop-shadow(0 18px 46px rgba(0,0,0,0.25))',
+              userSelect: 'none',
+              transform: 'none',
+            }}
+          />
         </motion.div>
         <motion.div
           key={`${current}-blob2`}
           initial={{ opacity: 0, x: 20 }}
-          animate={{ opacity: blob2IsImg ? 0.85 : 0.35, x: 0 }}
+          animate={{ opacity: 0.85, x: 0 }}
           transition={{ duration: 0.8 }}
           style={{
             position: 'absolute',
@@ -421,37 +380,37 @@ function Home({ onOrderClick }) {
             bottom: '14%',
             left: '28%',
             borderRadius: '50%',
-            filter: blob2IsImg ? 'none' : 'blur(70px)',
-            boxShadow: blob2IsImg ? '0 30px 90px rgba(0,0,0,0.14)' : undefined,
-            display: blob2IsImg ? 'flex' : undefined,
-            alignItems: blob2IsImg ? 'center' : undefined,
-            justifyContent: blob2IsImg ? 'center' : undefined,
-            background: blob2IsImg ? 'rgba(255,255,255,0.08)' : undefined,
-            border: blob2IsImg ? '1.5px solid rgba(255,255,255,0.18)' : undefined,
-            backdropFilter: blob2IsImg ? 'blur(10px)' : undefined,
-            WebkitBackdropFilter: blob2IsImg ? 'blur(10px)' : undefined,
-            overflow: blob2IsImg ? 'hidden' : undefined,
-            ...(blob2IsImg ? {} : blobFillStyle(slide.blob2)),
+            filter: 'none',
+            boxShadow: '0 30px 90px rgba(0,0,0,0.14)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            background: 'rgba(255,255,255,0.08)',
+            border: '1.5px solid rgba(255,255,255,0.18)',
+            backdropFilter: 'blur(10px)',
+            WebkitBackdropFilter: 'blur(10px)',
+            overflow: 'hidden',
           }}
         >
-          {blob2IsImg && (
-            <img
-              src={slide.blob2}
-              alt=""
-              draggable={false}
-              loading="lazy"
-              decoding="async"
-              fetchPriority="low"
-              style={{
-                width: '92%',
-                height: '92%',
-                objectFit: 'contain',
-                filter: 'drop-shadow(0 18px 46px rgba(0,0,0,0.25))',
-                userSelect: 'none',
-                transform: 'none',
-              }}
-            />
-          )}
+          <OptimizedPicture
+            avifSrcSet={slide.blob2.avifSrcSet}
+            webpSrcSet={slide.blob2.webpSrcSet}
+            sizes={`${Math.round(blob2Size)}px`}
+            src={slide.blob2.src}
+            alt=""
+            draggable={false}
+            loading="lazy"
+            decoding="async"
+            fetchPriority="low"
+            style={{
+              width: '92%',
+              height: '92%',
+              objectFit: 'contain',
+              filter: 'drop-shadow(0 18px 46px rgba(0,0,0,0.25))',
+              userSelect: 'none',
+              transform: 'none',
+            }}
+          />
         </motion.div>
         </motion.div>
       )}
@@ -678,17 +637,21 @@ function Home({ onOrderClick }) {
                 }}
               />
 
-              <motion.img
-                src={slide.image}
+              <OptimizedPicture
+                imgAs={motion.img}
+                avifSrcSet={slide.image.avifSrcSet}
+                webpSrcSet={slide.image.webpSrcSet}
+                sizes="(min-width: 1334px) 1120px, (min-width: 900px) 84vw, 0px"
+                src={slide.image.src}
                 alt={slide.title.join(' ')}
                 draggable={false}
-                loading="eager"
+                loading={current === 0 ? 'eager' : 'lazy'}
                 decoding="async"
-                fetchPriority="high"
+                fetchPriority={current === 0 ? 'high' : 'low'}
                 onError={(e) => {
                   const img = e.currentTarget
                   img.style.display = 'none'
-                  const fallback = img.nextSibling
+                  const fallback = img.closest?.('picture')?.nextElementSibling
                   if (fallback && fallback instanceof HTMLElement) fallback.style.display = 'flex'
                 }}
                 style={{
@@ -835,9 +798,14 @@ function Home({ onOrderClick }) {
                   overflow: 'hidden',
                 }}
               >
-                <img
-                  src={item.image}
+                <OptimizedPicture
+                  avifSrcSet={item.image.avifSrcSet}
+                  webpSrcSet={item.image.webpSrcSet}
+                  sizes="76px"
+                  src={item.image.src}
                   alt=""
+                  width={76}
+                  height={76}
                   draggable={false}
                   loading="lazy"
                   decoding="async"
@@ -845,7 +813,7 @@ function Home({ onOrderClick }) {
                   onError={(e) => {
                     const img = e.currentTarget
                     img.style.display = 'none'
-                    const fallback = img.nextSibling
+                    const fallback = img.closest?.('picture')?.nextElementSibling
                     if (fallback && fallback instanceof HTMLElement) fallback.style.display = 'block'
                   }}
                   style={{
@@ -1008,9 +976,14 @@ function Home({ onOrderClick }) {
                       'linear-gradient(180deg, rgba(255,255,255,0.35) 0%, rgba(255,255,255,0) 55%)',
                   }}
                 />
-                <img
-                  src={item.image}
+                <OptimizedPicture
+                  avifSrcSet={item.image.avifSrcSet}
+                  webpSrcSet={item.image.webpSrcSet}
+                  sizes="184px"
+                  src={item.image.src}
                   alt={item.name}
+                  width={184}
+                  height={184}
                   draggable={false}
                   loading="lazy"
                   decoding="async"
@@ -1018,7 +991,7 @@ function Home({ onOrderClick }) {
                   onError={(e) => {
                     const img = e.currentTarget
                     img.style.display = 'none'
-                    const fallback = img.nextSibling
+                    const fallback = img.closest?.('picture')?.nextElementSibling
                     if (fallback && fallback instanceof HTMLElement) fallback.style.display = 'block'
                   }}
                   style={{
