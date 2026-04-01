@@ -66,6 +66,17 @@ body { font-family: 'DM Sans', sans-serif; background: #FFF8EE; color: #1A0E00; 
   box-shadow: 0 0 0 3px rgba(240,117,0,0.18);
 }
 
+@keyframes nn-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.nn-skeleton-shimmer {
+  background: linear-gradient(90deg, #e8d5b0 25%, #f5e6c8 50%, #e8d5b0 75%);
+  background-size: 200% 100%;
+  animation: nn-shimmer 1.6s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 
