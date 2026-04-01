@@ -796,9 +796,12 @@ function Home({ onOrderClick }) {
                   placeItems: 'center',
                   border: '1px solid rgba(240,117,0,0.18)',
                   overflow: 'hidden',
+                  position: 'relative',
                 }}
               >
                 <OptimizedPicture
+                  showSkeleton
+                  skeletonStyle={{ borderRadius: '50%' }}
                   avifSrcSet={item.image.avifSrcSet}
                   webpSrcSet={item.image.webpSrcSet}
                   sizes="76px"
@@ -977,6 +980,7 @@ function Home({ onOrderClick }) {
                   }}
                 />
                 <OptimizedPicture
+                  showSkeleton
                   avifSrcSet={item.image.avifSrcSet}
                   webpSrcSet={item.image.webpSrcSet}
                   sizes="184px"
