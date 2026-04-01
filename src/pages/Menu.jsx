@@ -272,6 +272,7 @@ function MenuItem({ item, accent, side, index, onAddToCart, showToast }) {
         />
         {item.image ? (
           <OptimizedPicture
+            showSkeleton
             avifSrcSet={item.image.avifSrcSet}
             webpSrcSet={item.image.webpSrcSet}
             sizes="(min-width: 900px) 420px, 86vw"
