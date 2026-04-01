@@ -191,7 +191,7 @@ export default function About() {
             display: 'grid',
             gridTemplateColumns: originColumns,
             gap: isLgUp ? 80 : 44,
-            alignItems: 'center',
+            alignItems: 'stretch',
           }}
         >
           <div>
@@ -236,7 +236,7 @@ export default function About() {
                 lineHeight: 1.85,
               }}
             >
-             Nibble Nation is a small, student-run venture built out of the need for better campus food options. With fresh ingredients and a passion for bold flavours, the first batch of Pine Fusion was made, shared, and sold out almost instantly.
+              Nibble Nation began with two friends who chose to build something together. Tired of the usual campus food, they teamed up and started experimenting side by side, blending fruits, testing flavours, and perfecting their first drink. Pine Fusion was not just a product, it was the result of long hours spent juicing together, adjusting recipes, and making sure it was something they were proud to share.
 
             </motion.p>
             <motion.p
@@ -249,7 +249,7 @@ export default function About() {
                 lineHeight: 1.85,
               }}
             >
-              Word spread quickly across Pentagon Hostel. Students began ordering daily before lectures, during study sessions, and even late at night. Spring rolls and samosas were added to the lineup and quickly became favorites.
+              Their routine quickly became a rhythm. In the mornings, they would prep and juice fresh batches together. Later, they would be in the kitchen folding samosas, rolling spring rolls, and pushing each other to get every detail right. It was never a one person job. Every bottle and every snack came from both of them working hand in hand, from preparation to final taste.
 
             </motion.p>
             <motion.p
@@ -262,7 +262,7 @@ export default function About() {
                 lineHeight: 1.85,
               }}
             >
-              Today, Nibble Nation is a campus staple, known for its quality, consistency, and flavours that truly stand out. Every bottle, every roll, and every samosa is still made with the same care as day one.
+              As word spread across Pentagon Hostel, their small operation grew into something bigger. Orders came in daily, and soon they were catering small events, showing up together, setting up, and serving with the same care they started with. Even now, as Nibble Nation has become a known name on campus, it is still built on that partnership, two friends creating, cooking, and growing side by side.
 
             </motion.p>
           </div>
@@ -274,7 +274,9 @@ export default function About() {
                 position: 'relative',
                 borderRadius: 24,
                 overflow: 'hidden',
-                aspectRatio: '4 / 5',
+                aspectRatio: isLgUp ? undefined : '4 / 5',
+                height: isLgUp ? '100%' : undefined,
+                minHeight: isLgUp ? 0 : undefined,
                 background: 'linear-gradient(135deg, var(--orange) 0%, var(--orange-deep) 100%)',
                 display: 'flex',
                 alignItems: 'center',
