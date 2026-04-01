@@ -686,7 +686,7 @@ function Home({ onOrderClick }) {
               imgAs={motion.img}
               avifSrcSet={slide.image.avifSrcSet}
               webpSrcSet={slide.image.webpSrcSet}
-              sizes="(min-width: 1334px) 1120px, (min-width: 900px) 84vw, 0px"
+              sizes="(min-width: 1334px) 1120px, (min-width: 900px) 84vw, 60vw"
               src={slide.image.src}
               alt={slide.title.join(' ')}
               draggable={false}
