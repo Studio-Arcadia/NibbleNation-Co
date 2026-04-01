@@ -15,7 +15,7 @@ const slides = [
     title: ['Pine', 'Fusion'],
     subtitle:
       'Pineapple and ginger blended to perfection. Fresh, zesty, and naturally energizing, made every morning just for you.',
-    price: '350ml — ₵10  |  500ml — ₵20',
+    price: '250 ml — ₵10  |  500ml — ₵20',
     image: productImages.pineFusion,
     fallbackEmoji: '🥤',
     bg: 'linear-gradient(135deg, #E06500 0%, #FF9500 60%, #FFB347 100%)',
@@ -28,7 +28,7 @@ const slides = [
     title: ['Spring', 'Rolls'],
     subtitle:
       'Golden, crispy spring rolls filled with rich, savory goodness. Comes in a pack of 7, perfect for a quick bite anytime.',
-    price: 'Pack of 7 — ₵30 (with Samosa)',
+    price: 'Pack of 7 — ₵30 ',
     image: productImages.springRolls,
     fallbackEmoji: '🥟',
     bg: 'linear-gradient(135deg, #9B2D00 0%, #D94F00 50%, #FF7A3D 100%)',
@@ -41,7 +41,7 @@ const slides = [
     title: ['Mango', 'Ecstasy'],
     subtitle:
       'Ripe mango meets fresh ginger in the most luxurious tropical juice blend. Pure ecstasy in a bottle.',
-    price: '350ml — ₵10  |  500ml — ₵20',
+    price: '250 ml — ₵10  |  500ml — ₵20',
     image: productImages.mangoEcstasy,
     fallbackEmoji: '🥭',
     bg: 'linear-gradient(135deg, #C07000 0%, #F0A000 55%, #FFD93D 100%)',
@@ -54,7 +54,7 @@ const slides = [
     title: ['Crispy', 'Samosa'],
     subtitle:
       'Flaky, golden samosas with a perfectly spiced filling. Comes in a pack of 6, a true UG campus favorite.',
-    price: 'Pack of 6 — ₵30 (with Spring Rolls)',
+    price: 'Pack of 6 — ₵30 ',
     image: productImages.samosa,
     fallbackEmoji: '🫔',
     bg: 'linear-gradient(135deg, #2E1A00 0%, #7B3F00 50%, #C47A00 100%)',
@@ -202,9 +202,9 @@ function Home({ onOrderClick }) {
         </span>
         <span
           style={{
-            fontFamily: "'Inter', sans-serif",
-            fontWeight: 800,
-            fontSize: 13,
+            fontFamily: "'Dancing Script', cursive",
+            fontWeight: 700,
+            fontSize: 15,
             color: 'white',
             letterSpacing: '0.2px',
             fontVariantNumeric: 'tabular-nums',

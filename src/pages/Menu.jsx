@@ -358,13 +358,13 @@ function MenuItem({ item, accent, side, index, onAddToCart, showToast }) {
                     textTransform: 'uppercase',
                   }}
                 >
-                  350ml
+                  250 ml
                 </div>
                 <div
                   style={{
-                    fontFamily: "'Syne', sans-serif",
-                    fontWeight: 800,
-                    fontSize: 20,
+                    fontFamily: "'Dancing Script', cursive",
+                    fontWeight: 700,
+                    fontSize: 22,
                     color: accent,
                   }}
                 >
@@ -393,9 +393,9 @@ function MenuItem({ item, accent, side, index, onAddToCart, showToast }) {
                 </div>
                 <div
                   style={{
-                    fontFamily: "'Syne', sans-serif",
-                    fontWeight: 800,
-                    fontSize: 20,
+                    fontFamily: "'Dancing Script', cursive",
+                    fontWeight: 700,
+                    fontSize: 22,
                     color: accent,
                   }}
                 >
@@ -406,9 +406,9 @@ function MenuItem({ item, accent, side, index, onAddToCart, showToast }) {
           ) : item.price ? (
             <div
               style={{
-                fontFamily: "'Syne', sans-serif",
-                fontWeight: 800,
-                fontSize: 26,
+                fontFamily: "'Dancing Script', cursive",
+                fontWeight: 700,
+                fontSize: 28,
                 color: accent,
               }}
             >
@@ -417,9 +417,9 @@ function MenuItem({ item, accent, side, index, onAddToCart, showToast }) {
           ) : item.price350 ? (
             <div
               style={{
-                fontFamily: "'Syne', sans-serif",
-                fontWeight: 800,
-                fontSize: 26,
+                fontFamily: "'Dancing Script', cursive",
+                fontWeight: 700,
+                fontSize: 28,
                 color: accent,
               }}
             >

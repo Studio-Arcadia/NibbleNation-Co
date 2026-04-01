@@ -36,11 +36,11 @@ export default function Contact() {
 
   const orderOptions = useMemo(
     () => [
-      'Pine Fusion Juice (350ml)',
+      'Pine Fusion Juice (250 ml)',
       'Pine Fusion Juice (500ml)',
-      'Mango Ecstasy Juice (350ml)',
+      'Mango Ecstasy Juice (250 ml)',
       'Mango Ecstasy Juice (500ml)',
-      'Pine Mist Juice (350ml)',
+      'Pine Mist Juice (250 ml)',
       'Pine Mist Juice (500ml)',
       'Floral Elixir — Sobolo',
       'Kenkey Puree',
