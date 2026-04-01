@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { IoAddOutline, IoCallOutline, IoCloseOutline, IoLogoWhatsapp, IoRemoveOutline } from 'react-icons/io5'
 import { HashRouter, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 
@@ -7,21 +7,10 @@ import Footer from './components/Footer.jsx'
 import Navbar from './components/Navbar.jsx'
 import useBodyScrollLock from './hooks/useBodyScrollLock.js'
 import useFocusTrap from './hooks/useFocusTrap.js'
+import About from './pages/About.jsx'
+import Contact from './pages/Contact.jsx'
 import Home from './pages/Home.jsx'
-
-const About = lazy(() => import('./pages/About.jsx'))
-const Contact = lazy(() => import('./pages/Contact.jsx'))
-const Menu = lazy(() => import('./pages/Menu.jsx'))
-
-const RouteFallback = () => (
-  <div
-    role="status"
-    aria-busy="true"
-    style={{
-      minHeight: '100vh',
-    }}
-  />
-)
+import Menu from './pages/Menu.jsx'
 
 const ROUTE_META = {
   '/': {
@@ -43,16 +32,6 @@ const ROUTE_META = {
   },
 }
 
-const PageWrapper = ({ children }) => (
-  <motion.div
-    initial={{ opacity: 0 }}
-    animate={{ opacity: 1 }}
-    exit={{ opacity: 0 }}
-    transition={{ duration: 0.18, ease: 'easeInOut' }}
-  >
-    {children}
-  </motion.div>
-)
 
 function CartModal({ open, onClose, cart, total, onChangeQty }) {
   const modalRef = useRef(null)
@@ -431,46 +410,20 @@ function AnimatedRoutes({ addToCart, openCart }) {
 
   return (
     <AnimatePresence mode="wait">
-      <Routes location={location} key={location.pathname}>
-        <Route
-          path="/"
-          element={
-            <PageWrapper>
-              <Home onOrderClick={openCart} />
-            </PageWrapper>
-          }
-        />
-        <Route
-          path="/about"
-          element={
-            <PageWrapper>
-              <Suspense fallback={<RouteFallback />}>
-                <About />
-              </Suspense>
-            </PageWrapper>
-          }
-        />
-        <Route
-          path="/menu"
-          element={
-            <PageWrapper>
-              <Suspense fallback={<RouteFallback />}>
-                <Menu onAddToCart={addToCart} />
-              </Suspense>
-            </PageWrapper>
-          }
-        />
-        <Route
-          path="/contact"
-          element={
-            <PageWrapper>
-              <Suspense fallback={<RouteFallback />}>
-                <Contact />
-              </Suspense>
-            </PageWrapper>
-          }
-        />
-      </Routes>
+      <motion.div
+        key={location.pathname}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: 0.18, ease: 'easeInOut' }}
+      >
+        <Routes location={location}>
+          <Route path="/" element={<Home onOrderClick={openCart} />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/menu" element={<Menu onAddToCart={addToCart} />} />
+          <Route path="/contact" element={<Contact />} />
+        </Routes>
+      </motion.div>
     </AnimatePresence>
   )
 }
