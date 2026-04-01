@@ -5,6 +5,16 @@ import { IoAddOutline, IoBagHandleOutline, IoCallOutline, IoChevronBack, IoChevr
 import OptimizedPicture from '../components/OptimizedPicture.jsx'
 import { menuImages, productImages } from '../assets/imageSources.js'
 
+const useIsMobile = () => {
+  const [isMobile, setIsMobile] = useState(window.innerWidth <= 700)
+  useEffect(() => {
+    const handler = () => setIsMobile(window.innerWidth <= 700)
+    window.addEventListener('resize', handler)
+    return () => window.removeEventListener('resize', handler)
+  }, [])
+  return isMobile
+}
+
 const menuData = [
   {
     id: 1,
@@ -567,6 +577,24 @@ function Menu({ onAddToCart }) {
     window.open(`https://wa.me/233502780785?text=${message}`, '_blank', 'noopener,noreferrer')
   }, [])
 
+  const isMobile = useIsMobile()
+  const [cardIndex, setCardIndex] = useState(0)
+  const [showSwipeHint, setSwipeHint] = useState(true)
+
+  useEffect(() => {
+    if (!isMobile) return
+    const t = setTimeout(() => setSwipeHint(false), 3000)
+    return () => clearTimeout(t)
+  }, [isMobile])
+
+  const allPages = spreads.reduce((acc, spread) => {
+    acc.push(spread.left)
+    acc.push(spread.right)
+    return acc
+  }, [])
+
+  const totalCards = allPages.length
+
   return (
     <main style={{ fontFamily: "'DM Sans', sans-serif" }}>
       <section
@@ -647,6 +675,532 @@ function Menu({ onAddToCart }) {
           </div>
         </div>
       </section>
+
+      {isMobile ? (
+
+      <div style={{
+        background: 'linear-gradient(160deg, #1A0E00 0%, #2C1800 60%, #0D0700 100%)',
+        padding: '40px 4vw 80px',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        gap: '0px',
+        position: 'relative',
+        minHeight: '70vh',
+      }}>
+
+        <div style={{
+          textAlign: 'center',
+          marginBottom: '32px',
+          width: '100%',
+        }}>
+          <p style={{
+            fontFamily: "'Syne', sans-serif",
+            fontWeight: 600,
+            fontSize: '11px',
+            letterSpacing: '4px',
+            textTransform: 'uppercase',
+            color: 'rgba(255,217,61,0.7)',
+            marginBottom: '8px',
+          }}>
+            Nibble Nation
+          </p>
+          <h2 style={{
+            fontFamily: "'Bebas Neue', sans-serif",
+            fontSize: '48px',
+            color: 'white',
+            lineHeight: 0.9,
+          }}>
+            Our Menu
+          </h2>
+          <p style={{
+            fontFamily: "'DM Sans', sans-serif",
+            fontSize: '13px',
+            color: 'rgba(255,255,255,0.4)',
+            marginTop: '8px',
+          }}>
+            Handcrafted fresh daily at Pentagon Hostel, UG
+          </p>
+        </div>
+
+        <div style={{
+          width: 'min(400px, 92vw)',
+          position: 'relative',
+        }}>
+
+          <div style={{
+            position: 'absolute',
+            inset: 0,
+            background: '#FFF8EE',
+            borderRadius: '24px',
+            transform: 'translateY(12px) scale(0.92)',
+            zIndex: 0,
+            opacity: 0.4,
+          }} />
+          <div style={{
+            position: 'absolute',
+            inset: 0,
+            background: '#FFFDF7',
+            borderRadius: '24px',
+            transform: 'translateY(6px) scale(0.96)',
+            zIndex: 1,
+            opacity: 0.7,
+          }} />
+
+          <AnimatePresence mode="wait" custom={direction}>
+            <motion.div
+              key={cardIndex}
+              custom={direction}
+              initial={{
+                opacity: 0,
+                x: direction > 0 ? 80 : -80,
+                scale: 0.96,
+              }}
+              animate={{
+                opacity: 1,
+                x: 0,
+                scale: 1,
+              }}
+              exit={{
+                opacity: 0,
+                x: direction > 0 ? -80 : 80,
+                scale: 0.96,
+              }}
+              transition={{ duration: 0.38, ease: [0.4, 0, 0.2, 1] }}
+              drag="x"
+              dragConstraints={{ left: 0, right: 0 }}
+              dragElastic={0.18}
+              onDragEnd={(e, info) => {
+                if (info.offset.x < -60 && cardIndex < totalCards - 1) {
+                  setDirection(1)
+                  setCardIndex(i => i + 1)
+                  setSwipeHint(false)
+                } else if (info.offset.x > 60 && cardIndex > 0) {
+                  setDirection(-1)
+                  setCardIndex(i => i - 1)
+                  setSwipeHint(false)
+                }
+              }}
+              style={{
+                position: 'relative',
+                zIndex: 2,
+                background: '#FFFDF7',
+                borderRadius: '24px',
+                padding: '28px 24px 72px',
+                minHeight: '460px',
+                boxShadow: '0 24px 64px rgba(26,14,0,0.22)',
+                overflow: 'hidden',
+                cursor: 'grab',
+              }}
+            >
+
+              <div style={{
+                position: 'absolute',
+                inset: 0,
+                borderRadius: '24px',
+                background: `repeating-linear-gradient(
+                  to bottom,
+                  transparent,
+                  transparent 39px,
+                  rgba(240,117,0,0.04) 39px,
+                  rgba(240,117,0,0.04) 40px
+                )`,
+                pointerEvents: 'none',
+              }} />
+
+              <div style={{
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'flex-start',
+                marginBottom: '20px',
+                position: 'relative',
+                zIndex: 1,
+              }}>
+
+                <div style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                }}>
+                  <div style={{
+                    width: '3px',
+                    height: '22px',
+                    background: allPages[cardIndex].accent,
+                    borderRadius: '2px',
+                    flexShrink: 0,
+                  }} />
+                  <span style={{
+                    fontFamily: "'Syne', sans-serif",
+                    fontWeight: 700,
+                    fontSize: '10px',
+                    letterSpacing: '3px',
+                    textTransform: 'uppercase',
+                    color: allPages[cardIndex].accent,
+                  }}>
+                    {allPages[cardIndex].section}
+                  </span>
+                </div>
+
+                <div style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  opacity: 0.12,
+                  userSelect: 'none',
+                  pointerEvents: 'none',
+                }}>
+                  <div style={{
+                    width: '26px',
+                    height: '26px',
+                    borderRadius: '50%',
+                    background: '#C0392B',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}>
+                    <span style={{
+                      fontFamily: "'Syne', sans-serif",
+                      fontWeight: 800,
+                      fontSize: '5px',
+                      color: 'white',
+                      textAlign: 'center',
+                      textTransform: 'uppercase',
+                      lineHeight: 1.2,
+                    }}>
+                      nibble<br/>nation
+                    </span>
+                  </div>
+                  <span style={{
+                    fontFamily: "'Syne', sans-serif",
+                    fontWeight: 800,
+                    fontSize: '6px',
+                    color: '#1A0E00',
+                    marginTop: '3px',
+                    textTransform: 'uppercase',
+                    letterSpacing: '0.8px',
+                  }}>
+                    Nibble Nation
+                  </span>
+                </div>
+              </div>
+
+              <div style={{ position: 'relative', zIndex: 1 }}>
+                {allPages[cardIndex].items.map((item, index) => (
+                  <motion.div
+                    key={item.id}
+                    initial={{ opacity: 0, x: -10 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{
+                      delay: 0.15 + index * 0.07,
+                      duration: 0.32,
+                    }}
+                    onClick={() => {
+                      onAddToCart(
+                        item.name,
+                        item.price350 || item.price || 0
+                      )
+                      showToast(item.name)
+                    }}
+                    whileTap={{ backgroundColor: 'rgba(240,117,0,0.05)' }}
+                    style={{
+                      padding: '14px 0',
+                      borderBottom: '1px solid rgba(26,14,0,0.07)',
+                      display: 'flex',
+                      alignItems: 'flex-start',
+                      gap: '12px',
+                      cursor: 'pointer',
+                      borderRadius: '8px',
+                    }}
+                  >
+                    <div style={{
+                      width: '40px',
+                      height: '40px',
+                      borderRadius: '10px',
+                      background: item.bg,
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      fontSize: '20px',
+                      flexShrink: 0,
+                    }}>
+                      {item.emoji}
+                    </div>
+
+                    <div style={{ flex: 1, minWidth: 0 }}>
+
+                      <div style={{
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        alignItems: 'flex-start',
+                        gap: '8px',
+                      }}>
+
+                        <div style={{ flex: 1, minWidth: 0 }}>
+                          <span style={{
+                            fontFamily: "'Syne', sans-serif",
+                            fontWeight: 700,
+                            fontSize: '14px',
+                            color: '#1A0E00',
+                            display: 'block',
+                          }}>
+                            {item.name}
+                          </span>
+                          {item.badge && (
+                            <span style={{
+                              display: 'inline-block',
+                              marginTop: '3px',
+                              background: 'rgba(240,117,0,0.1)',
+                              color: 'var(--orange)',
+                              fontFamily: "'Syne', sans-serif",
+                              fontWeight: 700,
+                              fontSize: '9px',
+                              padding: '2px 7px',
+                              borderRadius: '100px',
+                              border: '1px solid rgba(240,117,0,0.2)',
+                            }}>
+                              {item.badge}
+                            </span>
+                          )}
+                        </div>
+
+                        <div style={{ textAlign: 'right', flexShrink: 0 }}>
+                          {item.price350 && item.price500 ? (
+                            <>
+                              <div style={{
+                                fontFamily: "'Syne', sans-serif",
+                                fontWeight: 800,
+                                fontSize: '15px',
+                                color: allPages[cardIndex].accent,
+                                lineHeight: 1,
+                              }}>
+                                ₵{item.price350}
+                              </div>
+                              <div style={{
+                                fontFamily: "'DM Sans', sans-serif",
+                                fontSize: '10px',
+                                color: 'rgba(26,14,0,0.4)',
+                                marginTop: '2px',
+                              }}>
+                                / ₵{item.price500}
+                              </div>
+                            </>
+                          ) : item.isCombo ? (
+                            <div style={{
+                              fontFamily: "'Syne', sans-serif",
+                              fontWeight: 800,
+                              fontSize: '15px',
+                              color: allPages[cardIndex].accent,
+                            }}>
+                              ₵{item.price}
+                            </div>
+                          ) : item.price350 ? (
+                            <div style={{
+                              fontFamily: "'Syne', sans-serif",
+                              fontWeight: 800,
+                              fontSize: '15px',
+                              color: allPages[cardIndex].accent,
+                            }}>
+                              ₵{item.price350}
+                            </div>
+                          ) : (
+                            <div style={{
+                              fontFamily: "'DM Sans', sans-serif",
+                              fontSize: '12px',
+                              fontStyle: 'italic',
+                              color: 'rgba(26,14,0,0.4)',
+                            }}>
+                              Ask us
+                            </div>
+                          )}
+                        </div>
+                      </div>
+
+                      <p style={{
+                        fontFamily: "'DM Sans', sans-serif",
+                        fontSize: '12px',
+                        color: 'rgba(26,14,0,0.5)',
+                        lineHeight: 1.55,
+                        marginTop: '4px',
+                      }}>
+                        {item.desc}
+                      </p>
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+
+              <div style={{
+                position: 'absolute',
+                bottom: '18px',
+                left: '24px',
+                right: '24px',
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                zIndex: 1,
+              }}>
+                <span style={{
+                  fontFamily: "'Bebas Neue', sans-serif",
+                  fontSize: '13px',
+                  color: 'rgba(26,14,0,0.18)',
+                }}>
+                  0{cardIndex + 1}
+                </span>
+                <div style={{
+                  width: '36px',
+                  height: '1px',
+                  background: 'rgba(26,14,0,0.1)',
+                }} />
+                <span style={{
+                  fontFamily: "'DM Sans', sans-serif",
+                  fontSize: '10px',
+                  fontStyle: 'italic',
+                  color: 'rgba(26,14,0,0.18)',
+                }}>
+                  Juice up your day
+                </span>
+              </div>
+
+            </motion.div>
+          </AnimatePresence>
+        </div>
+
+        <AnimatePresence>
+          {showSwipeHint && (
+            <motion.div
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '8px',
+                marginTop: '20px',
+                color: 'rgba(255,255,255,0.35)',
+                fontFamily: "'DM Sans', sans-serif",
+                fontSize: '12px',
+              }}
+            >
+              <IoChevronBack size={13} />
+              swipe to browse
+              <IoChevronForward size={13} />
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        <div style={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          gap: '20px',
+          marginTop: '24px',
+          position: 'relative',
+          zIndex: 1,
+        }}>
+
+          <motion.button
+            whileTap={{ scale: 0.9 }}
+            disabled={cardIndex === 0}
+            onClick={() => {
+              if (cardIndex === 0) return
+              setDirection(-1)
+              setCardIndex(i => i - 1)
+            }}
+            style={{
+              width: '44px',
+              height: '44px',
+              borderRadius: '50%',
+              background: cardIndex === 0
+                ? 'rgba(255,255,255,0.04)'
+                : 'rgba(255,255,255,0.1)',
+              color: cardIndex === 0
+                ? 'rgba(255,255,255,0.2)'
+                : 'white',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              cursor: cardIndex === 0 ? 'not-allowed' : 'pointer',
+              backdropFilter: 'blur(8px)',
+              border: 'none',
+            }}
+          >
+            <IoChevronBack size={20} />
+          </motion.button>
+
+          <div style={{
+            display: 'flex',
+            gap: '6px',
+            alignItems: 'center',
+          }}>
+            {allPages.map((_, i) => (
+              <motion.div
+                key={i}
+                animate={{
+                  width: i === cardIndex ? '24px' : '6px',
+                  background: i === cardIndex
+                    ? '#FFD93D'
+                    : 'rgba(255,255,255,0.25)',
+                }}
+                transition={{ duration: 0.3 }}
+                onClick={() => {
+                  setDirection(i > cardIndex ? 1 : -1)
+                  setCardIndex(i)
+                }}
+                style={{
+                  height: '6px',
+                  borderRadius: '3px',
+                  cursor: 'pointer',
+                }}
+              />
+            ))}
+          </div>
+
+          <motion.button
+            whileTap={{ scale: 0.9 }}
+            disabled={cardIndex === totalCards - 1}
+            onClick={() => {
+              if (cardIndex === totalCards - 1) return
+              setDirection(1)
+              setCardIndex(i => i + 1)
+            }}
+            style={{
+              width: '44px',
+              height: '44px',
+              borderRadius: '50%',
+              background: cardIndex === totalCards - 1
+                ? 'rgba(255,255,255,0.04)'
+                : 'rgba(255,255,255,0.1)',
+              color: cardIndex === totalCards - 1
+                ? 'rgba(255,255,255,0.2)'
+                : 'white',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              cursor: cardIndex === totalCards - 1
+                ? 'not-allowed'
+                : 'pointer',
+              backdropFilter: 'blur(8px)',
+              border: 'none',
+            }}
+          >
+            <IoChevronForward size={20} />
+          </motion.button>
+        </div>
+
+        <p style={{
+          textAlign: 'center',
+          fontFamily: "'DM Sans', sans-serif",
+          fontSize: '11px',
+          color: 'rgba(255,255,255,0.3)',
+          marginTop: '10px',
+          letterSpacing: '1px',
+        }}>
+          {cardIndex + 1} of {totalCards}
+        </p>
+
+      </div>
+
+      ) : (
 
       <section
         style={{
@@ -875,6 +1429,7 @@ function Menu({ onAddToCart }) {
           </motion.button>
         </div>
       </section>
+      )}
 
       <AnimatePresence>
         {toast && (
