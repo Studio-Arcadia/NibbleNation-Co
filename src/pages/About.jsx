@@ -155,6 +155,8 @@ export default function About() {
                 }}
               >
                 <OptimizedPicture
+                  showSkeleton
+                  skeletonStyle={{ borderRadius: '50%' }}
                   avifSrcSet={c.image.avifSrcSet}
                   webpSrcSet={c.image.webpSrcSet}
                   sizes="220px"
@@ -286,6 +288,8 @@ export default function About() {
               }}
             >
               <OptimizedPicture
+                showSkeleton
+                skeletonStyle={{ borderRadius: 24 }}
                 avifSrcSet={aboutImages.howItStarted.avifSrcSet}
                 webpSrcSet={aboutImages.howItStarted.webpSrcSet}
                 sizes="(min-width: 900px) 420px, 86vw"
