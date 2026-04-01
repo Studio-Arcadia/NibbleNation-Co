@@ -18,15 +18,9 @@ const RouteFallback = () => (
     role="status"
     aria-busy="true"
     style={{
-      padding: '140px 6vw 80px',
-      maxWidth: 1080,
-      margin: '0 auto',
-      fontFamily: "'DM Sans', sans-serif",
-      color: 'var(--text-muted)',
+      minHeight: '100vh',
     }}
-  >
-    Loading…
-  </div>
+  />
 )
 
 const ROUTE_META = {
@@ -51,10 +45,10 @@ const ROUTE_META = {
 
 const PageWrapper = ({ children }) => (
   <motion.div
-    initial={{ opacity: 0, y: 20 }}
-    animate={{ opacity: 1, y: 0 }}
-    exit={{ opacity: 0, y: -20 }}
-    transition={{ duration: 0.4, ease: [0.4, 0, 0.2, 1] }}
+    initial={{ opacity: 0 }}
+    animate={{ opacity: 1 }}
+    exit={{ opacity: 0 }}
+    transition={{ duration: 0.18, ease: 'easeInOut' }}
   >
     {children}
   </motion.div>
