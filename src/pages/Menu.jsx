@@ -169,62 +169,6 @@ const pageVariants = {
   exitBackward: { rotateY: -15, opacity: 0, x: 60, scale: 0.97 },
 }
 
-function LogoWatermark() {
-  return (
-    <div
-      style={{
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        opacity: 0.12,
-        userSelect: 'none',
-        pointerEvents: 'none',
-      }}
-    >
-      <div
-        style={{
-          width: '32px',
-          height: '32px',
-          borderRadius: '50%',
-          background: '#C0392B',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-        }}
-      >
-        <span
-          style={{
-            fontFamily: "'Syne', sans-serif",
-            fontWeight: 800,
-            fontSize: '6px',
-            color: 'white',
-            textAlign: 'center',
-            textTransform: 'uppercase',
-            lineHeight: 1.2,
-            letterSpacing: '0.3px',
-          }}
-        >
-          nibble
-          <br />
-          nation
-        </span>
-      </div>
-      <span
-        style={{
-          fontFamily: "'Syne', sans-serif",
-          fontWeight: 800,
-          fontSize: '8px',
-          color: '#1A0E00',
-          marginTop: '4px',
-          textTransform: 'uppercase',
-          letterSpacing: '1px',
-        }}
-      >
-        Nibble Nation
-      </span>
-    </div>
-  )
-}
 
 export default memo(Menu)
 
@@ -538,7 +482,6 @@ function Page({ data, side, pageNumber, onAddToCart, showToast }) {
           </span>
         </div>
 
-        <LogoWatermark />
       </div>
 
       <div style={{ position: 'relative', zIndex: 1 }}>
