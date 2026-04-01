@@ -6,6 +6,16 @@ import { NavLink, useLocation } from 'react-router-dom'
 import useBodyScrollLock from '../hooks/useBodyScrollLock.js'
 import useFocusTrap from '../hooks/useFocusTrap.js'
 
+const useIsMobile = () => {
+  const [isMobile, setIsMobile] = useState(window.innerWidth <= 700)
+  useEffect(() => {
+    const handler = () => setIsMobile(window.innerWidth <= 700)
+    window.addEventListener('resize', handler)
+    return () => window.removeEventListener('resize', handler)
+  }, [])
+  return isMobile
+}
+
 const navItems = [
   { label: 'Home', to: '/', end: true },
   { label: 'About', to: '/about' },
@@ -19,6 +29,7 @@ export default function Navbar({ onOrderClick, cartCount = 0 }) {
   const [mobileOpen, setMobileOpen] = useState(false)
   const mobilePanelRef = useRef(null)
   const hamburgerRef = useRef(null)
+  const isMobile = useIsMobile()
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 60)
@@ -57,7 +68,7 @@ export default function Navbar({ onOrderClick, cartCount = 0 }) {
 
   return (
     <>
-      <header className={`nn-navbar${scrolled ? ' scrolled' : ''}`}>
+      <header className={`nn-navbar${scrolled ? ' scrolled' : ''}`} style={{ padding: isMobile ? '14px 20px' : undefined }}>
         <div className="nn-nav-inner">
           <NavLink to="/" end className="nn-brand" onClick={() => setMobileOpen(false)} aria-label="Nibble Nation Home">
             <picture>
@@ -73,7 +84,9 @@ export default function Navbar({ onOrderClick, cartCount = 0 }) {
                 fetchPriority="high"
               />
             </picture>
-            <span className="nn-brandName">Nibble Nation</span>
+            {!isMobile && (
+              <span className="nn-brandName">Nibble Nation</span>
+            )}
           </NavLink>
 
           <nav className="nn-nav-links" aria-label="Primary">
@@ -90,63 +103,42 @@ export default function Navbar({ onOrderClick, cartCount = 0 }) {
           </nav>
 
           <div className="nn-nav-actions">
-            <motion.button
-              type="button"
-              whileHover={{ scale: 1.04 }}
-              whileTap={{ scale: 0.97 }}
-              onClick={handleOrderClick}
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '8px',
-                background: 'var(--orange)',
-                color: 'white',
-                fontFamily: "'Syne', sans-serif",
-                fontWeight: 700,
-                fontSize: '14px',
-                padding: '0 6px 0 18px',
-                borderRadius: '100px',
-                border: 'none',
-                cursor: 'pointer',
-                height: '44px',
-                position: 'relative',
-              }}
-            >
-              Order Now
-              <span
+            {isMobile ? (
+              <motion.button
+                whileTap={{ scale: 0.92 }}
+                onClick={handleOrderClick}
                 style={{
-                  width: '32px',
-                  height: '32px',
+                  width: '42px',
+                  height: '42px',
                   borderRadius: '50%',
-                  background: 'var(--orange-deep)',
+                  background: 'var(--orange)',
+                  border: 'none',
+                  cursor: 'pointer',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
+                  color: 'white',
+                  position: 'relative',
                   flexShrink: 0,
                 }}
               >
-                <IoBagHandleOutline size={16} />
-              </span>
-              <AnimatePresence>
-                {cartCount > 0 ? (
+                <IoBagHandleOutline size={20} />
+                {cartCount > 0 && (
                   <motion.span
-                    key="nav-cart-badge"
                     initial={{ scale: 0 }}
                     animate={{ scale: 1 }}
-                    exit={{ scale: 0 }}
-                    transition={{ type: 'spring', stiffness: 420, damping: 18 }}
                     style={{
                       position: 'absolute',
-                      top: '-6px',
+                      top: '-4px',
                       right: '-4px',
-                      width: '20px',
-                      height: '20px',
+                      width: '18px',
+                      height: '18px',
                       borderRadius: '50%',
                       background: '#FFD93D',
                       color: '#1A0E00',
                       fontFamily: "'Syne', sans-serif",
                       fontWeight: 800,
-                      fontSize: '10px',
+                      fontSize: '9px',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
@@ -155,9 +147,78 @@ export default function Navbar({ onOrderClick, cartCount = 0 }) {
                   >
                     {cartCount}
                   </motion.span>
-                ) : null}
-              </AnimatePresence>
-            </motion.button>
+                )}
+              </motion.button>
+            ) : (
+              <motion.button
+                type="button"
+                whileHover={{ scale: 1.04 }}
+                whileTap={{ scale: 0.97 }}
+                onClick={handleOrderClick}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                  background: 'var(--orange)',
+                  color: 'white',
+                  fontFamily: "'Syne', sans-serif",
+                  fontWeight: 700,
+                  fontSize: '14px',
+                  padding: '0 6px 0 18px',
+                  borderRadius: '100px',
+                  border: 'none',
+                  cursor: 'pointer',
+                  height: '44px',
+                  position: 'relative',
+                }}
+              >
+                Order Now
+                <span
+                  style={{
+                    width: '32px',
+                    height: '32px',
+                    borderRadius: '50%',
+                    background: 'var(--orange-deep)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    flexShrink: 0,
+                  }}
+                >
+                  <IoBagHandleOutline size={16} />
+                </span>
+                <AnimatePresence>
+                  {cartCount > 0 ? (
+                    <motion.span
+                      key="nav-cart-badge"
+                      initial={{ scale: 0 }}
+                      animate={{ scale: 1 }}
+                      exit={{ scale: 0 }}
+                      transition={{ type: 'spring', stiffness: 420, damping: 18 }}
+                      style={{
+                        position: 'absolute',
+                        top: '-6px',
+                        right: '-4px',
+                        width: '20px',
+                        height: '20px',
+                        borderRadius: '50%',
+                        background: '#FFD93D',
+                        color: '#1A0E00',
+                        fontFamily: "'Syne', sans-serif",
+                        fontWeight: 800,
+                        fontSize: '10px',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        border: '2px solid white',
+                      }}
+                    >
+                      {cartCount}
+                    </motion.span>
+                  ) : null}
+                </AnimatePresence>
+              </motion.button>
+            )}
 
             <motion.button
               type="button"
