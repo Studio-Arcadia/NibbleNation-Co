@@ -8,6 +8,16 @@ import useMediaQuery from '../hooks/useMediaQuery.js'
 import { blobImages, productImages, whyImages } from '../assets/imageSources.js'
 
 
+const useIsMobile = () => {
+  const [isMobile, setIsMobile] = useState(window.innerWidth <= 700)
+  useEffect(() => {
+    const handler = () => setIsMobile(window.innerWidth <= 700)
+    window.addEventListener('resize', handler)
+    return () => window.removeEventListener('resize', handler)
+  }, [])
+  return isMobile
+}
+
 const slides = [
   {
     id: 1,
@@ -145,7 +155,9 @@ function Home({ onOrderClick }) {
   const [current, setCurrent] = useState(0)
 
   const shouldReduceMotion = useReducedMotion()
+  const isMobile = useIsMobile()
   const heroRef = useRef(null)
+  const touchStartX = useRef(0)
   const rafRef = useRef(0)
   const pointerClientRef = useRef({ x: 0, y: 0 })
 
@@ -272,6 +284,10 @@ function Home({ onOrderClick }) {
     return () => window.clearInterval(id)
   }, [])
 
+  const heroGoTo = useCallback((index) => {
+    setCurrent(((index % slides.length) + slides.length) % slides.length)
+  }, [])
+
   const contentVariants = useMemo(
     () => ({
       hidden: {},
@@ -296,7 +312,26 @@ function Home({ onOrderClick }) {
         ref={heroRef}
         onPointerMove={handlePointerMove}
         onPointerLeave={handlePointerLeave}
-        style={{ minHeight: '100vh', height: '100dvh', position: 'relative', overflow: 'hidden' }}
+        onTouchStart={(e) => {
+          touchStartX.current = e.touches[0].clientX
+        }}
+        onTouchEnd={(e) => {
+          const diff = touchStartX.current - e.changedTouches[0].clientX
+          if (Math.abs(diff) > 50) {
+            diff > 0
+              ? heroGoTo(current + 1)
+              : heroGoTo(current - 1)
+          }
+        }}
+        style={{
+          minHeight: '100vh',
+          height: isMobile ? '100svh' : '100dvh',
+          position: 'relative',
+          overflow: 'hidden',
+          display: 'flex',
+          flexDirection: isMobile ? 'column' : 'row',
+          alignItems: isMobile ? 'flex-start' : 'center',
+        }}
       >
       <AnimatePresence>
         <motion.div
@@ -439,13 +474,13 @@ function Home({ onOrderClick }) {
         style={{
           position: 'relative',
           zIndex: 3,
-          padding: '0 6vw',
-          width: showVisuals ? '55%' : '100%',
+          padding: isMobile ? '100px 6vw 24px' : '0 6vw',
+          width: isMobile ? '100%' : (showVisuals ? '55%' : '100%'),
           maxWidth: showVisuals ? undefined : 620,
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'center',
-          height: '100%',
+          height: isMobile ? 'auto' : '100%',
         }}
       >
         <motion.div variants={itemVariants}>
@@ -600,95 +635,112 @@ function Home({ onOrderClick }) {
         </motion.div>
       </motion.div>
 
-      {showVisuals && (
-        <>
-          <AnimatePresence>
-            <motion.div
-              key={current}
-              initial={{ opacity: 0, y: 60, rotate: -6, scale: 0.92 }}
-              animate={{ opacity: 1, y: 0, rotate: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -40, scale: 0.95 }}
-              transition={{ type: 'spring', stiffness: 110, damping: 16, delay: 0.1 }}
+      {(showVisuals || isMobile) && (
+        <AnimatePresence>
+          <motion.div
+            key={current}
+            initial={{ opacity: 0, y: 60, rotate: -6, scale: 0.92 }}
+            animate={{ opacity: 1, y: 0, rotate: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -40, scale: 0.95 }}
+            transition={{ type: 'spring', stiffness: 110, damping: 16, delay: 0.1 }}
+            style={isMobile ? {
+              position: 'relative',
+              width: '100%',
+              height: 'clamp(200px, 38vh, 300px)',
+              display: 'flex',
+              alignItems: 'flex-end',
+              justifyContent: 'center',
+              marginTop: 'auto',
+              paddingBottom: '60px',
+              zIndex: 2,
+              pointerEvents: 'none',
+            } : {
+              position: 'absolute',
+              right: '6vw',
+              bottom: 0,
+              width: '52%',
+              height: '100%',
+              display: 'flex',
+              alignItems: 'flex-end',
+              justifyContent: 'center',
+              zIndex: 2,
+              pointerEvents: 'none',
+            }}
+          >
+            <div
               style={{
                 position: 'absolute',
-                right: '6vw',
-                bottom: 0,
-                width: '52%',
-                height: '100%',
-                display: 'flex',
+                bottom: '10%',
+                left: '50%',
+                transform: 'translateX(-50%)',
+                width: '420px',
+                height: '420px',
+                borderRadius: '50%',
+                background: 'rgba(255,255,255,0.12)',
+                filter: 'blur(60px)',
+                zIndex: 0,
+              }}
+            />
+
+            <OptimizedPicture
+              imgAs={motion.img}
+              avifSrcSet={slide.image.avifSrcSet}
+              webpSrcSet={slide.image.webpSrcSet}
+              sizes="(min-width: 1334px) 1120px, (min-width: 900px) 84vw, 0px"
+              src={slide.image.src}
+              alt={slide.title.join(' ')}
+              draggable={false}
+              loading={current === 0 ? 'eager' : 'lazy'}
+              decoding="async"
+              fetchPriority={current === 0 ? 'high' : 'low'}
+              onError={(e) => {
+                const img = e.currentTarget
+                img.style.display = 'none'
+                const fallback = img.closest?.('picture')?.nextElementSibling
+                if (fallback && fallback instanceof HTMLElement) fallback.style.display = 'flex'
+              }}
+              style={{
+                position: 'relative',
+                zIndex: 1,
+                width: isMobile
+                  ? 'clamp(180px, 60vw, 260px)'
+                  : 'clamp(280px, 42vw, 560px)',
+                height: isMobile
+                  ? 'clamp(180px, 35vh, 280px)'
+                  : 'clamp(280px, 52vh, 600px)',
+                objectFit: 'contain',
+                objectPosition: 'bottom center',
+                filter: 'drop-shadow(-24px 24px 48px rgba(0,0,0,0.3))',
+                userSelect: 'none',
+                WebkitUserDrag: 'none',
+                transformOrigin: 'center bottom',
+                x: shouldReduceMotion ? 0 : productX,
+                y: shouldReduceMotion ? 0 : productY,
+                willChange: 'transform',
+              }}
+              initial={{ scale: productScale }}
+              animate={{ scale: productScale }}
+              transition={{ type: 'spring', stiffness: 80, damping: 20 }}
+            />
+
+            <div
+              style={{
+                display: 'none',
+                fontSize: 'clamp(160px, 26vw, 340px)',
                 alignItems: 'flex-end',
                 justifyContent: 'center',
-                zIndex: 2,
-                pointerEvents: 'none',
+                height: '100%',
+                filter: 'drop-shadow(-20px 20px 48px rgba(0,0,0,0.2))',
               }}
             >
-              <div
-                style={{
-                  position: 'absolute',
-                  bottom: '10%',
-                  left: '50%',
-                  transform: 'translateX(-50%)',
-                  width: '420px',
-                  height: '420px',
-                  borderRadius: '50%',
-                  background: 'rgba(255,255,255,0.12)',
-                  filter: 'blur(60px)',
-                  zIndex: 0,
-                }}
-              />
+              {slide.fallbackEmoji}
+            </div>
+          </motion.div>
+        </AnimatePresence>
+      )}
 
-              <OptimizedPicture
-                imgAs={motion.img}
-                avifSrcSet={slide.image.avifSrcSet}
-                webpSrcSet={slide.image.webpSrcSet}
-                sizes="(min-width: 1334px) 1120px, (min-width: 900px) 84vw, 0px"
-                src={slide.image.src}
-                alt={slide.title.join(' ')}
-                draggable={false}
-                loading={current === 0 ? 'eager' : 'lazy'}
-                decoding="async"
-                fetchPriority={current === 0 ? 'high' : 'low'}
-                onError={(e) => {
-                  const img = e.currentTarget
-                  img.style.display = 'none'
-                  const fallback = img.closest?.('picture')?.nextElementSibling
-                  if (fallback && fallback instanceof HTMLElement) fallback.style.display = 'flex'
-                }}
-                style={{
-                  position: 'relative',
-                  zIndex: 1,
-                  width: 'clamp(280px, 42vw, 560px)',
-                  height: 'clamp(280px, 52vh, 600px)',
-                  objectFit: 'contain',
-                  objectPosition: 'bottom center',
-                  filter: 'drop-shadow(-24px 24px 48px rgba(0,0,0,0.3))',
-                  userSelect: 'none',
-                  WebkitUserDrag: 'none',
-                  transformOrigin: 'center bottom',
-                  x: shouldReduceMotion ? 0 : productX,
-                  y: shouldReduceMotion ? 0 : productY,
-                  willChange: 'transform',
-                }}
-                initial={{ scale: productScale }}
-                animate={{ scale: productScale }}
-                transition={{ type: 'spring', stiffness: 80, damping: 20 }}
-              />
-
-              <div
-                style={{
-                  display: 'none',
-                  fontSize: 'clamp(160px, 26vw, 340px)',
-                  alignItems: 'flex-end',
-                  justifyContent: 'center',
-                  height: '100%',
-                  filter: 'drop-shadow(-20px 20px 48px rgba(0,0,0,0.2))',
-                }}
-              >
-                {slide.fallbackEmoji}
-              </div>
-            </motion.div>
-          </AnimatePresence>
-
+      {showVisuals && (
+        <>
           <motion.div
             animate={{ y: [0, -16, 0], rotate: [0, 8, 0] }}
             transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
