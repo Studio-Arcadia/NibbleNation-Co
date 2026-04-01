@@ -913,17 +913,35 @@ function Menu({ onAddToCart }) {
                     }}
                   >
                     <div style={{
-                      width: '40px',
-                      height: '40px',
-                      borderRadius: '10px',
+                      width: '56px',
+                      height: '56px',
+                      borderRadius: '14px',
                       background: item.bg,
+                      flexShrink: 0,
+                      overflow: 'hidden',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
-                      fontSize: '20px',
-                      flexShrink: 0,
+                      fontSize: '22px',
                     }}>
-                      {item.emoji}
+                      {item.image ? (
+                        <img
+                          src={item.image.src}
+                          alt={item.name}
+                          style={{
+                            width: '100%',
+                            height: '100%',
+                            objectFit: 'cover',
+                            objectPosition: 'center',
+                            display: 'block',
+                          }}
+                          onError={(e) => {
+                            e.target.style.display = 'none'
+                          }}
+                        />
+                      ) : (
+                        item.emoji
+                      )}
                     </div>
 
                     <div style={{ flex: 1, minWidth: 0 }}>
