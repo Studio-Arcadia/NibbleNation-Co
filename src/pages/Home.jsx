@@ -639,10 +639,22 @@ function Home({ onOrderClick }) {
         <AnimatePresence>
           <motion.div
             key={current}
-            initial={{ opacity: 0, y: 60, rotate: -6, scale: 0.92 }}
-            animate={{ opacity: 1, y: 0, rotate: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -40, scale: 0.95 }}
-            transition={{ type: 'spring', stiffness: 110, damping: 16, delay: 0.1 }}
+            initial={isMobile
+              ? { opacity: 0, y: 30 }
+              : { opacity: 0, y: 60, rotate: -6, scale: 0.92 }
+            }
+            animate={isMobile
+              ? { opacity: 1, y: 0 }
+              : { opacity: 1, y: 0, rotate: 0, scale: 1 }
+            }
+            exit={isMobile
+              ? { opacity: 0 }
+              : { opacity: 0, y: -40, scale: 0.95 }
+            }
+            transition={isMobile
+              ? { duration: 0.3, ease: 'easeOut' }
+              : { type: 'spring', stiffness: 110, damping: 16, delay: 0.1 }
+            }
             style={isMobile ? {
               position: 'relative',
               width: '100%',
@@ -667,20 +679,22 @@ function Home({ onOrderClick }) {
               pointerEvents: 'none',
             }}
           >
-            <div
-              style={{
-                position: 'absolute',
-                bottom: '10%',
-                left: '50%',
-                transform: 'translateX(-50%)',
-                width: '420px',
-                height: '420px',
-                borderRadius: '50%',
-                background: 'rgba(255,255,255,0.12)',
-                filter: 'blur(60px)',
-                zIndex: 0,
-              }}
-            />
+            {!isMobile && (
+              <div
+                style={{
+                  position: 'absolute',
+                  bottom: '10%',
+                  left: '50%',
+                  transform: 'translateX(-50%)',
+                  width: '420px',
+                  height: '420px',
+                  borderRadius: '50%',
+                  background: 'rgba(255,255,255,0.12)',
+                  filter: 'blur(60px)',
+                  zIndex: 0,
+                }}
+              />
+            )}
 
             <OptimizedPicture
               imgAs={motion.img}
@@ -710,17 +724,22 @@ function Home({ onOrderClick }) {
                   : 'clamp(280px, 52vh, 600px)',
                 objectFit: 'contain',
                 objectPosition: 'bottom center',
-                filter: 'drop-shadow(-24px 24px 48px rgba(0,0,0,0.3))',
+                filter: isMobile
+                  ? 'drop-shadow(0 8px 20px rgba(0,0,0,0.2))'
+                  : 'drop-shadow(-24px 24px 48px rgba(0,0,0,0.3))',
                 userSelect: 'none',
                 WebkitUserDrag: 'none',
                 transformOrigin: 'center bottom',
-                x: shouldReduceMotion ? 0 : productX,
-                y: shouldReduceMotion ? 0 : productY,
-                willChange: 'transform',
+                x: isMobile ? 0 : (shouldReduceMotion ? 0 : productX),
+                y: isMobile ? 0 : (shouldReduceMotion ? 0 : productY),
+                willChange: isMobile ? 'auto' : 'transform',
               }}
-              initial={{ scale: productScale }}
-              animate={{ scale: productScale }}
-              transition={{ type: 'spring', stiffness: 80, damping: 20 }}
+              initial={{ scale: isMobile ? 1 : productScale }}
+              animate={{ scale: isMobile ? 1 : productScale }}
+              transition={isMobile
+                ? { duration: 0.2 }
+                : { type: 'spring', stiffness: 80, damping: 20 }
+              }
             />
 
             <div
