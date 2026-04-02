@@ -163,11 +163,11 @@ function Menu({ onAddToCart }) {
 
   const isMobile = useIsMobile()
   const [cardIndex, setCardIndex] = useState(0)
-  const [selectedSize, setSelectedSize] = useState(350)
+  const [selectedSize, setSelectedSize] = useState(250)
   const [showSwipeHint, setSwipeHint] = useState(true)
 
   useEffect(() => {
-    setSelectedSize(350)
+    setSelectedSize(250)
   }, [cardIndex])
 
   useEffect(() => {
@@ -586,7 +586,7 @@ function Menu({ onAddToCart }) {
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                         <div style={{ display: 'flex', gap: '8px' }}>
                           {[
-                            { label: '350ml', size: 350, price: allPages[cardIndex].item.price350 },
+                            { label: '250ml', size: 250, price: allPages[cardIndex].item.price350 },
                             { label: '500ml', size: 500, price: allPages[cardIndex].item.price500 },
                           ].map(opt => (
                             <motion.button
