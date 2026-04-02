@@ -519,8 +519,7 @@ export default function About() {
 
           <div style={{ marginTop: 26, display: 'flex', justifyContent: 'center', gap: 12, flexWrap: 'wrap' }}>
             {[
-              { phone: '0502780785', delay: 0.2 },
-              { phone: '0247103037', delay: 0.3 },
+              { phone: '0247103037', delay: 0.2 },
             ].map((pill) => (
               <motion.button
                 key={pill.phone}

@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { IoAddOutline, IoCallOutline, IoCloseOutline, IoLogoWhatsapp, IoRemoveOutline } from 'react-icons/io5'
+import { IoAddOutline, IoCallOutline, IoCloseOutline, IoLogoWhatsapp, IoRemoveOutline, IoTrashOutline } from 'react-icons/io5'
 import { HashRouter, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 
 import Footer from './components/Footer.jsx'
@@ -33,7 +33,7 @@ const ROUTE_META = {
 }
 
 
-function CartModal({ open, onClose, cart, total, onChangeQty }) {
+function CartModal({ open, onClose, cart, total, onChangeQty, onClearCart }) {
   const modalRef = useRef(null)
   useBodyScrollLock(open)
   useFocusTrap(open, modalRef, { onEscape: onClose })
@@ -48,11 +48,11 @@ function CartModal({ open, onClose, cart, total, onChangeQty }) {
     const msg = encodeURIComponent(
       `Hi Nibble Nation! 🧡\n\nI'd like to order:\n${items}\n\nTotal: ₵${total}\n\nPlease confirm. Thank you!`,
     )
-    window.open(`https://wa.me/233502780785?text=${msg}`, '_blank', 'noopener,noreferrer')
+    window.open(`https://wa.me/233247103037?text=${msg}`, '_blank', 'noopener,noreferrer')
   }
 
   const callNow = () => {
-    window.location.href = 'tel:0502780785'
+    window.location.href = 'tel:0247103037'
   }
 
   return (
@@ -367,7 +367,7 @@ function CartModal({ open, onClose, cart, total, onChangeQty }) {
                   }}
                 >
                   <IoCallOutline size={18} />
-                  Call 0502780785
+                  Call 0247103037
                 </motion.button>
 
                 <NavLink
@@ -396,6 +396,33 @@ function CartModal({ open, onClose, cart, total, onChangeQty }) {
                   <IoAddOutline size={18} />
                   Add More Items
                 </NavLink>
+
+                <motion.button
+                  type="button"
+                  onClick={onClearCart}
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.97 }}
+                  style={{
+                    marginTop: 8,
+                    width: '100%',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: '10px',
+                    border: '1.5px solid rgba(192,57,43,0.25)',
+                    background: 'transparent',
+                    color: '#C0392B',
+                    cursor: 'pointer',
+                    borderRadius: '14px',
+                    padding: '13px 24px',
+                    fontFamily: "'Syne', sans-serif",
+                    fontWeight: 600,
+                    fontSize: '14px',
+                  }}
+                >
+                  <IoTrashOutline size={18} />
+                  Clear Cart
+                </motion.button>
               </>
             )}
           </motion.div>
@@ -489,6 +516,8 @@ export default function App() {
     })
   }, [])
 
+  const clearCart = useCallback(() => setCart({}), [])
+
   const { cartTotal, cartCount } = useMemo(() => {
     let total = 0
     let count = 0
@@ -520,6 +549,7 @@ export default function App() {
         cart={cart}
         total={cartTotal}
         onChangeQty={changeQty}
+        onClearCart={clearCart}
       />
     </HashRouter>
   )

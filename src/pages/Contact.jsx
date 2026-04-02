@@ -53,7 +53,7 @@ export default function Contact() {
 
   const infoItems = useMemo(
     () => [
-      { icon: <IoCallOutline size={22} color="var(--orange)" />, label: 'Phone', value: '0502780785 / 0247103037' },
+      { icon: <IoCallOutline size={22} color="var(--orange)" />, label: 'Phone', value: '0247103037' },
       {
         icon: <IoLocationOutline size={22} color="var(--orange)" />,
         label: 'Location',
@@ -68,7 +68,7 @@ export default function Contact() {
 
   const openWhatsApp = () => {
     const message = encodeURIComponent("Hi Nibble Nation! I'd like to place an order.")
-    window.open(`https://wa.me/233502780785?text=${message}`, '_blank', 'noopener,noreferrer')
+    window.open(`https://wa.me/233247103037?text=${message}`, '_blank', 'noopener,noreferrer')
   }
 
   const resetForm = () => {
@@ -185,7 +185,7 @@ export default function Contact() {
             >
               <IoCallOutline size={18} color="var(--orange)" aria-hidden="true" />
               <span style={{ fontFamily: "'Syne', sans-serif", fontWeight: 700, fontSize: 14, color: 'var(--dark)' }}>
-                0502780785
+                0247103037
               </span>
             </motion.div>
 

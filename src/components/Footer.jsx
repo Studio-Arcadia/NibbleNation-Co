@@ -15,7 +15,7 @@ export default function Footer() {
   const openSnapchat = () => window.open('https://snapchat.com/add/ella.xion', '_blank', 'noopener,noreferrer')
   const openInstagram = () => window.open('https://instagram.com', '_blank', 'noopener,noreferrer')
   const callPhone = () => {
-    window.location.href = 'tel:0502780785'
+    window.location.href = 'tel:0247103037'
   }
 
   return (
