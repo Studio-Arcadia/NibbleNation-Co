@@ -141,3 +141,28 @@ positive). It agrees with A on contrast (F28–F31) and the eyebrow (F9).
 3. Are the seven fonts and the gradients fixed brand elements, or may they be reduced (two families, flat
    colours)?
 4. Should the hero keep auto-advancing (it needs a pause control to pass WCAG), or become a still hero?
+
+## After (branches chore/design-skills → perf/images → perf/fonts-budgets → seo/prerender → fix/order-a11y-motion)
+
+Lighthouse mobile, median of 3, both builds served locally with gzip (same machine, same server):
+
+| | Home before → after | Menu before → after |
+|---|---|---|
+| Performance | 77 → **81** | 67 → **86** |
+| Accessibility | 89 → **93** | 89 → **95** |
+| Best practices / SEO | 100 / 100 → 100 / 100 | 100 / 100 → 100 / 100 |
+| LCP (simulated) | 5.3 s → **4.1 s** | 4.5 s → **3.5 s** |
+| FCP (simulated) | 2.1 s → 3.0 s ✗ | 2.1 s → 2.9 s ✗ |
+| Speed Index | 4.1 s → **3.0 s** | 3.6 s → **2.9 s** |
+| TBT | 53 ms → 60 ms | 682 ms → **72 ms** |
+| Observed FCP / LCP (unthrottled) | 660 / 1460 ms → **479 / 479 ms** | 721 / 1554 ms → **554 / 554 ms** |
+| Transfer | 547 → 540 KiB | 564 → **423 KiB** |
+
+The simulated FCP is slower: the prerendered HTML now requests the hero image (fetchpriority=high) and
+two preloaded fonts before first paint, and Lighthouse's throttling model puts them on the first-paint
+path. In the browser, first paint and LCP both came earlier. Removing the font preloads did not change
+it. The real remaining weight is 7 font families (~250 KB) and 126 kB of gzipped JS (framer-motion):
+both need owner decisions or a larger refactor (LazyMotion).
+
+Fixed: F1–F5, F21–F23, F25–F27, F30–F40 (motion), F48, F53, F54, F58–F60; F6 and F8 partly.
+Waiting on the owner: everything in docs/PROPOSED-COPY.md (wording, claims, fonts, gradients).
