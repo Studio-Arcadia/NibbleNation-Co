@@ -8,10 +8,9 @@ import { aboutImages, menuImages } from '../imageSources.js'
 import { reveal } from '../hooks/useReveal.js'
 
 const stats = [
-  { value: '5+', label: 'Juice Flavours' },
+  { value: '4', label: 'Drinks on the menu' },
   { value: '100%', label: 'Natural Ingredients' },
-  { value: '2', label: 'Campus Locations (coming soon)' },
-  { value: '★★★★★', label: 'Student Rating' },
+  // TODO(owner): a rating, locations or other numbers only once they are real.
 ]
 
 const values = [
@@ -40,7 +39,7 @@ export default function About() {
   const isSmUp = useMediaQuery('(min-width: 560px)')
 
   const originColumns = isLgUp ? '1.1fr 0.9fr' : '1fr'
-  const statsColumns = isLgUp ? 'repeat(4, 1fr)' : isSmUp ? 'repeat(2, 1fr)' : '1fr'
+  const statsColumns = isSmUp ? `repeat(${stats.length}, 1fr)` : '1fr'
   const valueColumns = isLgUp ? 'repeat(3, 1fr)' : '1fr'
 
   return (
@@ -50,7 +49,7 @@ export default function About() {
         style={{
           position: 'relative',
           overflow: 'hidden',
-          background: 'linear-gradient(135deg, #E06500 0%, #C07000 100%)',
+          background: '#B85000',
           padding: 'clamp(120px, 18vh, 160px) 6vw 80px',
         }}
       >
@@ -261,7 +260,7 @@ export default function About() {
                 aspectRatio: isLgUp ? undefined : '4 / 5',
                 height: isLgUp ? '100%' : undefined,
                 minHeight: isLgUp ? 0 : undefined,
-                background: 'linear-gradient(135deg, var(--orange) 0%, var(--orange-deep) 100%)',
+                background: 'var(--orange-deep)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -292,15 +291,6 @@ export default function About() {
                   transform: 'scale(1.03)',
                   userSelect: 'none',
                   WebkitUserDrag: 'none',
-                }}
-              />
-              <div
-                aria-hidden="true"
-                style={{
-                  position: 'absolute',
-                  inset: 0,
-                  background:
-                    'radial-gradient(circle at 30% 20%, rgba(255,217,61,0.25) 0%, rgba(255,217,61,0) 65%)',
                 }}
               />
               <div
@@ -494,7 +484,7 @@ export default function About() {
 
           <div style={{ marginTop: 26, display: 'flex', justifyContent: 'center', gap: 12, flexWrap: 'wrap' }}>
             {[
-              { phone: '0247103037', delay: 0.2 },
+              { phone: '0247103037', label: '024 710 3037', delay: 0.2 },
             ].map((pill) => (
               <motion.button
                 key={pill.phone}
@@ -536,7 +526,7 @@ export default function About() {
                 >
                   <IoCallOutline size={18} />
                 </span>
-                {pill.phone}
+                {pill.label}
               </motion.button>
             ))}
           </div>

@@ -1,6 +1,6 @@
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { IoAddOutline, IoCallOutline, IoCloseOutline, IoLogoWhatsapp, IoRemoveOutline, IoTrashOutline } from 'react-icons/io5'
+import { IoAddOutline, IoBagHandleOutline, IoCallOutline, IoCloseOutline, IoLogoWhatsapp, IoRemoveOutline, IoTrashOutline } from 'react-icons/io5'
 import { NavLink, Route, Routes, useLocation } from 'react-router-dom'
 
 import Footer from './components/Footer.jsx'
@@ -101,7 +101,7 @@ function CartModal({ open, onClose, cart, total, onChangeQty, onClearCart }) {
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                 <div style={{ fontFamily: "'Playfair Display', serif", fontSize: 36, fontWeight: 700, color: 'var(--dark)' }}>
-                  Your Order 🛒
+                  Your order
                 </div>
                 {cartCount > 0 && (
                   <div
@@ -147,8 +147,8 @@ function CartModal({ open, onClose, cart, total, onChangeQty, onClearCart }) {
 
             {entries.length === 0 ? (
               <div style={{ textAlign: 'center', padding: '40px 0' }}>
-                <div style={{ fontSize: 56 }} aria-hidden="true">
-                  🛒
+                <div aria-hidden="true" style={{ color: 'var(--orange-deep)' }}>
+                  <IoBagHandleOutline size={48} />
                 </div>
                 <div
                   style={{
@@ -159,7 +159,7 @@ function CartModal({ open, onClose, cart, total, onChangeQty, onClearCart }) {
                     color: 'var(--dark)',
                   }}
                 >
-                  Your cart is empty
+                  Nothing in your order yet
                 </div>
                 <div
                   style={{
@@ -170,7 +170,7 @@ function CartModal({ open, onClose, cart, total, onChangeQty, onClearCart }) {
                     lineHeight: 1.7,
                   }}
                 >
-                  Browse the menu and add your favourites!
+                  Add items from the menu, or just message us on WhatsApp.
                 </div>
                 <NavLink
                   to="/menu"
@@ -235,7 +235,7 @@ function CartModal({ open, onClose, cart, total, onChangeQty, onClearCart }) {
                     }}
                   >
                     <IoCallOutline size={18} />
-                    Call 0247103037
+                    Call 024 710 3037
                   </motion.button>
                 </div>
               </div>
@@ -372,8 +372,7 @@ function CartModal({ open, onClose, cart, total, onChangeQty, onClearCart }) {
                     fontFamily: "'Syne', sans-serif",
                     fontWeight: 700,
                     fontSize: '15px',
-                    background: 'linear-gradient(135deg, #25D366, #128C7E)',
-                    boxShadow: '0 6px 24px rgba(37,211,102,0.3)',
+                    background: '#075E54',
                   }}
                 >
                   <IoLogoWhatsapp size={22} />
@@ -403,7 +402,7 @@ function CartModal({ open, onClose, cart, total, onChangeQty, onClearCart }) {
                   }}
                 >
                   <IoCallOutline size={18} />
-                  Call 0247103037
+                  Call 024 710 3037
                 </motion.button>
 
                 <NavLink

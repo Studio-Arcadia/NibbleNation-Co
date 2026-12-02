@@ -1,12 +1,12 @@
 import { motion } from 'framer-motion'
-import { IoCallOutline, IoLogoInstagram, IoLogoSnapchat } from 'react-icons/io5'
+import { IoCallOutline, IoLogoSnapchat } from 'react-icons/io5'
 import { NavLink } from 'react-router-dom'
 
 import { SITE } from '../content/site.js'
 
 const navLinks = [
   { to: '/', label: 'Home', end: true },
-  { to: '/about', label: 'About Us' },
+  { to: '/about', label: 'About' },
   { to: '/menu', label: 'Menu' },
   { to: '/contact', label: 'Contact' },
 ]
@@ -15,7 +15,7 @@ const menuLinks = ['Pine Fusion', 'Mango Ecstasy', 'Pine Mist', 'Floral Elixir',
 
 export default function Footer() {
   const openSnapchat = () => window.open('https://snapchat.com/add/ella.xion', '_blank', 'noopener,noreferrer')
-  const openInstagram = () => window.open('https://instagram.com', '_blank', 'noopener,noreferrer')
+  // TODO(owner): Instagram profile URL. The icon pointed at instagram.com itself, so it is hidden until then.
   const callPhone = () => {
     window.location.href = 'tel:0247103037'
   }
@@ -69,15 +69,6 @@ export default function Footer() {
                 >
                   <IoCallOutline size={18} />
                 </motion.button>
-                <motion.button
-                  type="button"
-                  className="nn-footer-iconBtn"
-                  aria-label="Instagram"
-                  onClick={openInstagram}
-                  whileTap={{ scale: 0.97 }}
-                >
-                  <IoLogoInstagram size={18} />
-                </motion.button>
               </div>
             </div>
 
@@ -115,7 +106,7 @@ export default function Footer() {
           <div className="nn-footer-bottomText">© 2026 Nibble Nation. All rights reserved.</div>
           <div className="nn-footer-bottomRight">
             <a className="nn-footer-credit" href={SITE.builtBy.url} target="_blank" rel="noopener">
-              Developed by Arcadia
+              Website by Arcadia Studio
             </a>
           </div>
         </div>

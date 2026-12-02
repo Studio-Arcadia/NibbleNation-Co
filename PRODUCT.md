@@ -46,9 +46,8 @@ A campus vendor that is on WhatsApp and Snapchat, prices in cedis, and sells Gha
   - MashKe: ₵10 (flavour changes; ask).
   - Custom Order: price on request.
   - Combo: four samosas and one Pine Fusion, ₵25.
-- **OPEN:** "Kenkey Puree" appears in the homepage marquee and the contact form but not on the menu.
-  Is it sold, and at what price?
-- **OPEN:** Is the "Contact" form meant to send anywhere? Today it shows "Message Sent!" but sends nothing.
+- **OPEN:** "Kenkey Puree" was advertised but not on the menu; removed until it is (price needed).
+- The Contact form sends through WhatsApp (it used to show "Message Sent!" and send nothing).
 
 ## Brand Commitments
 - Name: Nibble Nation. Line: "Juice up your day, nibble your way." **(inferred from footer copy)**
@@ -62,8 +61,7 @@ A campus vendor that is on WhatsApp and Snapchat, prices in cedis, and sells Gha
 ## Evidence on Hand
 - Real product photos (see above) and the founders' origin story on About.
 - **None exist and none may be invented:** reviews, ratings, customer counts, a second location,
-  awards or press. The About page currently shows "★★★★★ Student Rating" and "2 Campus Locations
-  (coming soon)"; neither is backed by anything in the repo.
+  awards or press. (The About page's unbacked rating and locations tiles were removed on 2026-12-02.)
 - **OPEN:** Instagram profile URL (the footer icon points at instagram.com itself).
 - **OPEN:** reply time on WhatsApp (the site says "we usually reply within minutes").
 

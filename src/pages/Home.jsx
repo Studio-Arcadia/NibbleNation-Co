@@ -13,53 +13,49 @@ import { blobImages, productImages, whyImages } from '../imageSources.js'
 const slides = [
   {
     id: 1,
-    eyebrow: 'Fresh Daily',
     title: ['Pine', 'Fusion'],
     subtitle:
-      'Pineapple and ginger blended to perfection. Fresh, zesty, and naturally energizing, made every morning just for you.',
-    price: '250 ml — ₵10  |  500ml — ₵20',
+      'Pineapple and ginger, pressed every morning at Pentagon.',
+    price: '250 ml — ₵10  |  500 ml — ₵20',
     image: productImages.pineFusion,
     fallbackEmoji: '🥤',
-    bg: 'linear-gradient(135deg, #E06500 0%, #FF9500 60%, #FFB347 100%)',
+    bg: '#B85000',
     blob1: blobImages.pineapple,
     blob2: blobImages.ginger,
   },
   {
     id: 2,
-    eyebrow: 'Crispy Treats',
     title: ['Spring', 'Rolls'],
     subtitle:
       'Golden, crispy spring rolls filled with rich, savory goodness. Comes in a pack of 7, perfect for a quick bite anytime.',
     price: 'Pack of 7 — ₵30 ',
     image: productImages.springRolls,
     fallbackEmoji: '🥟',
-    bg: 'linear-gradient(135deg, #9B2D00 0%, #D94F00 50%, #FF7A3D 100%)',
+    bg: '#9B2D00',
     blob1: blobImages.mincedMeat,
     blob2: blobImages.uncookedRolls,
   },
   {
     id: 3,
-    eyebrow: 'Tropical Bliss',
     title: ['Mango', 'Ecstasy'],
     subtitle:
-      'Ripe mango meets fresh ginger in the most luxurious tropical juice blend. Pure ecstasy in a bottle.',
-    price: '250 ml — ₵10  |  500ml — ₵20',
+      'Ripe mango and ginger, pressed every morning.',
+    price: '250 ml — ₵10  |  500 ml — ₵20',
     image: productImages.mangoEcstasy,
     fallbackEmoji: '🥭',
-    bg: 'linear-gradient(135deg, #C07000 0%, #F0A000 55%, #FFD93D 100%)',
+    bg: '#A65F00',
     blob1: blobImages.mango,
     blob2: blobImages.mint,
   },
   {
     id: 4,
-    eyebrow: 'Fan Favourite',
     title: ['Crispy', 'Samosa'],
     subtitle:
-      'Flaky, golden samosas with a perfectly spiced filling. Comes in a pack of 6, a true UG campus favorite.',
+      'Flaky, golden samosas with a perfectly spiced filling. Comes in a pack of 6.',
     price: 'Pack of 6 — ₵30 ',
     image: productImages.samosa,
     fallbackEmoji: '🫔',
-    bg: 'linear-gradient(135deg, #2E1A00 0%, #7B3F00 50%, #C47A00 100%)',
+    bg: '#7B3F00',
     blob1: blobImages.friedSamosa,
     blob2: blobImages.mincedMeat,
   },
@@ -69,12 +65,10 @@ const marqueeItems = [
   'Pine Fusion',
   'Mango Ecstasy',
   'Pine Mist',
-  'Floral Elixir',
-  'Kenkey Puree',
+  'Floral Elixir (Sobolo)',
   'Spring Rolls',
   'Samosa',
   'MashKe',
-  'Sobolo',
 ]
 
 const whyItems = [
@@ -88,7 +82,7 @@ const whyItems = [
     image: whyImages.fresh,
     emoji: '⚡',
     title: 'Made Fresh Daily',
-    desc: 'Every batch prepared on-site at Pent Block A so you always get peak freshness.',
+    desc: 'Every batch prepared on-site at Pentagon Hostel, Block A.',
   },
   {
     image: whyImages.delivery,
@@ -103,29 +97,29 @@ const menuPreviewItems = [
     image: productImages.pineFusion,
     fallbackEmoji: '🍍',
     name: 'Pine Fusion',
-    price: '₵10 / ₵20',
-    grad: 'linear-gradient(135deg,#FFF3CD,#FFD93D)',
+    price: '250 ml ₵10\n500 ml ₵20',
+    grad: '#FFE9A8',
   },
   {
     image: productImages.mangoEcstasy,
     fallbackEmoji: '🥭',
     name: 'Mango Ecstasy',
-    price: '₵10 / ₵20',
-    grad: 'linear-gradient(135deg,#FFF0CC,#FFB347)',
+    price: '250 ml ₵10\n500 ml ₵20',
+    grad: '#FFDDA6',
   },
   {
     image: productImages.springRolls,
     fallbackEmoji: '🥟',
     name: 'Spring Rolls',
-    price: '₵30 combo',
-    grad: 'linear-gradient(135deg,#FFF0E0,#FFB870)',
+    price: 'Pack of 7 · ₵30',
+    grad: '#FFE2C2',
   },
   {
     image: productImages.samosa,
     fallbackEmoji: '🫔',
     name: 'Samosa',
-    price: '₵30 combo',
-    grad: 'linear-gradient(135deg,#FFF3E0,#FFC97A)',
+    price: 'Pack of 6 · ₵30',
+    grad: '#FFE6C4',
   },
 ]
 
@@ -223,7 +217,7 @@ function Home({ onOrderClick }) {
             fontFamily: "'Inter', sans-serif",
             fontWeight: 600,
             fontSize: 12,
-            color: 'rgba(255,255,255,0.78)',
+            color: 'rgba(255,255,255,0.92)',
             letterSpacing: '0.2px',
           }}
         >
@@ -303,6 +297,7 @@ function Home({ onOrderClick }) {
           alignItems: isMobile ? 'flex-start' : 'center',
         }}
       >
+      <h1 className="nn-srOnly">Nibble Nation: fresh juice and snacks at Pentagon Hostel, University of Ghana</h1>
       <AnimatePresence>
         <motion.div
           key={current}
@@ -411,23 +406,6 @@ function Home({ onOrderClick }) {
         </motion.div>
       )}
 
-      <div
-        aria-hidden="true"
-        style={{
-          position: 'absolute',
-          bottom: '5%',
-          left: '4vw',
-          fontFamily: "'Bebas Neue', sans-serif",
-          fontSize: 'clamp(100px, 18vw, 220px)',
-          color: 'rgba(255,255,255,0.07)',
-          letterSpacing: -4,
-          pointerEvents: 'none',
-          zIndex: 1,
-        }}
-      >
-        {String(slide.id).padStart(2, '0')}
-      </div>
-
       <motion.div
         key={`content-${current}`}
         variants={contentVariants}
@@ -445,33 +423,10 @@ function Home({ onOrderClick }) {
           height: isMobile ? 'auto' : '100%',
         }}
       >
-        <motion.div variants={itemVariants}>
-          <span
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 8,
-              background: 'rgba(255,255,255,0.2)',
-              backdropFilter: 'blur(8px)',
-              border: '1px solid rgba(255,255,255,0.3)',
-              borderRadius: 999,
-              padding: '6px 16px',
-              fontSize: 12,
-              fontWeight: 600,
-              letterSpacing: 2,
-              textTransform: 'uppercase',
-              color: 'white',
-              marginBottom: 20,
-            }}
-          >
-            <span style={{ width: 6, height: 6, background: '#FFD93D', borderRadius: '50%' }} />
-            {slide.eyebrow}
-          </span>
-        </motion.div>
-
-        <motion.h1
+        <motion.h2
           variants={itemVariants}
           style={{
+            fontWeight: 400,
             fontFamily: "'Bebas Neue', sans-serif",
             fontSize: 'clamp(52px, 8vw, 110px)',
             lineHeight: 0.9,
@@ -484,13 +439,13 @@ function Home({ onOrderClick }) {
           {slide.title[0]}
           <br />
           {slide.title[1]}
-        </motion.h1>
+        </motion.h2>
 
         <motion.p
           variants={itemVariants}
           style={{
             fontSize: 'clamp(14px, 1.8vw, 18px)',
-            color: 'rgba(255,255,255,0.85)',
+            color: 'rgba(255,255,255,0.95)',
             maxWidth: 380,
             lineHeight: 1.65,
             marginBottom: 24,
@@ -825,21 +780,6 @@ function Home({ onOrderClick }) {
         >
           <div>
             <div>
-              <div
-                style={{
-                  fontFamily: "'Syne', sans-serif",
-                  fontWeight: 800,
-                  fontSize: 13,
-                  letterSpacing: 2,
-                  textTransform: 'uppercase',
-                  color: 'var(--orange-deep)',
-                  marginBottom: 10,
-                }}
-              >
-                Our Menu
-              </div>
-            </div>
-            <div>
               <h2
                 style={{
                   fontFamily: "'Playfair Display', serif",
@@ -851,7 +791,7 @@ function Home({ onOrderClick }) {
                   color: 'var(--dark)',
                 }}
               >
-                Taste Everything.
+                The menu.
               </h2>
             </div>
           </div>
@@ -915,15 +855,6 @@ function Home({ onOrderClick }) {
                   position: 'relative',
                 }}
               >
-                <div
-                  aria-hidden="true"
-                  style={{
-                    position: 'absolute',
-                    inset: 0,
-                    background:
-                      'linear-gradient(180deg, rgba(255,255,255,0.35) 0%, rgba(255,255,255,0) 55%)',
-                  }}
-                />
                 <ResponsiveImage
                   showSkeleton
                   image={item.image}
@@ -976,7 +907,8 @@ function Home({ onOrderClick }) {
                     fontWeight: 700,
                     fontSize: 26,
                     color: 'var(--orange-deep)',
-                    lineHeight: 1,
+                    lineHeight: 1.1,
+                    whiteSpace: 'pre-line',
                   }}
                 >
                   {item.price}
@@ -1007,7 +939,7 @@ function Home({ onOrderClick }) {
               Ready to <span style={{ color: 'var(--orange-deep)' }}>Order?</span>
             </h2>
             <div style={{ fontSize: 'clamp(20px, 3vw, 36px)', marginTop: 10 }}>
-              We&apos;re at Pent Block A
+              We&apos;re at Pentagon Hostel, Block A
             </div>
           </div>
         </div>

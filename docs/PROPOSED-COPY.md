@@ -1,8 +1,15 @@
-# Proposed wording changes (not applied)
+# Wording changes
 
-Nothing here is on the site yet. Each row is a change to text visitors read, waiting for the owner's
-yes/no. Reply with the IDs you approve (e.g. "C1, C3, C5–C8 yes; C2 no"), and give the facts marked
-**need**.
+Applied on branch content/copy-and-look after the owner said "go ahead with fixes" (2026-12-02):
+C1–C6, C8–C15, C18–C27, and from F: ghost numbers deleted, flat colours, hero text contrast.
+Where a fact was missing the safe option was taken: the claim is removed or neutral (C2, C4, C5, C6).
+
+**Still open (need the owner's facts or decision):** C7 ("100% Natural / No preservatives", kept as is),
+C16 (opening hours), C17 (delivery area and fee), Instagram handle, WhatsApp reply time, Kenkey Puree
+(removed; add it back to the menu if sold), "2 Campus Locations" (removed; add back when real), and from
+F: two or three type families instead of seven, the carousel (keep or a still hero), a full menu list on
+/menu, a visible questions section. Eyebrow labels on About and Contact ("Our Story", "Get in touch"…)
+were not in the list and are unchanged.
 
 ## A. Remove or confirm claims (the site must not invent proof)
 

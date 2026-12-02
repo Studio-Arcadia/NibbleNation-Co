@@ -94,27 +94,10 @@ function Menu({ onAddToCart }) {
         style={{
           position: 'relative',
           overflow: 'hidden',
-          background: 'linear-gradient(135deg, #F07500 0%, #FFB347 100%)',
+          background: '#B85000',
           padding: 'clamp(120px, 18vh, 160px) 6vw 72px',
         }}
       >
-        <div
-          aria-hidden="true"
-          style={{
-            position: 'absolute',
-            bottom: 0,
-            right: '6vw',
-            fontFamily: "'Playfair Display', serif",
-            fontSize: 220,
-            color: 'rgba(255,255,255,0.06)',
-            pointerEvents: 'none',
-            lineHeight: 1,
-            userSelect: 'none',
-          }}
-        >
-          08
-        </div>
-
         <div
           style={{
             maxWidth: 1080,
@@ -166,7 +149,7 @@ function Menu({ onAddToCart }) {
       </section>
 
       <div style={{
-        background: 'linear-gradient(160deg, #1A0E00 0%, #2C1800 60%, #0D0700 100%)',
+        background: 'var(--dark)',
         padding: 'clamp(40px, 6vw, 80px) clamp(16px, 5vw, 6vw) clamp(60px, 8vw, 100px)',
         display: 'flex',
         flexDirection: 'column',
@@ -481,8 +464,8 @@ function Menu({ onAddToCart }) {
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                         <div style={{ display: 'flex', gap: '8px' }}>
                           {[
-                            { label: '250ml', size: 250, price: allPages[cardIndex].item.price350 },
-                            { label: '500ml', size: 500, price: allPages[cardIndex].item.price500 },
+                            { label: '250 ml', size: 250, price: allPages[cardIndex].item.price350 },
+                            { label: '500 ml', size: 500, price: allPages[cardIndex].item.price500 },
                           ].map(opt => (
                             <motion.button
                               key={opt.size}
@@ -572,7 +555,7 @@ function Menu({ onAddToCart }) {
                         ? (selectedSize === 500 ? item.price500 : item.price350)
                         : item.price350 || item.price || 0
                       const label = item.price350 && item.price500
-                        ? `${item.name} (${selectedSize}ml)`
+                        ? `${item.name} (${selectedSize} ml)`
                         : item.name
                       onAddToCart(label, price)
                       showToast(item.name)
@@ -612,13 +595,6 @@ function Menu({ onAddToCart }) {
                 alignItems: 'center',
                 zIndex: 1,
               }}>
-                <span style={{
-                  fontFamily: "'Bebas Neue', sans-serif",
-                  fontSize: 'clamp(12px, 1.5vw, 15px)',
-                  color: 'rgba(26,14,0,0.18)',
-                }}>
-                  0{cardIndex + 1}
-                </span>
                 <div style={{
                   width: 'clamp(28px, 5vw, 48px)',
                   height: '1px',
@@ -922,7 +898,7 @@ function Menu({ onAddToCart }) {
               lineHeight: 1.6,
             }}
           >
-            Call 0247103037 — or order via Snapchat: ella.xion / joihr2020
+            Call 024 710 3037, or order on Snapchat: ella.xion / joihr2020
           </p>
 
           <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
