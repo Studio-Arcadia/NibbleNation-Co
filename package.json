@@ -9,7 +9,11 @@
     "preview": "vite preview --configLoader native",
     "images": "node scripts/optimize-images.mjs",
     "budgets": "node scripts/budgets.mjs",
-    "indexnow": "node scripts/indexnow.mjs"
+    "indexnow": "node scripts/indexnow.mjs",
+    "prepare": "git config core.hooksPath .githooks || true",
+    "lastmod": "node scripts/lastmod.mjs",
+    "test:e2e": "playwright test",
+    "check": "npm run build && playwright test && node scripts/budgets.mjs"
   },
   "dependencies": {
     "framer-motion": "^11.18.2",
@@ -19,6 +23,7 @@
     "react-router-dom": "^6.30.3"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
     "@vitejs/plugin-react": "^6.0.1",
     "sharp": "^0.34.5",
     "vite": "^8.0.3"

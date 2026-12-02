@@ -3,8 +3,7 @@
  * by vercel.json's cleanUrls), plus dist/sitemap.xml and dist/llms.txt, all from src/content.
  * Crawlers and visitors without JavaScript get the whole page; the browser then hydrates it.
  */
-import { execFileSync } from 'node:child_process'
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { build } from 'vite'
@@ -45,33 +44,13 @@ function write(file, text) {
   writeFileSync(target, text)
 }
 
-/**
- * The date each page's content last changed, from git. A shallow clone (Vercel clones shallowly) or
- * no git means no <lastmod>: better none than a wrong one.
- */
+/** Per-page dates from src/generated/lastmod.json (kept current by the pre-commit hook). */
 function lastModified() {
-  try {
-    const git = (...args) => execFileSync('git', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()
-    if (git('rev-parse', '--is-shallow-repository') === 'true') {
-      try {
-        execFileSync('git', ['fetch', '--unshallow', '--quiet'], { stdio: 'ignore', timeout: 60_000 })
-      } catch {
-        // no history available; handled below
-      }
-    }
-    if (git('rev-parse', '--is-shallow-repository') !== 'false') {
-      console.warn('prerender: shallow clone, so the sitemap has no <lastmod>')
-      return {}
-    }
-    const dates = {}
-    for (const { path, sources } of PAGES) {
-      const date = git('log', '-1', '--format=%cs', '--', ...sources, 'src/content/site.js')
-      if (/^\d{4}-\d{2}-\d{2}$/.test(date)) dates[path] = date
-    }
-    return dates
-  } catch {
+  if (!existsSync('src/generated/lastmod.json')) {
+    console.warn('prerender: no src/generated/lastmod.json, so the sitemap has no <lastmod>')
     return {}
   }
+  return JSON.parse(readFileSync('src/generated/lastmod.json', 'utf8'))
 }
 
 for (const { path } of PAGES) write(path === '/' ? 'index.html' : `${path.slice(1)}.html`, page(path))

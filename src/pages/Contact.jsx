@@ -54,7 +54,7 @@ export default function Contact() {
         value: 'Pentagon Hostel, University of Ghana, Legon',
       },
       { icon: <IoLogoSnapchat size={22} color="var(--orange)" />, label: 'Snapchat', value: 'ella.xion / joihr2020' },
-      { icon: <IoTimeOutline size={22} color="var(--orange)" />, label: 'Hours', value: 'Daily — Morning until Evening' },
+      { icon: <IoTimeOutline size={22} color="var(--orange)" />, label: 'Hours', value: 'Every day, 8 am – 5 pm' },
       { icon: <IoLocationOutline size={22} color="var(--orange)" />, label: 'Block', value: 'Block A' },
     ],
     [],
@@ -111,7 +111,7 @@ export default function Contact() {
               style={{
                 color: 'var(--orange)',
                 fontSize: 11,
-                fontFamily: "'Syne', sans-serif",
+                fontFamily: "'DM Sans', sans-serif",
                 fontWeight: 700,
                 letterSpacing: 3,
                 textTransform: 'uppercase',
@@ -184,7 +184,7 @@ export default function Contact() {
               }}
             >
               <IoCallOutline size={18} color="var(--orange)" aria-hidden="true" />
-              <span style={{ fontFamily: "'Syne', sans-serif", fontWeight: 700, fontSize: 14, color: 'var(--dark)' }}>
+              <span style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 700, fontSize: 14, color: 'var(--dark)' }}>
                 024 710 3037
               </span>
             </motion.div>
@@ -205,7 +205,7 @@ export default function Contact() {
               }}
             >
               <IoLocationOutline size={18} color="var(--orange)" aria-hidden="true" />
-              <span style={{ fontFamily: "'Syne', sans-serif", fontWeight: 700, fontSize: 14, color: 'var(--dark)' }}>
+              <span style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 700, fontSize: 14, color: 'var(--dark)' }}>
                 Pentagon Hostel, Block A
               </span>
             </motion.div>
@@ -229,7 +229,7 @@ export default function Contact() {
           <div>
             <motion.div
               style={{
-                fontFamily: "'Syne', sans-serif",
+                fontFamily: "'DM Sans', sans-serif",
                 fontWeight: 700,
                 fontSize: 22,
                 color: 'var(--dark)',
@@ -329,7 +329,7 @@ export default function Contact() {
                   lineHeight: 1.6,
                 }}
               >
-                Tap below to start a chat.
+                Tap below to start a chat — we usually reply within minutes.
               </div>
               <motion.button
                 type="button"
@@ -345,7 +345,7 @@ export default function Contact() {
                   cursor: 'pointer',
                   background: 'var(--dark)',
                   color: 'white',
-                  fontFamily: "'Syne', sans-serif",
+                  fontFamily: "'DM Sans', sans-serif",
                   fontWeight: 700,
                   fontSize: 15,
                   padding: 16,
@@ -362,7 +362,7 @@ export default function Contact() {
           <div>
             <motion.div
               style={{
-                fontFamily: "'Syne', sans-serif",
+                fontFamily: "'DM Sans', sans-serif",
                 fontWeight: 700,
                 fontSize: 22,
                 color: 'var(--dark)',
@@ -421,7 +421,7 @@ export default function Contact() {
                     borderRadius: 14,
                     background: 'var(--orange)',
                     color: 'white',
-                    fontFamily: "'Syne', sans-serif",
+                    fontFamily: "'DM Sans', sans-serif",
                     fontWeight: 700,
                     fontSize: 15,
                     padding: '14px 22px',
@@ -588,7 +588,7 @@ export default function Contact() {
                       cursor: 'pointer',
                       background: 'var(--orange)',
                       color: 'white',
-                      fontFamily: "'Syne', sans-serif",
+                      fontFamily: "'DM Sans', sans-serif",
                       fontWeight: 700,
                       fontSize: '15px',
                       padding: '16px 36px',
@@ -622,7 +622,7 @@ export default function Contact() {
             <motion.div
               style={{
                 color: 'var(--orange)',
-                fontFamily: "'Syne', sans-serif",
+                fontFamily: "'DM Sans', sans-serif",
                 fontWeight: 800,
                 fontSize: 12,
                 letterSpacing: 2,
@@ -708,7 +708,7 @@ export default function Contact() {
               }}
             >
               <IoMapOutline size={64} color="white" aria-hidden="true" />
-              <div style={{ fontFamily: "'Syne', sans-serif", fontWeight: 700, fontSize: 16, color: 'white' }}>
+              <div style={{ fontFamily: "'DM Sans', sans-serif", fontWeight: 700, fontSize: 16, color: 'white' }}>
                 Pentagon Hostel, Legon
               </div>
               <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 13, color: 'rgba(255,255,255,0.7)' }}>
@@ -728,7 +728,7 @@ export default function Contact() {
                   background: 'var(--orange)',
                   color: 'white',
                   textDecoration: 'none',
-                  fontFamily: "'Syne', sans-serif",
+                  fontFamily: "'DM Sans', sans-serif",
                   fontWeight: 700,
                   fontSize: 13,
                 }}

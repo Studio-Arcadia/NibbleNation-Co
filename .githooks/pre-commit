@@ -1,0 +1,3 @@
+#!/bin/sh
+# Keep the sitemap's <lastmod> dates current (see scripts/lastmod.mjs).
+node scripts/lastmod.mjs >/dev/null && git add src/generated/lastmod.json

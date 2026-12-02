@@ -125,7 +125,9 @@ const menuPreviewItems = [
 
 /** Strong ease-out for UI motion; every transition here stays under 300 ms. */
 const EASE_OUT = [0.23, 1, 0.32, 1]
-const QUICK = { duration: 0.26, ease: EASE_OUT }
+/** Hero slide changes: the owner wants a slow 1.5 s fade, a new slide every 3 s. */
+const SLIDE_FADE = { duration: 1.5, ease: 'easeInOut' }
+const SLIDE_EVERY_MS = 3000
 
 const WHATSAPP_ORDER = `${SITE.whatsapp}?text=${encodeURIComponent("Hi Nibble Nation! I'd like to place an order.")}`
 
@@ -148,7 +150,7 @@ function WhatsAppLink({ tone = 'light' }) {
         border: light ? '1.5px solid rgba(255,255,255,0.7)' : 'none',
         background: light ? 'rgba(26,14,0,0.18)' : 'var(--dark)',
         color: 'white',
-        fontFamily: "'Inter', sans-serif",
+        fontFamily: "'DM Sans', sans-serif",
         fontWeight: 700,
         fontSize: 15,
         textDecoration: 'none',
@@ -198,7 +200,7 @@ function Home({ onOrderClick }) {
       return (
         <span
           style={{
-            fontFamily: "'Inter', sans-serif",
+            fontFamily: "'DM Sans', sans-serif",
             fontWeight: 700,
             fontSize: 13,
             color: 'white',
@@ -214,7 +216,7 @@ function Home({ onOrderClick }) {
       <span style={{ display: 'inline-flex', alignItems: 'baseline', gap: 6 }}>
         <span
           style={{
-            fontFamily: "'Inter', sans-serif",
+            fontFamily: "'DM Sans', sans-serif",
             fontWeight: 600,
             fontSize: 12,
             color: 'rgba(255,255,255,0.92)',
@@ -251,7 +253,7 @@ function Home({ onOrderClick }) {
     const id = window.setInterval(() => {
       setChanged(true)
       setCurrent((c) => (c + 1) % slides.length)
-    }, 4500)
+    }, SLIDE_EVERY_MS)
     return () => window.clearInterval(id)
   }, [paused])
 
@@ -263,7 +265,7 @@ function Home({ onOrderClick }) {
   const contentVariants = useMemo(() => ({ hidden: {}, show: { transition: { staggerChildren: 0.04 } } }), [])
 
   const itemVariants = useMemo(
-    () => ({ hidden: { x: -12, opacity: 0 }, show: { x: 0, opacity: 1, transition: QUICK } }),
+    () => ({ hidden: { x: -12, opacity: 0 }, show: { x: 0, opacity: 1, transition: SLIDE_FADE } }),
     [],
   )
 
@@ -303,7 +305,7 @@ function Home({ onOrderClick }) {
           initial={changed ? { opacity: 0 } : false}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.3, ease: EASE_OUT }}
+          transition={SLIDE_FADE}
           style={{ position: 'absolute', inset: 0, background: slide.bg, zIndex: 0 }}
         />
       </AnimatePresence>
@@ -322,7 +324,7 @@ function Home({ onOrderClick }) {
           key={`${current}-blob1`}
           initial={changed ? { opacity: 0, x: -12 } : false}
           animate={{ opacity: 0.85, x: 0 }}
-          transition={QUICK}
+          transition={SLIDE_FADE}
           style={{
             position: 'absolute',
             width: blob1Size,
@@ -364,7 +366,7 @@ function Home({ onOrderClick }) {
           key={`${current}-blob2`}
           initial={changed ? { opacity: 0, x: 12 } : false}
           animate={{ opacity: 0.85, x: 0 }}
-          transition={QUICK}
+          transition={SLIDE_FADE}
           style={{
             position: 'absolute',
             width: blob2Size,
@@ -514,7 +516,7 @@ function Home({ onOrderClick }) {
               gap: '10px',
               background: 'white',
               color: 'var(--orange-deep)',
-              fontFamily: "'Inter', sans-serif",
+              fontFamily: "'DM Sans', sans-serif",
               fontWeight: 700,
               fontSize: '15px',
               padding: '0 8px 0 20px',
@@ -558,7 +560,7 @@ function Home({ onOrderClick }) {
             initial={changed ? { opacity: 0, y: 16 } : false}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
-            transition={QUICK}
+            transition={SLIDE_FADE}
             style={isMobile ? {
               position: 'relative',
               width: '100%',
@@ -616,7 +618,7 @@ function Home({ onOrderClick }) {
               }}
               initial={false}
               animate={{ scale: isMobile ? 1 : productScale }}
-              transition={QUICK}
+              transition={SLIDE_FADE}
             />
 
             <div
@@ -738,7 +740,7 @@ function Home({ onOrderClick }) {
               <h3
                 style={{
                   marginTop: 16,
-                  fontFamily: "'Syne', sans-serif",
+                  fontFamily: "'DM Sans', sans-serif",
                   fontWeight: 700,
                   fontSize: 18,
                   color: 'var(--dark)',
@@ -781,7 +783,7 @@ function Home({ onOrderClick }) {
             <div>
               <h2
                 style={{
-                  fontFamily: "'Playfair Display', serif",
+                  fontFamily: "'Bebas Neue', sans-serif",
                   fontStyle: 'italic',
                   fontWeight: 700,
                   fontSize: 'clamp(54px, 6vw, 92px)',
@@ -804,7 +806,7 @@ function Home({ onOrderClick }) {
                   gap: '8px',
                 border: '2px solid var(--orange-deep)',
                 color: 'var(--orange-deep)',
-                fontFamily: "'Inter', sans-serif",
+                fontFamily: "'DM Sans', sans-serif",
                 fontWeight: 700,
                 fontSize: '14px',
                 padding: '12px 22px',
@@ -960,7 +962,7 @@ function Home({ onOrderClick }) {
               borderRadius: '100px',
               background: 'white',
               color: 'var(--orange-deep)',
-              fontFamily: "'Inter', sans-serif",
+              fontFamily: "'DM Sans', sans-serif",
               fontWeight: 700,
               fontSize: '15px',
               padding: '0 8px 0 20px',

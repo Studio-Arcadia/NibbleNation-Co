@@ -116,7 +116,7 @@ function Menu({ onAddToCart }) {
               initial={false}
               style={{
                 color: 'white',
-                fontFamily: "'Playfair Display', serif",
+                fontFamily: "'Bebas Neue', sans-serif",
                 fontSize: 14,
                 fontWeight: 700,
                 letterSpacing: 2,
@@ -131,7 +131,7 @@ function Menu({ onAddToCart }) {
               initial={false}
               style={{
                 margin: 0,
-                fontFamily: "'Playfair Display', serif",
+                fontFamily: "'Bebas Neue', sans-serif",
                 fontStyle: 'italic',
                 fontWeight: 700,
                 fontSize: 'clamp(54px, 10vw, 120px)',
@@ -165,7 +165,7 @@ function Menu({ onAddToCart }) {
           width: '100%',
         }}>
           <p style={{
-            fontFamily: "'Syne', sans-serif",
+            fontFamily: "'DM Sans', sans-serif",
             fontWeight: 600,
             fontSize: 'clamp(10px, 1.5vw, 12px)',
             letterSpacing: '4px',
@@ -337,7 +337,7 @@ function Menu({ onAddToCart }) {
                     flexShrink: 0,
                   }} />
                   <span style={{
-                    fontFamily: "'Syne', sans-serif",
+                    fontFamily: "'DM Sans', sans-serif",
                     fontWeight: 700,
                     fontSize: 'clamp(9px, 1.2vw, 11px)',
                     letterSpacing: '2px',
@@ -370,7 +370,7 @@ function Menu({ onAddToCart }) {
                     justifyContent: 'center',
                   }}>
                     <span style={{
-                      fontFamily: "'Syne', sans-serif",
+                      fontFamily: "'DM Sans', sans-serif",
                       fontWeight: 800,
                       fontSize: 'clamp(5px, 0.8vw, 7px)',
                       color: 'white',
@@ -382,7 +382,7 @@ function Menu({ onAddToCart }) {
                     </span>
                   </div>
                   <span style={{
-                    fontFamily: "'Syne', sans-serif",
+                    fontFamily: "'DM Sans', sans-serif",
                     fontWeight: 800,
                     fontSize: 'clamp(5px, 0.8vw, 8px)',
                     color: 'white',
@@ -414,7 +414,7 @@ function Menu({ onAddToCart }) {
                     marginBottom: 'clamp(8px, 1.5vw, 14px)',
                     background: 'rgba(240,117,0,0.1)',
                     color: 'var(--orange)',
-                    fontFamily: "'Syne', sans-serif",
+                    fontFamily: "'DM Sans', sans-serif",
                     fontWeight: 700,
                     fontSize: 'clamp(9px, 1.2vw, 11px)',
                     padding: '4px 12px',
@@ -566,7 +566,7 @@ function Menu({ onAddToCart }) {
                       gap: '8px',
                       background: allPages[cardIndex].accent,
                       color: 'white',
-                      fontFamily: "'Syne', sans-serif",
+                      fontFamily: "'DM Sans', sans-serif",
                       fontWeight: 700,
                       fontSize: 'clamp(12px, 1.4vw, 15px)',
                       padding: 'clamp(10px, 1.5vw, 16px) clamp(18px, 2.5vw, 28px)',
@@ -782,7 +782,7 @@ function Menu({ onAddToCart }) {
               transform: 'translateX(-50%)',
               background: '#1A0E00',
               color: 'white',
-              fontFamily: "'Syne', sans-serif",
+              fontFamily: "'DM Sans', sans-serif",
               fontWeight: 600,
               fontSize: '14px',
               lineHeight: 1.4,
@@ -830,7 +830,7 @@ function Menu({ onAddToCart }) {
             <div
               style={{
                 color: 'var(--yellow)',
-                fontFamily: "'Playfair Display', serif",
+                fontFamily: "'Bebas Neue', sans-serif",
                 fontWeight: 800,
                 fontSize: 16,
                 letterSpacing: 1.6,
@@ -842,7 +842,7 @@ function Menu({ onAddToCart }) {
             </div>
             <div
               style={{
-                fontFamily: "'Playfair Display', serif",
+                fontFamily: "'Bebas Neue', sans-serif",
                 fontStyle: 'italic',
                 fontWeight: 700,
                 fontSize: 64,
@@ -877,7 +877,7 @@ function Menu({ onAddToCart }) {
         <div style={{ maxWidth: 1080, margin: '0 auto' }}>
           <div
             style={{
-              fontFamily: "'Playfair Display', serif",
+              fontFamily: "'Bebas Neue', sans-serif",
               fontStyle: 'italic',
               fontWeight: 700,
               fontSize: 76,

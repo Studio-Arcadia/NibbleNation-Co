@@ -15,7 +15,6 @@ const menuLinks = ['Pine Fusion', 'Mango Ecstasy', 'Pine Mist', 'Floral Elixir',
 
 export default function Footer() {
   const openSnapchat = () => window.open('https://snapchat.com/add/ella.xion', '_blank', 'noopener,noreferrer')
-  // TODO(owner): Instagram profile URL. The icon pointed at instagram.com itself, so it is hidden until then.
   const callPhone = () => {
     window.location.href = 'tel:0247103037'
   }

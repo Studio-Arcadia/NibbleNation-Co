@@ -32,8 +32,9 @@ A campus vendor that is on WhatsApp and Snapchat, prices in cedis, and sells Gha
   pre-filled message to +233 24 710 3037. Calling 024 710 3037 also works.
 - Snapchat: ella.xion and joihr2020.
 - Location: Pentagon Hostel, Block A, University of Ghana, Legon.
-- Hours on the site today: "Daily — Morning until Evening". **OPEN: exact opening hours.**
-- Delivery: "straight to your door at Pentagon". **OPEN: which hostels are covered, and any fee.**
+- Hours: every day, 8 am – 5 pm (owner, 2026-12-02).
+- Delivery: "straight to your door at Pentagon". No delivery fee is shown (owner's choice).
+- WhatsApp replies usually within minutes (owner confirmed).
 
 ## Capabilities and Constraints
 - React 19 + Vite + framer-motion, inline styles plus `src/index.css`. Deployed by Vercel from
@@ -62,8 +63,8 @@ A campus vendor that is on WhatsApp and Snapchat, prices in cedis, and sells Gha
 - Real product photos (see above) and the founders' origin story on About.
 - **None exist and none may be invented:** reviews, ratings, customer counts, a second location,
   awards or press. (The About page's unbacked rating and locations tiles were removed on 2026-12-02.)
-- **OPEN:** Instagram profile URL (the footer icon points at instagram.com itself).
-- **OPEN:** reply time on WhatsApp (the site says "we usually reply within minutes").
+- No Instagram account (owner, 2026-12-02): don't add an Instagram link.
+- "100% natural, no preservatives" is true (owner confirmed).
 
 ## Product Principles
 1. Ordering is one tap from anywhere: the cart and WhatsApp are never far away.

@@ -8,9 +8,7 @@
  *                                       image bytes for a full scroll of the homepage at 1440 and
  *                                       390 px, and the font families actually loaded on every page.
  *
- * The browser checks need Playwright. It is not a dependency of this project yet (TODO(owner):
- * approve `npm i -D playwright`); until then point PLAYWRIGHT_MODULE at an installed copy, e.g.
- * PLAYWRIGHT_MODULE=../arcadia_web/node_modules/playwright/index.mjs npm run budgets
+ * The browser checks use Playwright (@playwright/test, a dev dependency).
  */
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, resolve } from 'node:path'
@@ -23,8 +21,8 @@ const LIMITS = {
   imageFile: 200 * KB,
   /** Entry JS, gzip. TODO: tighten once framer-motion is trimmed (LazyMotion) or pages are split. */
   entryJs: 135 * KB,
-  /** Font families. Today's brand uses 7; the audit (F20) proposes 2–3, an owner decision. */
-  fontFamilies: 7,
+  /** Font families: Bebas Neue, DM Sans, Dancing Script (owner, 2026-12-02). */
+  fontFamilies: 3,
   /** Image bytes transferred for a full scroll of the homepage, cold cache, per viewport. */
   homeImages: 300 * KB, // 110 kB at 1440 and 58 kB at 390 on 2026-12-02
 }
@@ -65,7 +63,7 @@ async function browserChecks() {
   let playwright
   try {
     playwright = await import(
-      process.env.PLAYWRIGHT_MODULE ? pathToFileURL(resolve(process.env.PLAYWRIGHT_MODULE)).href : 'playwright'
+      process.env.PLAYWRIGHT_MODULE ? pathToFileURL(resolve(process.env.PLAYWRIGHT_MODULE)).href : '@playwright/test'
     )
   } catch {
     results.push({ label: 'Browser budgets', ok: false, text: 'Playwright not found (see the header of scripts/budgets.mjs)' })
