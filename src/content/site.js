@@ -16,8 +16,8 @@ export const SITE = {
     addressRegion: 'Greater Accra',
     addressCountry: 'GH',
   },
-  // TODO(owner): exact opening hours (the site says "Daily, morning until evening"), Instagram URL,
-  // delivery area and fee. Until then they are not in the structured data.
+  /** Every day, 8 am – 5 pm (owner, 2026-12-02). No Instagram; no delivery fee to show. */
+  hours: { opens: '08:00', closes: '17:00', display: 'Every day, 8 am – 5 pm' },
   logo: '/logo.png',
   /** The studio that built and looks after the site. */
   builtBy: { name: 'Arcadia Studio', url: 'https://co.studioarcadia.dev' },
@@ -98,6 +98,12 @@ const business = () => ({
   address: { '@type': 'PostalAddress', ...SITE.address },
   sameAs: SITE.snapchat.map((handle) => `https://www.snapchat.com/add/${handle}`),
   hasMenu: absolute('/menu'),
+  openingHoursSpecification: {
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+    opens: SITE.hours.opens,
+    closes: SITE.hours.closes,
+  },
 })
 
 const website = () => ({
@@ -167,6 +173,7 @@ ${menuData.map((i) => `- ${i.name}: ${i.desc} ${price(i)}.`).join('\n')}
 - WhatsApp and phone: ${SITE.phoneDisplay} (${SITE.phone})
 - Snapchat: ${SITE.snapchat.join(', ')}
 - Where: ${SITE.address.streetAddress}, ${SITE.address.addressLocality}, Ghana
+- Open: ${SITE.hours.display}
 
 Website built by ${SITE.builtBy.name} (${SITE.builtBy.url}).
 `

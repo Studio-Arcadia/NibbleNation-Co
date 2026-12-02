@@ -100,7 +100,7 @@ function CartModal({ open, onClose, cart, total, onChangeQty, onClearCart }) {
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                <div style={{ fontFamily: "'Playfair Display', serif", fontSize: 36, fontWeight: 700, color: 'var(--dark)' }}>
+                <div style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: 36, fontWeight: 700, color: 'var(--dark)' }}>
                   Your order
                 </div>
                 {cartCount > 0 && (
@@ -110,7 +110,7 @@ function CartModal({ open, onClose, cart, total, onChangeQty, onClearCart }) {
                       color: '#1A0E00',
                       borderRadius: 999,
                       padding: '6px 10px',
-                      fontFamily: "'Syne', sans-serif",
+                      fontFamily: "'DM Sans', sans-serif",
                       fontWeight: 800,
                       fontSize: 12,
                       lineHeight: 1,
@@ -153,7 +153,7 @@ function CartModal({ open, onClose, cart, total, onChangeQty, onClearCart }) {
                 <div
                   style={{
                     marginTop: 12,
-                    fontFamily: "'Syne', sans-serif",
+                    fontFamily: "'DM Sans', sans-serif",
                     fontWeight: 700,
                     fontSize: 18,
                     color: 'var(--dark)',
@@ -185,7 +185,7 @@ function CartModal({ open, onClose, cart, total, onChangeQty, onClearCart }) {
                     background: 'var(--orange)',
                     color: 'white',
                     textDecoration: 'none',
-                    fontFamily: "'Syne', sans-serif",
+                    fontFamily: "'DM Sans', sans-serif",
                     fontWeight: 700,
                     fontSize: 14,
                   }}
@@ -206,7 +206,7 @@ function CartModal({ open, onClose, cart, total, onChangeQty, onClearCart }) {
                       border: 'none',
                       background: 'var(--dark)',
                       color: 'white',
-                      fontFamily: "'Syne', sans-serif",
+                      fontFamily: "'DM Sans', sans-serif",
                       fontWeight: 700,
                       fontSize: 14,
                       cursor: 'pointer',
@@ -228,7 +228,7 @@ function CartModal({ open, onClose, cart, total, onChangeQty, onClearCart }) {
                       border: '1.5px solid var(--border)',
                       background: 'transparent',
                       color: 'var(--dark)',
-                      fontFamily: "'Syne', sans-serif",
+                      fontFamily: "'DM Sans', sans-serif",
                       fontWeight: 600,
                       fontSize: 14,
                       cursor: 'pointer',
@@ -262,7 +262,7 @@ function CartModal({ open, onClose, cart, total, onChangeQty, onClearCart }) {
                         <div>
                           <div
                             style={{
-                              fontFamily: "'Playfair Display', serif",
+                              fontFamily: "'Bebas Neue', sans-serif",
                               fontWeight: 700,
                               fontSize: 15,
                               color: 'var(--dark)',
@@ -270,7 +270,7 @@ function CartModal({ open, onClose, cart, total, onChangeQty, onClearCart }) {
                           >
                             {name}
                           </div>
-                          <div style={{ marginTop: 4, fontFamily: "'Playfair Display', serif", fontSize: 14, color: 'var(--text-muted)' }}>
+                          <div style={{ marginTop: 4, fontFamily: "'Bebas Neue', sans-serif", fontSize: 14, color: 'var(--text-muted)' }}>
                             {item.price > 0 ? `₵${item.price} each` : 'Ask us'}
                           </div>
                         </div>
@@ -298,7 +298,7 @@ function CartModal({ open, onClose, cart, total, onChangeQty, onClearCart }) {
                           </motion.button>
                           <span
                             style={{
-                              fontFamily: "'Playfair Display', serif",
+                              fontFamily: "'Bebas Neue', sans-serif",
                               fontWeight: 700,
                               fontSize: '16px',
                               minWidth: '28px',
@@ -345,10 +345,10 @@ function CartModal({ open, onClose, cart, total, onChangeQty, onClearCart }) {
                     gap: 16,
                   }}
                 >
-                  <div style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: 17, color: 'var(--dark)' }}>
+                  <div style={{ fontFamily: "'Bebas Neue', sans-serif", fontWeight: 700, fontSize: 17, color: 'var(--dark)' }}>
                     Total
                   </div>
-                  <div style={{ fontFamily: "'Playfair Display', serif", fontWeight: 800, fontSize: 26, color: 'var(--orange)' }}>
+                  <div style={{ fontFamily: "'Bebas Neue', sans-serif", fontWeight: 800, fontSize: 26, color: 'var(--orange)' }}>
                     ₵{total}
                   </div>
                 </div>
@@ -369,7 +369,7 @@ function CartModal({ open, onClose, cart, total, onChangeQty, onClearCart }) {
                     borderRadius: '14px',
                     padding: '16px 24px',
                     color: 'white',
-                    fontFamily: "'Syne', sans-serif",
+                    fontFamily: "'DM Sans', sans-serif",
                     fontWeight: 700,
                     fontSize: '15px',
                     background: '#075E54',
@@ -396,7 +396,7 @@ function CartModal({ open, onClose, cart, total, onChangeQty, onClearCart }) {
                     cursor: 'pointer',
                     borderRadius: '14px',
                     padding: '13px 24px',
-                    fontFamily: "'Syne', sans-serif",
+                    fontFamily: "'DM Sans', sans-serif",
                     fontWeight: 600,
                     fontSize: '14px',
                   }}
@@ -421,7 +421,7 @@ function CartModal({ open, onClose, cart, total, onChangeQty, onClearCart }) {
                     cursor: 'pointer',
                     borderRadius: '14px',
                     padding: '13px 24px',
-                    fontFamily: "'Syne', sans-serif",
+                    fontFamily: "'DM Sans', sans-serif",
                     fontWeight: 700,
                     fontSize: '14px',
                     textDecoration: 'none',
@@ -449,7 +449,7 @@ function CartModal({ open, onClose, cart, total, onChangeQty, onClearCart }) {
                     cursor: 'pointer',
                     borderRadius: '14px',
                     padding: '13px 24px',
-                    fontFamily: "'Syne', sans-serif",
+                    fontFamily: "'DM Sans', sans-serif",
                     fontWeight: 600,
                     fontSize: '14px',
                   }}

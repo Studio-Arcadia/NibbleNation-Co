@@ -13,3 +13,7 @@ dist
 .claude/skills/
 .taste-skill/
 .impeccable/sketches/
+
+# Test output
+test-results/
+playwright-report/

@@ -63,7 +63,7 @@ export default function About() {
                 fontWeight: 700,
                 letterSpacing: 3,
                 textTransform: 'uppercase',
-                fontFamily: "'Syne', sans-serif",
+                fontFamily: "'DM Sans', sans-serif",
               }}
             >
               Our Story
@@ -72,7 +72,7 @@ export default function About() {
             <motion.h1
               style={{
                 margin: 0,
-                fontFamily: "'Sketchino', 'Cabin Sketch', cursive",
+                fontFamily: "'Bebas Neue', sans-serif",
                 fontWeight: 700,
                 fontSize: 'clamp(52px, 10vw, 130px)',
                 lineHeight: 0.9,
@@ -187,7 +187,7 @@ export default function About() {
             <motion.div
               style={{
                 color: 'var(--orange)',
-                fontFamily: "'Syne', sans-serif",
+                fontFamily: "'DM Sans', sans-serif",
                 fontWeight: 800,
                 fontSize: 12,
                 letterSpacing: 2,
@@ -201,7 +201,7 @@ export default function About() {
             <motion.h2
               style={{
                 margin: 0,
-                fontFamily: "'Sketchino', 'Cabin Sketch', cursive",
+                fontFamily: "'Bebas Neue', sans-serif",
                 fontWeight: 700,
                 fontSize: 'clamp(48px, 6.5vw, 92px)',
                 lineHeight: 0.9,
@@ -337,7 +337,7 @@ export default function About() {
                       hover: { color: 'white', transition: { duration: 0.25 } },
                     }}
                     style={{
-                      fontFamily: "'Sketchino', 'Cabin Sketch', cursive",
+                      fontFamily: "'Bebas Neue', sans-serif",
                       fontWeight: 700,
                       fontSize: 56,
                       lineHeight: 1,
@@ -373,7 +373,7 @@ export default function About() {
           <div style={{ textAlign: 'center', marginBottom: 44 }}>
             <motion.div
               style={{
-                fontFamily: "'Inter', sans-serif",
+                fontFamily: "'DM Sans', sans-serif",
                 fontWeight: 700,
                 fontSize: 12,
                 letterSpacing: 2.2,
@@ -386,7 +386,7 @@ export default function About() {
             <motion.div
               style={{
                 marginTop: 12,
-                fontFamily: "'Sketchino', 'Cabin Sketch', cursive",
+                fontFamily: "'Bebas Neue', sans-serif",
                 fontWeight: 700,
                 fontSize: 'clamp(54px, 7vw, 96px)',
                 lineHeight: 0.95,
@@ -413,7 +413,7 @@ export default function About() {
               >
                 <div
                   style={{
-                    fontFamily: "'Inter', sans-serif",
+                    fontFamily: "'DM Sans', sans-serif",
                     fontWeight: 800,
                     fontSize: 20,
                     color: 'var(--dark)',
@@ -425,7 +425,7 @@ export default function About() {
                 <p
                   style={{
                     marginTop: 12,
-                    fontFamily: "'Inter', sans-serif",
+                    fontFamily: "'DM Sans', sans-serif",
                     fontSize: 15,
                     color: 'var(--text-muted)',
                     lineHeight: 1.7,
@@ -459,7 +459,7 @@ export default function About() {
         <div style={{ maxWidth: 1080, margin: '0 auto', textAlign: 'center', position: 'relative', zIndex: 1 }}>
           <motion.div
             style={{
-              fontFamily: "'Sketchino', 'Cabin Sketch', cursive",
+              fontFamily: "'Bebas Neue', sans-serif",
               fontWeight: 700,
               fontSize: 'clamp(48px, 6vw, 72px)',
               lineHeight: 0.95,
@@ -496,7 +496,7 @@ export default function About() {
                 style={{
                   background: 'rgba(255,255,255,0.95)',
                   color: 'var(--dark)',
-                  fontFamily: "'Syne', sans-serif",
+                  fontFamily: "'DM Sans', sans-serif",
                   fontWeight: 700,
                   fontSize: 15,
                   padding: '14px 20px',
