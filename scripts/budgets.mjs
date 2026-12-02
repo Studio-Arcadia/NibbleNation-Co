@@ -29,7 +29,7 @@ const LIMITS = {
   homeImages: 300 * KB, // 110 kB at 1440 and 58 kB at 390 on 2026-12-02
 }
 /** Every page, for the font check. */
-export const ROUTES = ['/', '/#/about', '/#/menu', '/#/contact'] // HashRouter for now
+export const ROUTES = ['/', '/about', '/menu', '/contact']
 
 const results = []
 const check = (label, value, limit, format = kb, detail = '') =>

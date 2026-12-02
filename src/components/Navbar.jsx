@@ -2,19 +2,10 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { IoBagHandleOutline, IoCloseOutline } from 'react-icons/io5'
 import { NavLink, useLocation } from 'react-router-dom'
+import { useIsMobile } from '../hooks/useMediaQuery.js'
 
 import useBodyScrollLock from '../hooks/useBodyScrollLock.js'
 import useFocusTrap from '../hooks/useFocusTrap.js'
-
-const useIsMobile = () => {
-  const [isMobile, setIsMobile] = useState(window.innerWidth <= 700)
-  useEffect(() => {
-    const handler = () => setIsMobile(window.innerWidth <= 700)
-    window.addEventListener('resize', handler)
-    return () => window.removeEventListener('resize', handler)
-  }, [])
-  return isMobile
-}
 
 const navItems = [
   { label: 'Home', to: '/', end: true },

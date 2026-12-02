@@ -1,36 +1,17 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { IoAddOutline, IoCallOutline, IoCloseOutline, IoLogoWhatsapp, IoRemoveOutline, IoTrashOutline } from 'react-icons/io5'
-import { HashRouter, NavLink, Route, Routes, useLocation } from 'react-router-dom'
+import { NavLink, Route, Routes, useLocation } from 'react-router-dom'
 
 import Footer from './components/Footer.jsx'
 import Navbar from './components/Navbar.jsx'
+import Seo from './components/Seo.jsx'
 import useBodyScrollLock from './hooks/useBodyScrollLock.js'
 import useFocusTrap from './hooks/useFocusTrap.js'
 import About from './pages/About.jsx'
 import Contact from './pages/Contact.jsx'
 import Home from './pages/Home.jsx'
 import Menu from './pages/Menu.jsx'
-
-const ROUTE_META = {
-  '/': {
-    title: 'Nibble Nation | Fresh Juices & Crispy Treats',
-    description:
-      'Fresh handcrafted juices and crispy treats at the University of Ghana (Pentagon Hostel). Order via WhatsApp for quick campus delivery.',
-  },
-  '/about': {
-    title: 'About | Nibble Nation',
-    description: 'Our story — a student-run venture bringing fresh juices and crispy treats to campus.',
-  },
-  '/menu': {
-    title: 'Menu | Nibble Nation',
-    description: 'Explore our juices, treats, and specials — crafted fresh and packed with bold flavours.',
-  },
-  '/contact': {
-    title: 'Contact | Nibble Nation',
-    description: 'Call, WhatsApp, or send a message to place an order or ask a question.',
-  },
-}
 
 
 function CartModal({ open, onClose, cart, total, onChangeQty, onClearCart }) {
@@ -477,20 +458,6 @@ function ScrollToTop() {
   return null
 }
 
-function RouteMeta() {
-  const location = useLocation()
-
-  useEffect(() => {
-    const meta = ROUTE_META[location.pathname] ?? ROUTE_META['/']
-    if (meta?.title) document.title = meta.title
-
-    const desc = document.querySelector('meta[name="description"]')
-    if (desc && meta?.description) desc.setAttribute('content', meta.description)
-  }, [location.pathname])
-
-  return null
-}
-
 export default function App() {
   const [cart, setCart] = useState({})
   const [cartOpen, setCartOpen] = useState(false)
@@ -529,9 +496,9 @@ export default function App() {
   }, [cart])
 
   return (
-    <HashRouter>
+    <>
       <ScrollToTop />
-      <RouteMeta />
+      <Seo />
       <a className="nn-skipLink" href="#main-content">
         Skip to content
       </a>
@@ -551,6 +518,6 @@ export default function App() {
         onChangeQty={changeQty}
         onClearCart={clearCart}
       />
-    </HashRouter>
+    </>
   )
 }

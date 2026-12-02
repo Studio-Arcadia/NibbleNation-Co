@@ -4,19 +4,9 @@ import { IoBagHandleOutline, IoChevronForward } from 'react-icons/io5'
 import { NavLink } from 'react-router-dom'
 
 import ResponsiveImage from '../components/ResponsiveImage.jsx'
-import useMediaQuery from '../hooks/useMediaQuery.js'
+import useMediaQuery, { useIsMobile } from '../hooks/useMediaQuery.js'
 import { blobImages, productImages, whyImages } from '../imageSources.js'
 
-
-const useIsMobile = () => {
-  const [isMobile, setIsMobile] = useState(window.innerWidth <= 700)
-  useEffect(() => {
-    const handler = () => setIsMobile(window.innerWidth <= 700)
-    window.addEventListener('resize', handler)
-    return () => window.removeEventListener('resize', handler)
-  }, [])
-  return isMobile
-}
 
 const slides = [
   {
