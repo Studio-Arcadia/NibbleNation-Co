@@ -176,10 +176,10 @@ function Home({ onOrderClick }) {
   const touchStartX = useRef(0)
   // The first slide is on screen when the page arrives (prerendered): it never waits for an entrance.
   const [changed, setChanged] = useState(false)
-  const [hovered, setHovered] = useState(false)
   const [focused, setFocused] = useState(false)
   const [tabHidden, setTabHidden] = useState(false)
-  const paused = hovered || focused || tabHidden || shouldReduceMotion
+  // Not paused on hover: the hero fills the screen, so a hover pause meant it never moved.
+  const paused = focused || tabHidden || shouldReduceMotion
 
   const slide = slides[current]
   const isHeroFocusSlide = slide.id === 1 || slide.id === 3
@@ -270,9 +270,8 @@ function Home({ onOrderClick }) {
   return (
     <>
       <section
-        onMouseEnter={() => setHovered(true)}
-        onMouseLeave={() => setHovered(false)}
-        onFocus={() => setFocused(true)}
+        // Pause only for keyboard focus: a mouse click on Order Now must not stop the slides.
+        onFocus={(e) => setFocused(e.target.matches(':focus-visible'))}
         onBlur={(e) => {
           if (!e.currentTarget.contains(e.relatedTarget)) setFocused(false)
         }}
