@@ -1,9 +1,9 @@
 import { motion } from 'framer-motion'
 import { IoCallOutline, IoRestaurantOutline } from 'react-icons/io5'
 
-import OptimizedPicture from '../components/OptimizedPicture.jsx'
+import ResponsiveImage from '../components/ResponsiveImage.jsx'
 import useMediaQuery from '../hooks/useMediaQuery.js'
-import { aboutImages, menuImages } from '../assets/imageSources.js'
+import { aboutImages, menuImages } from '../imageSources.js'
 
 const revealProps = (delay = 0) => ({
   initial: { opacity: 0, y: 48 },
@@ -154,13 +154,11 @@ export default function About() {
                   boxShadow: '0 24px 72px rgba(0,0,0,0.22)',
                 }}
               >
-                <OptimizedPicture
+                <ResponsiveImage
                   showSkeleton
                   skeletonStyle={{ borderRadius: '50%' }}
-                  avifSrcSet={c.image.avifSrcSet}
-                  webpSrcSet={c.image.webpSrcSet}
+                  image={c.image}
                   sizes="220px"
-                  src={c.image.src}
                   alt=""
                   draggable={false}
                   loading="lazy"
@@ -287,13 +285,11 @@ export default function About() {
                 marginLeft: isLgUp ? 'auto' : 0,
               }}
             >
-              <OptimizedPicture
+              <ResponsiveImage
                 showSkeleton
                 skeletonStyle={{ borderRadius: 24 }}
-                avifSrcSet={aboutImages.howItStarted.avifSrcSet}
-                webpSrcSet={aboutImages.howItStarted.webpSrcSet}
+                image={aboutImages.howItStarted}
                 sizes="(min-width: 900px) 420px, 86vw"
-                src={aboutImages.howItStarted.src}
                 alt="How it started"
                 draggable={false}
                 loading="lazy"

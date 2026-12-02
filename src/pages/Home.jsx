@@ -3,9 +3,9 @@ import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { IoBagHandleOutline, IoChevronForward } from 'react-icons/io5'
 import { NavLink } from 'react-router-dom'
 
-import OptimizedPicture from '../components/OptimizedPicture.jsx'
+import ResponsiveImage from '../components/ResponsiveImage.jsx'
 import useMediaQuery from '../hooks/useMediaQuery.js'
-import { blobImages, productImages, whyImages } from '../assets/imageSources.js'
+import { blobImages, productImages, whyImages } from '../imageSources.js'
 
 
 const useIsMobile = () => {
@@ -383,11 +383,9 @@ function Home({ onOrderClick }) {
             overflow: 'hidden',
           }}
         >
-          <OptimizedPicture
-            avifSrcSet={slide.blob1.avifSrcSet}
-            webpSrcSet={slide.blob1.webpSrcSet}
+          <ResponsiveImage
+            image={slide.blob1}
             sizes={`${Math.round(blob1Size)}px`}
-            src={slide.blob1.src}
             alt=""
             draggable={false}
             loading="lazy"
@@ -427,11 +425,9 @@ function Home({ onOrderClick }) {
             overflow: 'hidden',
           }}
         >
-          <OptimizedPicture
-            avifSrcSet={slide.blob2.avifSrcSet}
-            webpSrcSet={slide.blob2.webpSrcSet}
+          <ResponsiveImage
+            image={slide.blob2}
             sizes={`${Math.round(blob2Size)}px`}
-            src={slide.blob2.src}
             alt=""
             draggable={false}
             loading="lazy"
@@ -696,17 +692,13 @@ function Home({ onOrderClick }) {
               />
             )}
 
-            <OptimizedPicture
+            <ResponsiveImage
               imgAs={motion.img}
-              avifSrcSet={slide.image.avifSrcSet}
-              webpSrcSet={slide.image.webpSrcSet}
-              sizes="(min-width: 1334px) 1120px, (min-width: 900px) 84vw, 60vw"
-              src={slide.image.src}
+              image={slide.image}
+              sizes="(min-width: 900px) min(70vw, 1000px), 60vw"
               alt={slide.title.join(' ')}
               draggable={false}
-              loading={current === 0 ? 'eager' : 'lazy'}
-              decoding="async"
-              fetchPriority={current === 0 ? 'high' : 'low'}
+              priority={current === 0}
               onError={(e) => {
                 const img = e.currentTarget
                 img.style.display = 'none'
@@ -870,13 +862,11 @@ function Home({ onOrderClick }) {
                   position: 'relative',
                 }}
               >
-                <OptimizedPicture
+                <ResponsiveImage
                   showSkeleton
                   skeletonStyle={{ borderRadius: '50%' }}
-                  avifSrcSet={item.image.avifSrcSet}
-                  webpSrcSet={item.image.webpSrcSet}
+                  image={item.image}
                   sizes="76px"
-                  src={item.image.src}
                   alt=""
                   width={76}
                   height={76}
@@ -1050,12 +1040,10 @@ function Home({ onOrderClick }) {
                       'linear-gradient(180deg, rgba(255,255,255,0.35) 0%, rgba(255,255,255,0) 55%)',
                   }}
                 />
-                <OptimizedPicture
+                <ResponsiveImage
                   showSkeleton
-                  avifSrcSet={item.image.avifSrcSet}
-                  webpSrcSet={item.image.webpSrcSet}
+                  image={item.image}
                   sizes="184px"
-                  src={item.image.src}
                   alt={item.name}
                   width={184}
                   height={184}

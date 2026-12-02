@@ -2,7 +2,8 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { memo, useCallback, useEffect, useRef, useState } from 'react'
 import { IoBagHandleOutline, IoCallOutline, IoChevronBack, IoChevronForward, IoLogoWhatsapp } from 'react-icons/io5'
 
-import { menuImages, productImages } from '../assets/imageSources.js'
+import ResponsiveImage from '../components/ResponsiveImage.jsx'
+import { menuImages, productImages } from '../imageSources.js'
 
 const useIsMobile = () => {
   const [isMobile, setIsMobile] = useState(window.innerWidth <= 700)
@@ -405,9 +406,12 @@ function Menu({ onAddToCart }) {
                 background: allPages[cardIndex].item.bg,
               }}>
                 {allPages[cardIndex].item.image ? (
-                  <img
-                    src={allPages[cardIndex].item.image.src}
+                  <ResponsiveImage
+                    image={allPages[cardIndex].item.image}
+                    sizes="min(88vw, 700px)"
+                    priority={cardIndex === 0}
                     alt={allPages[cardIndex].item.name}
+                    draggable={false}
                     style={{
                       width: '100%',
                       height: '100%',
