@@ -5,9 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite --configLoader native",
-    "build": "vite build --configLoader native",
+    "build": "vite build --configLoader native && node scripts/budgets.mjs --static",
     "preview": "vite preview --configLoader native",
-    "images": "node scripts/optimize-images.mjs"
+    "images": "node scripts/optimize-images.mjs",
+    "budgets": "node scripts/budgets.mjs"
   },
   "dependencies": {
     "framer-motion": "^11.18.2",
