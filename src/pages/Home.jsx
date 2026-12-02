@@ -1,73 +1,61 @@
-import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'framer-motion'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { IoBagHandleOutline, IoChevronForward } from 'react-icons/io5'
+import { IoBagHandleOutline, IoChevronForward, IoLogoWhatsapp } from 'react-icons/io5'
 import { NavLink } from 'react-router-dom'
 
-import OptimizedPicture from '../components/OptimizedPicture.jsx'
+import ResponsiveImage from '../components/ResponsiveImage.jsx'
+import { SITE } from '../content/site.js'
 import useMediaQuery from '../hooks/useMediaQuery.js'
-import { blobImages, productImages, whyImages } from '../assets/imageSources.js'
+import { reveal } from '../hooks/useReveal.js'
+import { blobImages, productImages, whyImages } from '../imageSources.js'
 
-
-const useIsMobile = () => {
-  const [isMobile, setIsMobile] = useState(window.innerWidth <= 700)
-  useEffect(() => {
-    const handler = () => setIsMobile(window.innerWidth <= 700)
-    window.addEventListener('resize', handler)
-    return () => window.removeEventListener('resize', handler)
-  }, [])
-  return isMobile
-}
 
 const slides = [
   {
     id: 1,
-    eyebrow: 'Fresh Daily',
     title: ['Pine', 'Fusion'],
     subtitle:
-      'Pineapple and ginger blended to perfection. Fresh, zesty, and naturally energizing, made every morning just for you.',
-    price: '250 ml — ₵10  |  500ml — ₵20',
+      'Pineapple and ginger, pressed every morning at Pentagon.',
+    price: '250 ml — ₵10  |  500 ml — ₵20',
     image: productImages.pineFusion,
     fallbackEmoji: '🥤',
-    bg: 'linear-gradient(135deg, #E06500 0%, #FF9500 60%, #FFB347 100%)',
+    bg: '#B85000',
     blob1: blobImages.pineapple,
     blob2: blobImages.ginger,
   },
   {
     id: 2,
-    eyebrow: 'Crispy Treats',
     title: ['Spring', 'Rolls'],
     subtitle:
       'Golden, crispy spring rolls filled with rich, savory goodness. Comes in a pack of 7, perfect for a quick bite anytime.',
     price: 'Pack of 7 — ₵30 ',
     image: productImages.springRolls,
     fallbackEmoji: '🥟',
-    bg: 'linear-gradient(135deg, #9B2D00 0%, #D94F00 50%, #FF7A3D 100%)',
+    bg: '#9B2D00',
     blob1: blobImages.mincedMeat,
     blob2: blobImages.uncookedRolls,
   },
   {
     id: 3,
-    eyebrow: 'Tropical Bliss',
     title: ['Mango', 'Ecstasy'],
     subtitle:
-      'Ripe mango meets fresh ginger in the most luxurious tropical juice blend. Pure ecstasy in a bottle.',
-    price: '250 ml — ₵10  |  500ml — ₵20',
+      'Ripe mango and ginger, pressed every morning.',
+    price: '250 ml — ₵10  |  500 ml — ₵20',
     image: productImages.mangoEcstasy,
     fallbackEmoji: '🥭',
-    bg: 'linear-gradient(135deg, #C07000 0%, #F0A000 55%, #FFD93D 100%)',
+    bg: '#A65F00',
     blob1: blobImages.mango,
     blob2: blobImages.mint,
   },
   {
     id: 4,
-    eyebrow: 'Fan Favourite',
     title: ['Crispy', 'Samosa'],
     subtitle:
-      'Flaky, golden samosas with a perfectly spiced filling. Comes in a pack of 6, a true UG campus favorite.',
+      'Flaky, golden samosas with a perfectly spiced filling. Comes in a pack of 6.',
     price: 'Pack of 6 — ₵30 ',
     image: productImages.samosa,
     fallbackEmoji: '🫔',
-    bg: 'linear-gradient(135deg, #2E1A00 0%, #7B3F00 50%, #C47A00 100%)',
+    bg: '#7B3F00',
     blob1: blobImages.friedSamosa,
     blob2: blobImages.mincedMeat,
   },
@@ -77,12 +65,10 @@ const marqueeItems = [
   'Pine Fusion',
   'Mango Ecstasy',
   'Pine Mist',
-  'Floral Elixir',
-  'Kenkey Puree',
+  'Floral Elixir (Sobolo)',
   'Spring Rolls',
   'Samosa',
   'MashKe',
-  'Sobolo',
 ]
 
 const whyItems = [
@@ -96,7 +82,7 @@ const whyItems = [
     image: whyImages.fresh,
     emoji: '⚡',
     title: 'Made Fresh Daily',
-    desc: 'Every batch prepared on-site at Pent Block A so you always get peak freshness.',
+    desc: 'Every batch prepared on-site at Pentagon Hostel, Block A.',
   },
   {
     image: whyImages.delivery,
@@ -111,38 +97,68 @@ const menuPreviewItems = [
     image: productImages.pineFusion,
     fallbackEmoji: '🍍',
     name: 'Pine Fusion',
-    price: '₵10 / ₵20',
-    grad: 'linear-gradient(135deg,#FFF3CD,#FFD93D)',
+    price: '250 ml ₵10\n500 ml ₵20',
+    grad: '#FFE9A8',
   },
   {
     image: productImages.mangoEcstasy,
     fallbackEmoji: '🥭',
     name: 'Mango Ecstasy',
-    price: '₵10 / ₵20',
-    grad: 'linear-gradient(135deg,#FFF0CC,#FFB347)',
+    price: '250 ml ₵10\n500 ml ₵20',
+    grad: '#FFDDA6',
   },
   {
     image: productImages.springRolls,
     fallbackEmoji: '🥟',
     name: 'Spring Rolls',
-    price: '₵30 combo',
-    grad: 'linear-gradient(135deg,#FFF0E0,#FFB870)',
+    price: 'Pack of 7 · ₵30',
+    grad: '#FFE2C2',
   },
   {
     image: productImages.samosa,
     fallbackEmoji: '🫔',
     name: 'Samosa',
-    price: '₵30 combo',
-    grad: 'linear-gradient(135deg,#FFF3E0,#FFC97A)',
+    price: 'Pack of 6 · ₵30',
+    grad: '#FFE6C4',
   },
 ]
 
-const revealProps = (delay = 0) => ({
-  initial: { opacity: 0, y: 48 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true },
-  transition: { duration: 0.7, ease: [0.4, 0, 0.2, 1], delay },
-})
+/** Strong ease-out for UI motion; every transition here stays under 300 ms. */
+const EASE_OUT = [0.23, 1, 0.32, 1]
+const QUICK = { duration: 0.26, ease: EASE_OUT }
+
+const WHATSAPP_ORDER = `${SITE.whatsapp}?text=${encodeURIComponent("Hi Nibble Nation! I'd like to place an order.")}`
+
+/** "Order on WhatsApp", beside every Order Now. tone: 'light' on orange, 'dark' on yellow. */
+function WhatsAppLink({ tone = 'light' }) {
+  const light = tone === 'light'
+  return (
+    <motion.a
+      href={WHATSAPP_ORDER}
+      target="_blank"
+      rel="noopener noreferrer"
+      whileTap={{ scale: 0.97 }}
+      style={{
+        display: 'inline-flex',
+        alignItems: 'center',
+        gap: 8,
+        height: 52,
+        padding: '0 20px',
+        borderRadius: 100,
+        border: light ? '1.5px solid rgba(255,255,255,0.7)' : 'none',
+        background: light ? 'rgba(26,14,0,0.18)' : 'var(--dark)',
+        color: 'white',
+        fontFamily: "'Inter', sans-serif",
+        fontWeight: 700,
+        fontSize: 15,
+        textDecoration: 'none',
+      }}
+    >
+      <IoLogoWhatsapp size={20} aria-hidden="true" />
+      Order on WhatsApp
+    </motion.a>
+  )
+}
 
 function Home({ onOrderClick }) {
   const isLgUp = useMediaQuery('(min-width: 900px)')
@@ -155,20 +171,15 @@ function Home({ onOrderClick }) {
   const [current, setCurrent] = useState(0)
 
   const shouldReduceMotion = useReducedMotion()
-  const isMobile = useIsMobile()
-  const heroRef = useRef(null)
+  // One breakpoint: below 900px the hero stacks (text, then the photo), so tablets get the photo too.
+  const isMobile = !isLgUp
   const touchStartX = useRef(0)
-  const rafRef = useRef(0)
-  const pointerClientRef = useRef({ x: 0, y: 0 })
-
-  const pointerX = useMotionValue(0)
-  const pointerY = useMotionValue(0)
-  const pointerXSmooth = useSpring(pointerX, { stiffness: 120, damping: 22 })
-  const pointerYSmooth = useSpring(pointerY, { stiffness: 120, damping: 22 })
-  const tiltY = useTransform(pointerXSmooth, (v) => v * 8)
-  const tiltX = useTransform(pointerYSmooth, (v) => v * -5)
-  const productX = useTransform(pointerXSmooth, (v) => v * -22)
-  const productY = useTransform(pointerYSmooth, (v) => v * -14)
+  // The first slide is on screen when the page arrives (prerendered): it never waits for an entrance.
+  const [changed, setChanged] = useState(false)
+  const [hovered, setHovered] = useState(false)
+  const [focused, setFocused] = useState(false)
+  const [tabHidden, setTabHidden] = useState(false)
+  const paused = hovered || focused || tabHidden || shouldReduceMotion
 
   const slide = slides[current]
   const isHeroFocusSlide = slide.id === 1 || slide.id === 3
@@ -206,7 +217,7 @@ function Home({ onOrderClick }) {
             fontFamily: "'Inter', sans-serif",
             fontWeight: 600,
             fontSize: 12,
-            color: 'rgba(255,255,255,0.78)',
+            color: 'rgba(255,255,255,0.92)',
             letterSpacing: '0.2px',
           }}
         >
@@ -228,90 +239,43 @@ function Home({ onOrderClick }) {
     )
   }
 
-  const updatePointer = useCallback(() => {
-    rafRef.current = 0
-    const el = heroRef.current
-    if (!el) return
-
-    const rect = el.getBoundingClientRect()
-    if (!rect.width || !rect.height) return
-
-    const cx = (pointerClientRef.current.x - rect.left) / rect.width - 0.5
-    const cy = (pointerClientRef.current.y - rect.top) / rect.height - 0.5
-
-    pointerX.set(cx)
-    pointerY.set(cy)
-  }, [pointerX, pointerY])
-
-  const resetPointer = useCallback(() => {
-    pointerX.set(0)
-    pointerY.set(0)
-  }, [pointerX, pointerY])
-
-  const handlePointerMove = useCallback(
-    (e) => {
-      if (!showVisuals || shouldReduceMotion) return
-      pointerClientRef.current.x = e.clientX
-      pointerClientRef.current.y = e.clientY
-      if (rafRef.current) return
-      rafRef.current = window.requestAnimationFrame(updatePointer)
-    },
-    [showVisuals, shouldReduceMotion, updatePointer],
-  )
-
-  const handlePointerLeave = useCallback(() => {
-    resetPointer()
-    if (rafRef.current) {
-      window.cancelAnimationFrame(rafRef.current)
-      rafRef.current = 0
-    }
-  }, [resetPointer])
-
+  // WCAG 2.2.2: the slides only advance on their own while nobody is reading them.
   useEffect(() => {
-    if (!showVisuals || shouldReduceMotion) resetPointer()
-  }, [resetPointer, shouldReduceMotion, showVisuals])
-
-  useEffect(() => {
-    return () => {
-      if (rafRef.current) window.cancelAnimationFrame(rafRef.current)
-    }
+    const onVisibility = () => setTabHidden(document.hidden)
+    document.addEventListener('visibilitychange', onVisibility)
+    return () => document.removeEventListener('visibilitychange', onVisibility)
   }, [])
 
   useEffect(() => {
+    if (paused) return undefined
     const id = window.setInterval(() => {
+      setChanged(true)
       setCurrent((c) => (c + 1) % slides.length)
     }, 4500)
     return () => window.clearInterval(id)
-  }, [])
+  }, [paused])
 
   const heroGoTo = useCallback((index) => {
+    setChanged(true)
     setCurrent(((index % slides.length) + slides.length) % slides.length)
   }, [])
 
-  const contentVariants = useMemo(
-    () => ({
-      hidden: {},
-      show: {
-        transition: { staggerChildren: 0.08 },
-      },
-    }),
-    [],
-  )
+  const contentVariants = useMemo(() => ({ hidden: {}, show: { transition: { staggerChildren: 0.04 } } }), [])
 
   const itemVariants = useMemo(
-    () => ({
-      hidden: { x: -30, opacity: 0 },
-      show: { x: 0, opacity: 1, transition: { duration: 0.6, ease: 'easeOut' } },
-    }),
+    () => ({ hidden: { x: -12, opacity: 0 }, show: { x: 0, opacity: 1, transition: QUICK } }),
     [],
   )
 
   return (
     <>
       <section
-        ref={heroRef}
-        onPointerMove={handlePointerMove}
-        onPointerLeave={handlePointerLeave}
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
+        onFocus={() => setFocused(true)}
+        onBlur={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget)) setFocused(false)
+        }}
         onTouchStart={(e) => {
           touchStartX.current = e.touches[0].clientX
         }}
@@ -333,13 +297,14 @@ function Home({ onOrderClick }) {
           alignItems: isMobile ? 'flex-start' : 'center',
         }}
       >
+      <h1 className="nn-srOnly">Nibble Nation: fresh juice and snacks at Pentagon Hostel, University of Ghana</h1>
       <AnimatePresence>
         <motion.div
           key={current}
-          initial={{ opacity: 0 }}
+          initial={changed ? { opacity: 0 } : false}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.5 }}
+          transition={{ duration: 0.3, ease: EASE_OUT }}
           style={{ position: 'absolute', inset: 0, background: slide.bg, zIndex: 0 }}
         />
       </AnimatePresence>
@@ -352,18 +317,13 @@ function Home({ onOrderClick }) {
             inset: 0,
             zIndex: 0,
             pointerEvents: 'none',
-            transformStyle: 'preserve-3d',
-            perspective: 1000,
-            rotateY: shouldReduceMotion ? 0 : tiltY,
-            rotateX: shouldReduceMotion ? 0 : tiltX,
-            willChange: 'transform',
           }}
         >
         <motion.div
           key={`${current}-blob1`}
-          initial={{ opacity: 0, x: -20 }}
+          initial={changed ? { opacity: 0, x: -12 } : false}
           animate={{ opacity: 0.85, x: 0 }}
-          transition={{ duration: 0.8 }}
+          transition={QUICK}
           style={{
             position: 'absolute',
             width: blob1Size,
@@ -383,11 +343,9 @@ function Home({ onOrderClick }) {
             overflow: 'hidden',
           }}
         >
-          <OptimizedPicture
-            avifSrcSet={slide.blob1.avifSrcSet}
-            webpSrcSet={slide.blob1.webpSrcSet}
+          <ResponsiveImage
+            image={slide.blob1}
             sizes={`${Math.round(blob1Size)}px`}
-            src={slide.blob1.src}
             alt=""
             draggable={false}
             loading="lazy"
@@ -405,15 +363,15 @@ function Home({ onOrderClick }) {
         </motion.div>
         <motion.div
           key={`${current}-blob2`}
-          initial={{ opacity: 0, x: 20 }}
+          initial={changed ? { opacity: 0, x: 12 } : false}
           animate={{ opacity: 0.85, x: 0 }}
-          transition={{ duration: 0.8 }}
+          transition={QUICK}
           style={{
             position: 'absolute',
             width: blob2Size,
             height: blob2Size,
-            bottom: '14%',
-            left: '28%',
+            bottom: '10%',
+            left: '36%',
             borderRadius: '50%',
             filter: 'none',
             boxShadow: '0 30px 90px rgba(0,0,0,0.14)',
@@ -427,11 +385,9 @@ function Home({ onOrderClick }) {
             overflow: 'hidden',
           }}
         >
-          <OptimizedPicture
-            avifSrcSet={slide.blob2.avifSrcSet}
-            webpSrcSet={slide.blob2.webpSrcSet}
+          <ResponsiveImage
+            image={slide.blob2}
             sizes={`${Math.round(blob2Size)}px`}
-            src={slide.blob2.src}
             alt=""
             draggable={false}
             loading="lazy"
@@ -450,26 +406,10 @@ function Home({ onOrderClick }) {
         </motion.div>
       )}
 
-      <div
-        style={{
-          position: 'absolute',
-          bottom: '5%',
-          left: '4vw',
-          fontFamily: "'Bebas Neue', sans-serif",
-          fontSize: 'clamp(100px, 18vw, 220px)',
-          color: 'rgba(255,255,255,0.07)',
-          letterSpacing: -4,
-          pointerEvents: 'none',
-          zIndex: 1,
-        }}
-      >
-        {String(slide.id).padStart(2, '0')}
-      </div>
-
       <motion.div
         key={`content-${current}`}
         variants={contentVariants}
-        initial="hidden"
+        initial={changed ? 'hidden' : false}
         animate="show"
         style={{
           position: 'relative',
@@ -483,33 +423,10 @@ function Home({ onOrderClick }) {
           height: isMobile ? 'auto' : '100%',
         }}
       >
-        <motion.div variants={itemVariants}>
-          <span
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 8,
-              background: 'rgba(255,255,255,0.2)',
-              backdropFilter: 'blur(8px)',
-              border: '1px solid rgba(255,255,255,0.3)',
-              borderRadius: 999,
-              padding: '6px 16px',
-              fontSize: 12,
-              fontWeight: 600,
-              letterSpacing: 2,
-              textTransform: 'uppercase',
-              color: 'white',
-              marginBottom: 20,
-            }}
-          >
-            <span style={{ width: 6, height: 6, background: '#FFD93D', borderRadius: '50%' }} />
-            {slide.eyebrow}
-          </span>
-        </motion.div>
-
-        <motion.h1
+        <motion.h2
           variants={itemVariants}
           style={{
+            fontWeight: 400,
             fontFamily: "'Bebas Neue', sans-serif",
             fontSize: 'clamp(52px, 8vw, 110px)',
             lineHeight: 0.9,
@@ -522,13 +439,13 @@ function Home({ onOrderClick }) {
           {slide.title[0]}
           <br />
           {slide.title[1]}
-        </motion.h1>
+        </motion.h2>
 
         <motion.p
           variants={itemVariants}
           style={{
             fontSize: 'clamp(14px, 1.8vw, 18px)',
-            color: 'rgba(255,255,255,0.85)',
+            color: 'rgba(255,255,255,0.95)',
             maxWidth: 380,
             lineHeight: 1.65,
             marginBottom: 24,
@@ -584,7 +501,7 @@ function Home({ onOrderClick }) {
           </div>
         </motion.div>
 
-        <motion.div variants={itemVariants}>
+        <motion.div variants={itemVariants} style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
           <motion.button
             type="button"
             onClick={() => onOrderClick?.()}
@@ -592,7 +509,6 @@ function Home({ onOrderClick }) {
             animate="rest"
             whileHover="hover"
             whileTap={{ scale: 0.97 }}
-            variants={{ rest: { scale: 1 }, hover: { scale: 1.04 } }}
             style={{
               display: 'inline-flex',
               alignItems: 'center',
@@ -632,6 +548,7 @@ function Home({ onOrderClick }) {
               <IoBagHandleOutline size={18} />
             </motion.span>
           </motion.button>
+          <WhatsAppLink />
         </motion.div>
       </motion.div>
 
@@ -639,26 +556,14 @@ function Home({ onOrderClick }) {
         <AnimatePresence>
           <motion.div
             key={current}
-            initial={isMobile
-              ? { opacity: 0, y: 30 }
-              : { opacity: 0, y: 60, rotate: -6, scale: 0.92 }
-            }
-            animate={isMobile
-              ? { opacity: 1, y: 0 }
-              : { opacity: 1, y: 0, rotate: 0, scale: 1 }
-            }
-            exit={isMobile
-              ? { opacity: 0 }
-              : { opacity: 0, y: -40, scale: 0.95 }
-            }
-            transition={isMobile
-              ? { duration: 0.3, ease: 'easeOut' }
-              : { type: 'spring', stiffness: 110, damping: 16, delay: 0.1 }
-            }
+            initial={changed ? { opacity: 0, y: 16 } : false}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0 }}
+            transition={QUICK}
             style={isMobile ? {
               position: 'relative',
               width: '100%',
-              height: 'clamp(200px, 38vh, 300px)',
+              height: 'clamp(200px, 38vh, 440px)',
               display: 'flex',
               alignItems: 'flex-end',
               justifyContent: 'center',
@@ -679,34 +584,13 @@ function Home({ onOrderClick }) {
               pointerEvents: 'none',
             }}
           >
-            {!isMobile && (
-              <div
-                style={{
-                  position: 'absolute',
-                  bottom: '10%',
-                  left: '50%',
-                  transform: 'translateX(-50%)',
-                  width: '420px',
-                  height: '420px',
-                  borderRadius: '50%',
-                  background: 'rgba(255,255,255,0.12)',
-                  filter: 'blur(60px)',
-                  zIndex: 0,
-                }}
-              />
-            )}
-
-            <OptimizedPicture
+            <ResponsiveImage
               imgAs={motion.img}
-              avifSrcSet={slide.image.avifSrcSet}
-              webpSrcSet={slide.image.webpSrcSet}
-              sizes="(min-width: 1334px) 1120px, (min-width: 900px) 84vw, 60vw"
-              src={slide.image.src}
+              image={slide.image}
+              sizes="(min-width: 900px) min(70vw, 1000px), 60vw"
               alt={slide.title.join(' ')}
               draggable={false}
-              loading={current === 0 ? 'eager' : 'lazy'}
-              decoding="async"
-              fetchPriority={current === 0 ? 'high' : 'low'}
+              priority={current === 0}
               onError={(e) => {
                 const img = e.currentTarget
                 img.style.display = 'none'
@@ -717,10 +601,10 @@ function Home({ onOrderClick }) {
                 position: 'relative',
                 zIndex: 1,
                 width: isMobile
-                  ? 'clamp(180px, 60vw, 260px)'
+                  ? 'clamp(180px, 60vw, 420px)'
                   : 'clamp(280px, 42vw, 560px)',
                 height: isMobile
-                  ? 'clamp(180px, 35vh, 280px)'
+                  ? 'clamp(180px, 35vh, 420px)'
                   : 'clamp(280px, 52vh, 600px)',
                 objectFit: 'contain',
                 objectPosition: 'bottom center',
@@ -730,16 +614,10 @@ function Home({ onOrderClick }) {
                 userSelect: 'none',
                 WebkitUserDrag: 'none',
                 transformOrigin: 'center bottom',
-                x: isMobile ? 0 : (shouldReduceMotion ? 0 : productX),
-                y: isMobile ? 0 : (shouldReduceMotion ? 0 : productY),
-                willChange: isMobile ? 'auto' : 'transform',
               }}
-              initial={{ scale: isMobile ? 1 : productScale }}
+              initial={false}
               animate={{ scale: isMobile ? 1 : productScale }}
-              transition={isMobile
-                ? { duration: 0.2 }
-                : { type: 'spring', stiffness: 80, damping: 20 }
-              }
+              transition={QUICK}
             />
 
             <div
@@ -758,54 +636,14 @@ function Home({ onOrderClick }) {
         </AnimatePresence>
       )}
 
-      {showVisuals && (
-        <>
-          <motion.div
-            animate={{ y: [0, -16, 0], rotate: [0, 8, 0] }}
-            transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
-            style={{
-              position: 'absolute',
-              top: '18%',
-              right: '8%',
-              width: 'clamp(60px, 8vw, 100px)',
-              height: 'clamp(60px, 8vw, 100px)',
-              borderRadius: '50%',
-              background: 'rgba(255,255,255,0.15)',
-              backdropFilter: 'blur(8px)',
-              border: '1.5px solid rgba(255,255,255,0.25)',
-              zIndex: 3,
-              pointerEvents: 'none',
-            }}
-          />
-
-          <motion.div
-            animate={{ y: [0, 12, 0], rotate: [0, -5, 0] }}
-            transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut', delay: 0.8 }}
-            style={{
-              position: 'absolute',
-              bottom: '28%',
-              right: '46%',
-              width: 'clamp(40px, 5vw, 64px)',
-              height: 'clamp(40px, 5vw, 64px)',
-              borderRadius: '50%',
-              background: 'rgba(255,217,61,0.25)',
-              backdropFilter: 'blur(6px)',
-              border: '1.5px solid rgba(255,217,61,0.4)',
-              zIndex: 3,
-              pointerEvents: 'none',
-            }}
-          />
-        </>
-      )}
-
       {/* Controls removed — auto-advance only */}
     </section>
 
     {/* SECTION A — Marquee strip */}
     <div style={{ background: 'var(--orange)', padding: '14px 0', overflow: 'hidden', whiteSpace: 'nowrap' }}>
-      <motion.div {...revealProps(0)}>
+      <div>
         <motion.div
-          animate={{ x: ['0%', '-50%'] }}
+          animate={shouldReduceMotion ? { x: '0%' } : { x: ['0%', '-50%'] }}
           transition={{ duration: 18, repeat: Infinity, ease: 'linear' }}
           style={{ width: '200%', display: 'flex', alignItems: 'center' }}
         >
@@ -829,7 +667,7 @@ function Home({ onOrderClick }) {
             </div>
           ))}
         </motion.div>
-      </motion.div>
+      </div>
     </div>
 
     {/* SECTION B — Why Nibble Nation */}
@@ -843,10 +681,8 @@ function Home({ onOrderClick }) {
           }}
         >
           {whyItems.map((item, index) => (
-            <motion.div
+            <div
               key={item.title}
-              {...revealProps(index * 0.1)}
-              whileHover={{ y: -8, boxShadow: '0 18px 52px rgba(240,117,0,0.14)' }}
               style={{
                 background: 'var(--cream)',
                 borderRadius: 24,
@@ -870,13 +706,11 @@ function Home({ onOrderClick }) {
                   position: 'relative',
                 }}
               >
-                <OptimizedPicture
+                <ResponsiveImage
                   showSkeleton
                   skeletonStyle={{ borderRadius: '50%' }}
-                  avifSrcSet={item.image.avifSrcSet}
-                  webpSrcSet={item.image.webpSrcSet}
+                  image={item.image}
                   sizes="76px"
-                  src={item.image.src}
                   alt=""
                   width={76}
                   height={76}
@@ -902,7 +736,7 @@ function Home({ onOrderClick }) {
                 />
                 <span style={{ display: 'none', fontSize: 40, lineHeight: 1 }}>{item.emoji}</span>
               </div>
-              <div
+              <h3
                 style={{
                   marginTop: 16,
                   fontFamily: "'Syne', sans-serif",
@@ -912,7 +746,7 @@ function Home({ onOrderClick }) {
                 }}
               >
                 {item.title}
-              </div>
+              </h3>
               <p
                 style={{
                   marginTop: 10,
@@ -925,7 +759,7 @@ function Home({ onOrderClick }) {
               >
                 {item.desc}
               </p>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>
@@ -945,23 +779,8 @@ function Home({ onOrderClick }) {
           }}
         >
           <div>
-            <motion.div {...revealProps(0)}>
-              <div
-                style={{
-                  fontFamily: "'Syne', sans-serif",
-                  fontWeight: 800,
-                  fontSize: 13,
-                  letterSpacing: 2,
-                  textTransform: 'uppercase',
-                  color: 'var(--orange-deep)',
-                  marginBottom: 10,
-                }}
-              >
-                Our Menu
-              </div>
-            </motion.div>
-            <motion.div {...revealProps(0.1)}>
-              <div
+            <div>
+              <h2
                 style={{
                   fontFamily: "'Playfair Display', serif",
                   fontStyle: 'italic',
@@ -972,36 +791,33 @@ function Home({ onOrderClick }) {
                   color: 'var(--dark)',
                 }}
               >
-                Taste Everything.
-              </div>
-            </motion.div>
+                The menu.
+              </h2>
+            </div>
           </div>
 
-          <motion.div {...revealProps(0.2)}>
-            <NavLink to="/menu" style={{ textDecoration: 'none' }}>
-              <motion.div
-                whileHover={{ gap: '14px' }}
-                whileTap={{ scale: 0.97 }}
+          <div>
+            <NavLink to="/menu" className="nn-press" style={{ textDecoration: 'none', display: 'inline-block', borderRadius: 100 }}>
+              <div
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '8px',
-                border: '2px solid var(--orange)',
-                color: 'var(--orange)',
+                border: '2px solid var(--orange-deep)',
+                color: 'var(--orange-deep)',
                 fontFamily: "'Inter', sans-serif",
                 fontWeight: 700,
                 fontSize: '14px',
                 padding: '12px 22px',
                 borderRadius: '100px',
                 cursor: 'pointer',
-                  transition: 'gap 0.2s ease',
                 }}
               >
                 View Full Menu
-                <IoChevronForward size={16} />
-              </motion.div>
+                <IoChevronForward size={16} className="nn-nudge" aria-hidden="true" />
+              </div>
             </NavLink>
-          </motion.div>
+          </div>
         </div>
 
         <div
@@ -1012,16 +828,14 @@ function Home({ onOrderClick }) {
           }}
         >
           {menuPreviewItems.map((item, index) => (
-            <motion.div
+            <NavLink
               key={item.name}
-              {...revealProps(index * 0.1)}
-              whileHover={{
-                y: -10,
-                scale: 1.04,
-                boxShadow: '0 24px 70px rgba(240,117,0,0.18)',
-              }}
-              whileTap={{ scale: 0.98 }}
+              to="/menu"
+              {...reveal(index)}
+              className="nn-card nn-press"
               style={{
+                display: 'block',
+                textDecoration: 'none',
                 width: '100%',
                 background: 'white',
                 borderRadius: 24,
@@ -1041,21 +855,10 @@ function Home({ onOrderClick }) {
                   position: 'relative',
                 }}
               >
-                <div
-                  aria-hidden="true"
-                  style={{
-                    position: 'absolute',
-                    inset: 0,
-                    background:
-                      'linear-gradient(180deg, rgba(255,255,255,0.35) 0%, rgba(255,255,255,0) 55%)',
-                  }}
-                />
-                <OptimizedPicture
+                <ResponsiveImage
                   showSkeleton
-                  avifSrcSet={item.image.avifSrcSet}
-                  webpSrcSet={item.image.webpSrcSet}
+                  image={item.image}
                   sizes="184px"
-                  src={item.image.src}
                   alt={item.name}
                   width={184}
                   height={184}
@@ -1086,7 +889,7 @@ function Home({ onOrderClick }) {
                 </span>
               </div>
               <div style={{ padding: '20px 20px 22px' }}>
-                <div
+                <h3
                   style={{
                     fontFamily: "'Dancing Script', cursive",
                     fontWeight: 700,
@@ -1096,21 +899,22 @@ function Home({ onOrderClick }) {
                   }}
                 >
                   {item.name}
-                </div>
+                </h3>
                 <div
                   style={{
                     marginTop: 8,
                     fontFamily: "'Dancing Script', cursive",
                     fontWeight: 700,
                     fontSize: 26,
-                    color: 'var(--orange)',
-                    lineHeight: 1,
+                    color: 'var(--orange-deep)',
+                    lineHeight: 1.1,
+                    whiteSpace: 'pre-line',
                   }}
                 >
                   {item.price}
                 </div>
               </div>
-            </motion.div>
+            </NavLink>
           ))}
         </div>
       </div>
@@ -1118,11 +922,7 @@ function Home({ onOrderClick }) {
 
     {/* SECTION D — Order CTA banner */}
     <section style={{ background: 'var(--yellow)', padding: '72px 6vw' }}>
-      <motion.div
-        whileInView={{ opacity: 1, scale: 1 }}
-        initial={{ opacity: 0, scale: 0.97 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
+      <div
         style={{
           maxWidth: 1080,
           margin: '0 auto',
@@ -1133,18 +933,18 @@ function Home({ onOrderClick }) {
           gap: 32,
         }}
       >
-        <motion.div {...revealProps(0)} style={{ flex: '1 1 420px' }}>
+        <div style={{ flex: '1 1 420px' }}>
           <div style={{ fontFamily: "'Bebas Neue', sans-serif", color: 'var(--dark)', lineHeight: 0.9 }}>
-            <div style={{ fontSize: 'clamp(36px, 5vw, 72px)' }}>
+            <h2 style={{ fontSize: 'clamp(36px, 5vw, 72px)', fontWeight: 400 }}>
               Ready to <span style={{ color: 'var(--orange-deep)' }}>Order?</span>
-            </div>
+            </h2>
             <div style={{ fontSize: 'clamp(20px, 3vw, 36px)', marginTop: 10 }}>
-              We&apos;re at Pent Block A
+              We&apos;re at Pentagon Hostel, Block A
             </div>
           </div>
-        </motion.div>
+        </div>
 
-        <motion.div {...revealProps(0.1)}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
           <motion.button
             type="button"
             onClick={() => onOrderClick?.()}
@@ -1152,7 +952,6 @@ function Home({ onOrderClick }) {
             animate="rest"
             whileHover="hover"
             whileTap={{ scale: 0.97 }}
-            variants={{ rest: { scale: 1 }, hover: { scale: 1.04 } }}
             style={{
               display: 'inline-flex',
               alignItems: 'center',
@@ -1192,8 +991,9 @@ function Home({ onOrderClick }) {
               <IoBagHandleOutline size={18} />
             </motion.span>
           </motion.button>
-        </motion.div>
-      </motion.div>
+          <WhatsAppLink tone="dark" />
+        </div>
+      </div>
     </section>
     </>
   )

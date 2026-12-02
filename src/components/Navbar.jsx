@@ -2,19 +2,10 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { IoBagHandleOutline, IoCloseOutline } from 'react-icons/io5'
 import { NavLink, useLocation } from 'react-router-dom'
+import { useIsMobile } from '../hooks/useMediaQuery.js'
 
 import useBodyScrollLock from '../hooks/useBodyScrollLock.js'
 import useFocusTrap from '../hooks/useFocusTrap.js'
-
-const useIsMobile = () => {
-  const [isMobile, setIsMobile] = useState(window.innerWidth <= 700)
-  useEffect(() => {
-    const handler = () => setIsMobile(window.innerWidth <= 700)
-    window.addEventListener('resize', handler)
-    return () => window.removeEventListener('resize', handler)
-  }, [])
-  return isMobile
-}
 
 const navItems = [
   { label: 'Home', to: '/', end: true },
@@ -105,7 +96,9 @@ export default function Navbar({ onOrderClick, cartCount = 0 }) {
           <div className="nn-nav-actions">
             {isMobile ? (
               <motion.button
-                whileTap={{ scale: 0.92 }}
+                type="button"
+                aria-label="Order Now"
+                whileTap={{ scale: 0.97 }}
                 onClick={handleOrderClick}
                 style={{
                   width: '42px',
@@ -125,8 +118,10 @@ export default function Navbar({ onOrderClick, cartCount = 0 }) {
                 <IoBagHandleOutline size={20} />
                 {cartCount > 0 && (
                   <motion.span
-                    initial={{ scale: 0 }}
-                    animate={{ scale: 1 }}
+                    aria-hidden="true"
+                    initial={{ scale: 0.6, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
                     style={{
                       position: 'absolute',
                       top: '-4px',
@@ -152,7 +147,6 @@ export default function Navbar({ onOrderClick, cartCount = 0 }) {
             ) : (
               <motion.button
                 type="button"
-                whileHover={{ scale: 1.04 }}
                 whileTap={{ scale: 0.97 }}
                 onClick={handleOrderClick}
                 style={{
@@ -191,10 +185,11 @@ export default function Navbar({ onOrderClick, cartCount = 0 }) {
                   {cartCount > 0 ? (
                     <motion.span
                       key="nav-cart-badge"
-                      initial={{ scale: 0 }}
-                      animate={{ scale: 1 }}
-                      exit={{ scale: 0 }}
-                      transition={{ type: 'spring', stiffness: 420, damping: 18 }}
+                      aria-hidden="true"
+                      initial={{ scale: 0.6, opacity: 0 }}
+                      animate={{ scale: 1, opacity: 1 }}
+                      exit={{ scale: 0.6, opacity: 0 }}
+                      transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
                       style={{
                         position: 'absolute',
                         top: '-6px',
@@ -226,7 +221,7 @@ export default function Navbar({ onOrderClick, cartCount = 0 }) {
               aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={mobileOpen}
               aria-controls="nn-mobile-menu"
-              whileTap={{ scale: 0.96 }}
+              whileTap={{ scale: 0.97 }}
               ref={hamburgerRef}
               onClick={() => setMobileOpen((open) => !open)}
             >
@@ -288,7 +283,7 @@ export default function Navbar({ onOrderClick, cartCount = 0 }) {
                   type="button"
                   className="nn-mobileClose"
                   aria-label="Close menu"
-                  whileTap={{ scale: 0.96 }}
+                  whileTap={{ scale: 0.97 }}
                   onClick={() => setMobileOpen(false)}
                 >
                   <IoCloseOutline size={22} />
@@ -318,7 +313,6 @@ export default function Navbar({ onOrderClick, cartCount = 0 }) {
 
               <motion.button
                 type="button"
-                whileHover={{ scale: 1.03 }}
                 whileTap={{ scale: 0.97 }}
                 onClick={handleOrderClick}
                 style={{

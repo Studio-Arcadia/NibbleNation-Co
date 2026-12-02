@@ -14,12 +14,7 @@ import {
 
 import useMediaQuery from '../hooks/useMediaQuery.js'
 
-const revealProps = (delay = 0) => ({
-  initial: { opacity: 0, y: 48 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: '-80px' },
-  transition: { duration: 0.7, delay },
-})
+import { SITE } from '../content/site.js'
 
 export default function Contact() {
   const isLgUp = useMediaQuery('(min-width: 900px)')
@@ -37,13 +32,12 @@ export default function Contact() {
   const orderOptions = useMemo(
     () => [
       'Pine Fusion Juice (250 ml)',
-      'Pine Fusion Juice (500ml)',
+      'Pine Fusion Juice (500 ml)',
       'Mango Ecstasy Juice (250 ml)',
-      'Mango Ecstasy Juice (500ml)',
+      'Mango Ecstasy Juice (500 ml)',
       'Pine Mist Juice (250 ml)',
-      'Pine Mist Juice (500ml)',
+      'Pine Mist Juice (500 ml)',
       'Floral Elixir — Sobolo',
-      'Kenkey Puree',
       'Spring Rolls + Samosa Combo',
       'MashKe (ask for flavour)',
       'Mix — surprise me!',
@@ -53,7 +47,7 @@ export default function Contact() {
 
   const infoItems = useMemo(
     () => [
-      { icon: <IoCallOutline size={22} color="var(--orange)" />, label: 'Phone', value: '0247103037' },
+      { icon: <IoCallOutline size={22} color="var(--orange)" />, label: 'Phone', value: '024 710 3037' },
       {
         icon: <IoLocationOutline size={22} color="var(--orange)" />,
         label: 'Location',
@@ -61,14 +55,14 @@ export default function Contact() {
       },
       { icon: <IoLogoSnapchat size={22} color="var(--orange)" />, label: 'Snapchat', value: 'ella.xion / joihr2020' },
       { icon: <IoTimeOutline size={22} color="var(--orange)" />, label: 'Hours', value: 'Daily — Morning until Evening' },
-      { icon: <IoLocationOutline size={22} color="var(--orange)" />, label: 'Block', value: 'UG – Pent Block A' },
+      { icon: <IoLocationOutline size={22} color="var(--orange)" />, label: 'Block', value: 'Block A' },
     ],
     [],
   )
 
   const openWhatsApp = () => {
     const message = encodeURIComponent("Hi Nibble Nation! I'd like to place an order.")
-    window.open(`https://wa.me/233247103037?text=${message}`, '_blank', 'noopener,noreferrer')
+    window.open(`${SITE.whatsapp}?text=${message}`, '_blank', 'noopener,noreferrer')
   }
 
   const resetForm = () => {
@@ -86,6 +80,17 @@ export default function Contact() {
       await submitControls.start({ x: [0, -8, 8, -8, 8, 0], transition: { duration: 0.4 } })
       return
     }
+    const lines = [
+      "Hi Nibble Nation! I'd like to place an order.",
+      '',
+      `Your Name: ${name.trim()}`,
+      `Phone / Snapchat: ${handle.trim()}`,
+      room.trim() && `Room & Block: ${room.trim()}`,
+      `What are you ordering?: ${order}`,
+      notes.trim() && `Message / Special Notes: ${notes.trim()}`,
+    ].filter((line) => line !== false && line !== '')
+    lines.splice(1, 0, '')
+    window.open(`${SITE.whatsapp}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener,noreferrer')
     setSubmitted(true)
   }
 
@@ -96,14 +101,13 @@ export default function Contact() {
         style={{
           position: 'relative',
           overflow: 'hidden',
-          background: 'linear-gradient(135deg, #1A0E00 0%, #7B3F00 60%, #C47A00 100%)',
+          background: 'var(--dark2)',
           padding: 'clamp(120px, 18vh, 160px) 6vw 80px',
         }}
       >
         <div style={{ maxWidth: 1080, margin: '0 auto', position: 'relative', zIndex: 1 }}>
           <div style={{ width: showHeroDecor ? '55%' : '100%' }}>
             <motion.div
-              {...revealProps(0)}
               style={{
                 color: 'var(--orange)',
                 fontSize: 11,
@@ -118,7 +122,6 @@ export default function Contact() {
             </motion.div>
 
             <motion.h1
-              {...revealProps(0.1)}
               style={{
                 margin: 0,
                 fontFamily: "'Bebas Neue', sans-serif",
@@ -134,7 +137,6 @@ export default function Contact() {
             </motion.h1>
 
             <motion.p
-              {...revealProps(0.2)}
               style={{
                 margin: '18px 0 0',
                 maxWidth: 440,
@@ -167,9 +169,7 @@ export default function Contact() {
             </div>
 
             <motion.div
-              initial={{ x: 40, opacity: 0 }}
-              animate={{ x: 0, opacity: 1 }}
-              transition={{ duration: 0.7, delay: 0.4 }}
+              initial={false}
               style={{
                 position: 'absolute',
                 top: '30%',
@@ -185,14 +185,12 @@ export default function Contact() {
             >
               <IoCallOutline size={18} color="var(--orange)" aria-hidden="true" />
               <span style={{ fontFamily: "'Syne', sans-serif", fontWeight: 700, fontSize: 14, color: 'var(--dark)' }}>
-                0247103037
+                024 710 3037
               </span>
             </motion.div>
 
             <motion.div
-              initial={{ x: 40, opacity: 0 }}
-              animate={{ x: 0, opacity: 1 }}
-              transition={{ duration: 0.7, delay: 0.6 }}
+              initial={false}
               style={{
                 position: 'absolute',
                 top: '55%',
@@ -208,7 +206,7 @@ export default function Contact() {
             >
               <IoLocationOutline size={18} color="var(--orange)" aria-hidden="true" />
               <span style={{ fontFamily: "'Syne', sans-serif", fontWeight: 700, fontSize: 14, color: 'var(--dark)' }}>
-                Pent Block A, UG
+                Pentagon Hostel, Block A
               </span>
             </motion.div>
           </>
@@ -230,7 +228,6 @@ export default function Contact() {
           {/* LEFT — Contact info */}
           <div>
             <motion.div
-              {...revealProps(0)}
               style={{
                 fontFamily: "'Syne', sans-serif",
                 fontWeight: 700,
@@ -241,7 +238,6 @@ export default function Contact() {
               Find Us Anytime
             </motion.div>
             <motion.p
-              {...revealProps(0.1)}
               style={{
                 margin: '10px 0 36px',
                 fontFamily: "'DM Sans', sans-serif",
@@ -257,10 +253,6 @@ export default function Contact() {
               {infoItems.map((item, index) => (
                 <motion.div
                   key={item.label}
-                  initial={{ x: -20, opacity: 0 }}
-                  whileInView={{ x: 0, opacity: 1 }}
-                  viewport={{ once: true, margin: '-80px' }}
-                  transition={{ duration: 0.7, delay: index * 0.1 }}
                   style={{ display: 'flex', alignItems: 'flex-start', gap: 16 }}
                 >
                   <div
@@ -310,7 +302,6 @@ export default function Contact() {
             </div>
 
             <motion.div
-              {...revealProps(0.2)}
               style={{
                 borderRadius: 20,
                 padding: 28,
@@ -338,12 +329,11 @@ export default function Contact() {
                   lineHeight: 1.6,
                 }}
               >
-                Tap below to start a chat — we usually reply within minutes.
+                Tap below to start a chat.
               </div>
               <motion.button
                 type="button"
                 onClick={openWhatsApp}
-                whileHover={{ scale: 1.03 }}
                 whileTap={{ scale: 0.97 }}
                 style={{
                   width: '100%',
@@ -371,7 +361,6 @@ export default function Contact() {
           {/* RIGHT — Contact form */}
           <div>
             <motion.div
-              {...revealProps(0)}
               style={{
                 fontFamily: "'Syne', sans-serif",
                 fontWeight: 700,
@@ -385,7 +374,6 @@ export default function Contact() {
 
             {submitted ? (
               <motion.div
-                {...revealProps(0.1)}
                 style={{
                   background: 'white',
                   borderRadius: 24,
@@ -405,7 +393,7 @@ export default function Contact() {
                     lineHeight: 0.95,
                   }}
                 >
-                  Message Sent!
+                  Almost done
                 </div>
                 <div
                   style={{
@@ -416,12 +404,11 @@ export default function Contact() {
                     lineHeight: 1.7,
                   }}
                 >
-                  We&apos;ll reach out to you shortly on the number you provided.
+                  WhatsApp has opened with your order. Tap Send there and we&apos;ll confirm.
                 </div>
                 <motion.button
                   type="button"
                   onClick={resetForm}
-                  whileHover={{ scale: 1.03 }}
                   whileTap={{ scale: 0.97 }}
                   style={{
                     marginTop: 22,
@@ -447,7 +434,6 @@ export default function Contact() {
               </motion.div>
             ) : (
               <motion.form
-                {...revealProps(0.1)}
                 onSubmit={onSubmit}
                 style={{ display: 'flex', flexDirection: 'column', gap: 18 }}
               >
@@ -587,11 +573,10 @@ export default function Contact() {
                   />
                 </div>
 
-                <motion.div {...revealProps(0.15)} style={{ marginTop: 8 }}>
+                <motion.div style={{ marginTop: 8 }}>
                   <motion.button
                     type="submit"
                     animate={submitControls}
-                    whileHover={{ scale: 1.03 }}
                     whileTap={{ scale: 0.97 }}
                     style={{
                       width: '100%',
@@ -611,7 +596,7 @@ export default function Contact() {
                       boxShadow: '0 6px 24px rgba(240,117,0,0.3)',
                     }}
                   >
-                    Send Message
+                    Send on WhatsApp
                     <IoChevronForward size={18} />
                   </motion.button>
                 </motion.div>
@@ -635,7 +620,6 @@ export default function Contact() {
         >
           <div style={{ flex: '1 1 280px', minWidth: 280 }}>
             <motion.div
-              {...revealProps(0)}
               style={{
                 color: 'var(--orange)',
                 fontFamily: "'Syne', sans-serif",
@@ -649,7 +633,6 @@ export default function Contact() {
               Where to Find Us
             </motion.div>
             <motion.div
-              {...revealProps(0.1)}
               style={{
                 fontFamily: "'Bebas Neue', sans-serif",
                 fontSize: 52,
@@ -663,7 +646,6 @@ export default function Contact() {
               University of Ghana
             </motion.div>
             <motion.p
-              {...revealProps(0.2)}
               style={{
                 margin: '16px 0 0',
                 fontFamily: "'DM Sans', sans-serif",
@@ -673,16 +655,15 @@ export default function Contact() {
                 maxWidth: 520,
               }}
             >
-              We&apos;re based at Pentagon Hall, University of Ghana, Legon. Right on campus — easily accessible from
+              We&apos;re based at Pentagon Hostel, University of Ghana, Legon. Right on campus — easily accessible from
               any hostel block.
             </motion.p>
 
             <motion.div
-              {...revealProps(0.3)}
               style={{ marginTop: 28, display: 'flex', gap: 12, flexWrap: 'wrap' }}
             >
               {[
-                { icon: <IoLocationOutline size={16} />, text: 'Pent Block A' },
+                { icon: <IoLocationOutline size={16} />, text: 'Pentagon Hostel, Block A' },
                 { icon: <IoTimeOutline size={16} />, text: 'Daily Orders' },
                 { icon: <IoBagHandleOutline size={16} />, text: 'Campus Delivery' },
               ].map((pill) => (
@@ -711,7 +692,6 @@ export default function Contact() {
 
           <div style={{ flex: '1 1 280px', minWidth: 280 }}>
             <motion.div
-              {...revealProps(0.15)}
               style={{
                 borderRadius: 24,
                 overflow: 'hidden',

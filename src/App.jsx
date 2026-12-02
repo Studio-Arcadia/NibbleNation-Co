@@ -1,37 +1,22 @@
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, MotionConfig, motion } from 'framer-motion'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { IoAddOutline, IoCallOutline, IoCloseOutline, IoLogoWhatsapp, IoRemoveOutline, IoTrashOutline } from 'react-icons/io5'
-import { HashRouter, NavLink, Route, Routes, useLocation } from 'react-router-dom'
+import { IoAddOutline, IoBagHandleOutline, IoCallOutline, IoCloseOutline, IoLogoWhatsapp, IoRemoveOutline, IoTrashOutline } from 'react-icons/io5'
+import { NavLink, Route, Routes, useLocation } from 'react-router-dom'
 
 import Footer from './components/Footer.jsx'
 import Navbar from './components/Navbar.jsx'
+import Seo from './components/Seo.jsx'
 import useBodyScrollLock from './hooks/useBodyScrollLock.js'
 import useFocusTrap from './hooks/useFocusTrap.js'
+import useReveal from './hooks/useReveal.js'
+import { SITE } from './content/site.js'
 import About from './pages/About.jsx'
 import Contact from './pages/Contact.jsx'
 import Home from './pages/Home.jsx'
 import Menu from './pages/Menu.jsx'
 
-const ROUTE_META = {
-  '/': {
-    title: 'Nibble Nation | Fresh Juices & Crispy Treats',
-    description:
-      'Fresh handcrafted juices and crispy treats at the University of Ghana (Pentagon Hostel). Order via WhatsApp for quick campus delivery.',
-  },
-  '/about': {
-    title: 'About | Nibble Nation',
-    description: 'Our story — a student-run venture bringing fresh juices and crispy treats to campus.',
-  },
-  '/menu': {
-    title: 'Menu | Nibble Nation',
-    description: 'Explore our juices, treats, and specials — crafted fresh and packed with bold flavours.',
-  },
-  '/contact': {
-    title: 'Contact | Nibble Nation',
-    description: 'Call, WhatsApp, or send a message to place an order or ask a question.',
-  },
-}
 
+const CART_KEY = 'nibble-nation-cart'
 
 function CartModal({ open, onClose, cart, total, onChangeQty, onClearCart }) {
   const modalRef = useRef(null)
@@ -48,11 +33,16 @@ function CartModal({ open, onClose, cart, total, onChangeQty, onClearCart }) {
     const msg = encodeURIComponent(
       `Hi Nibble Nation! 🧡\n\nI'd like to order:\n${items}\n\nTotal: ₵${total}\n\nPlease confirm. Thank you!`,
     )
-    window.open(`https://wa.me/233247103037?text=${msg}`, '_blank', 'noopener,noreferrer')
+    window.open(`${SITE.whatsapp}?text=${msg}`, '_blank', 'noopener,noreferrer')
   }
 
   const callNow = () => {
     window.location.href = 'tel:0247103037'
+  }
+
+  const startWhatsApp = () => {
+    const message = encodeURIComponent("Hi Nibble Nation! I'd like to place an order.")
+    window.open(`${SITE.whatsapp}?text=${message}`, '_blank', 'noopener,noreferrer')
   }
 
   return (
@@ -62,6 +52,7 @@ function CartModal({ open, onClose, cart, total, onChangeQty, onClearCart }) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
+          transition={{ duration: 0.2 }}
           onClick={onClose}
           style={{
             position: 'fixed',
@@ -77,10 +68,10 @@ function CartModal({ open, onClose, cart, total, onChangeQty, onClearCart }) {
           }}
         >
           <motion.div
-            initial={{ scale: 0.88, y: 32, opacity: 0 }}
+            initial={{ scale: 0.96, y: 8, opacity: 0 }}
             animate={{ scale: 1, y: 0, opacity: 1 }}
-            exit={{ scale: 0.88, y: 32, opacity: 0 }}
-            transition={{ type: 'spring', stiffness: 280, damping: 22 }}
+            exit={{ scale: 0.96, y: 8, opacity: 0 }}
+            transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
             onClick={(e) => e.stopPropagation()}
             role="dialog"
             aria-modal="true"
@@ -110,7 +101,7 @@ function CartModal({ open, onClose, cart, total, onChangeQty, onClearCart }) {
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                 <div style={{ fontFamily: "'Playfair Display', serif", fontSize: 36, fontWeight: 700, color: 'var(--dark)' }}>
-                  Your Order 🛒
+                  Your order
                 </div>
                 {cartCount > 0 && (
                   <div
@@ -135,8 +126,7 @@ function CartModal({ open, onClose, cart, total, onChangeQty, onClearCart }) {
                 type="button"
                 onClick={onClose}
                 aria-label="Close"
-                whileHover={{ rotate: 90, scale: 1.1 }}
-                whileTap={{ scale: 0.9 }}
+                whileTap={{ scale: 0.97 }}
                 transition={{ duration: 0.2 }}
                 style={{
                   width: '38px',
@@ -157,8 +147,8 @@ function CartModal({ open, onClose, cart, total, onChangeQty, onClearCart }) {
 
             {entries.length === 0 ? (
               <div style={{ textAlign: 'center', padding: '40px 0' }}>
-                <div style={{ fontSize: 56 }} aria-hidden="true">
-                  🛒
+                <div aria-hidden="true" style={{ color: 'var(--orange-deep)' }}>
+                  <IoBagHandleOutline size={48} />
                 </div>
                 <div
                   style={{
@@ -169,7 +159,7 @@ function CartModal({ open, onClose, cart, total, onChangeQty, onClearCart }) {
                     color: 'var(--dark)',
                   }}
                 >
-                  Your cart is empty
+                  Nothing in your order yet
                 </div>
                 <div
                   style={{
@@ -180,7 +170,7 @@ function CartModal({ open, onClose, cart, total, onChangeQty, onClearCart }) {
                     lineHeight: 1.7,
                   }}
                 >
-                  Browse the menu and add your favourites!
+                  Add items from the menu, or just message us on WhatsApp.
                 </div>
                 <NavLink
                   to="/menu"
@@ -202,6 +192,52 @@ function CartModal({ open, onClose, cart, total, onChangeQty, onClearCart }) {
                 >
                   Browse Menu
                 </NavLink>
+                <div style={{ marginTop: 10, display: 'flex', gap: 8, justifyContent: 'center', flexWrap: 'wrap' }}>
+                  <motion.button
+                    type="button"
+                    onClick={startWhatsApp}
+                    whileTap={{ scale: 0.97 }}
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: 8,
+                      padding: '12px 18px',
+                      borderRadius: 999,
+                      border: 'none',
+                      background: 'var(--dark)',
+                      color: 'white',
+                      fontFamily: "'Syne', sans-serif",
+                      fontWeight: 700,
+                      fontSize: 14,
+                      cursor: 'pointer',
+                    }}
+                  >
+                    <IoLogoWhatsapp size={18} />
+                    Order on WhatsApp
+                  </motion.button>
+                  <motion.button
+                    type="button"
+                    onClick={callNow}
+                    whileTap={{ scale: 0.97 }}
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: 8,
+                      padding: '12px 18px',
+                      borderRadius: 999,
+                      border: '1.5px solid var(--border)',
+                      background: 'transparent',
+                      color: 'var(--dark)',
+                      fontFamily: "'Syne', sans-serif",
+                      fontWeight: 600,
+                      fontSize: 14,
+                      cursor: 'pointer',
+                    }}
+                  >
+                    <IoCallOutline size={18} />
+                    Call 024 710 3037
+                  </motion.button>
+                </div>
               </div>
             ) : (
               <>
@@ -243,7 +279,8 @@ function CartModal({ open, onClose, cart, total, onChangeQty, onClearCart }) {
                           <motion.button
                             type="button"
                             onClick={() => onChangeQty(name, -1)}
-                            whileTap={{ scale: 0.88 }}
+                            aria-label={`Remove one ${name}`}
+                            whileTap={{ scale: 0.97 }}
                             style={{
                               width: '30px',
                               height: '30px',
@@ -274,7 +311,8 @@ function CartModal({ open, onClose, cart, total, onChangeQty, onClearCart }) {
                           <motion.button
                             type="button"
                             onClick={() => onChangeQty(name, 1)}
-                            whileTap={{ scale: 0.88 }}
+                            aria-label={`Add one ${name}`}
+                            whileTap={{ scale: 0.97 }}
                             style={{
                               width: '30px',
                               height: '30px',
@@ -318,7 +356,6 @@ function CartModal({ open, onClose, cart, total, onChangeQty, onClearCart }) {
                 <motion.button
                   type="button"
                   onClick={orderViaWhatsApp}
-                  whileHover={{ scale: 1.03 }}
                   whileTap={{ scale: 0.97 }}
                   style={{
                     marginTop: 16,
@@ -335,8 +372,7 @@ function CartModal({ open, onClose, cart, total, onChangeQty, onClearCart }) {
                     fontFamily: "'Syne', sans-serif",
                     fontWeight: 700,
                     fontSize: '15px',
-                    background: 'linear-gradient(135deg, #25D366, #128C7E)',
-                    boxShadow: '0 6px 24px rgba(37,211,102,0.3)',
+                    background: '#075E54',
                   }}
                 >
                   <IoLogoWhatsapp size={22} />
@@ -346,7 +382,6 @@ function CartModal({ open, onClose, cart, total, onChangeQty, onClearCart }) {
                 <motion.button
                   type="button"
                   onClick={callNow}
-                  whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.97 }}
                   style={{
                     marginTop: 8,
@@ -367,7 +402,7 @@ function CartModal({ open, onClose, cart, total, onChangeQty, onClearCart }) {
                   }}
                 >
                   <IoCallOutline size={18} />
-                  Call 0247103037
+                  Call 024 710 3037
                 </motion.button>
 
                 <NavLink
@@ -400,7 +435,6 @@ function CartModal({ open, onClose, cart, total, onChangeQty, onClearCart }) {
                 <motion.button
                   type="button"
                   onClick={onClearCart}
-                  whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.97 }}
                   style={{
                     marginTop: 8,
@@ -434,15 +468,19 @@ function CartModal({ open, onClose, cart, total, onChangeQty, onClearCart }) {
 
 function AnimatedRoutes({ addToCart, openCart }) {
   const location = useLocation()
+  // The first page arrives prerendered and visible; only later navigations cross-fade.
+  const firstPath = useRef(location.pathname)
+  const navigated = location.pathname !== firstPath.current || firstPath.current === null
+  if (navigated) firstPath.current = null
 
   return (
     <AnimatePresence>
       <motion.div
         key={location.pathname}
-        initial={{ opacity: 0 }}
+        initial={navigated ? { opacity: 0 } : false}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        transition={{ duration: 0.15, ease: 'easeInOut' }}
+        transition={{ duration: 0.15, ease: 'easeOut' }}
         style={{ position: 'relative' }}
       >
         <Routes location={location}>
@@ -458,6 +496,7 @@ function AnimatedRoutes({ addToCart, openCart }) {
 
 function ScrollToTop() {
   const location = useLocation()
+  const firstRender = useRef(true)
 
   useLayoutEffect(() => {
     if (typeof window === 'undefined') return
@@ -471,21 +510,11 @@ function ScrollToTop() {
     } finally {
       root.style.scrollBehavior = previousScrollBehavior
     }
+    if (firstRender.current) {
+      firstRender.current = false
+      return
+    }
     document.getElementById('main-content')?.focus?.({ preventScroll: true })
-  }, [location.pathname])
-
-  return null
-}
-
-function RouteMeta() {
-  const location = useLocation()
-
-  useEffect(() => {
-    const meta = ROUTE_META[location.pathname] ?? ROUTE_META['/']
-    if (meta?.title) document.title = meta.title
-
-    const desc = document.querySelector('meta[name="description"]')
-    if (desc && meta?.description) desc.setAttribute('content', meta.description)
   }, [location.pathname])
 
   return null
@@ -494,6 +523,29 @@ function RouteMeta() {
 export default function App() {
   const [cart, setCart] = useState({})
   const [cartOpen, setCartOpen] = useState(false)
+  const cartLoaded = useRef(false)
+
+  useReveal()
+
+  // Keep the order on this device, so a reload or a trip to WhatsApp and back doesn't lose it.
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(window.localStorage.getItem(CART_KEY) ?? '{}')
+      if (saved && typeof saved === 'object' && Object.keys(saved).length > 0) setCart(saved)
+    } catch {
+      // storage unavailable or corrupt: start empty
+    }
+    cartLoaded.current = true
+  }, [])
+
+  useEffect(() => {
+    if (!cartLoaded.current) return
+    try {
+      window.localStorage.setItem(CART_KEY, JSON.stringify(cart))
+    } catch {
+      // storage full or blocked: the cart still works for this visit
+    }
+  }, [cart])
 
   const openCart = useCallback(() => setCartOpen(true), [])
   const closeCart = useCallback(() => setCartOpen(false), [])
@@ -529,9 +581,9 @@ export default function App() {
   }, [cart])
 
   return (
-    <HashRouter>
+    <MotionConfig reducedMotion="user">
       <ScrollToTop />
-      <RouteMeta />
+      <Seo />
       <a className="nn-skipLink" href="#main-content">
         Skip to content
       </a>
@@ -551,6 +603,6 @@ export default function App() {
         onChangeQty={changeQty}
         onClearCart={clearCart}
       />
-    </HashRouter>
+    </MotionConfig>
   )
 }

@@ -1,123 +1,15 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { memo, useCallback, useEffect, useRef, useState } from 'react'
 import { IoBagHandleOutline, IoCallOutline, IoChevronBack, IoChevronForward, IoLogoWhatsapp } from 'react-icons/io5'
+import { useIsMobile } from '../hooks/useMediaQuery.js'
 
-import { menuImages, productImages } from '../assets/imageSources.js'
+import ResponsiveImage from '../components/ResponsiveImage.jsx'
+import { menuData } from '../content/menu.js'
+import { SITE } from '../content/site.js'
 
-const useIsMobile = () => {
-  const [isMobile, setIsMobile] = useState(window.innerWidth <= 700)
-  useEffect(() => {
-    const handler = () => setIsMobile(window.innerWidth <= 700)
-    window.addEventListener('resize', handler)
-    return () => window.removeEventListener('resize', handler)
-  }, [])
-  return isMobile
-}
+/** Strong ease-out; UI motion stays under 300 ms. */
+const QUICK = { duration: 0.24, ease: [0.23, 1, 0.32, 1] }
 
-const menuData = [
-  {
-    id: 1,
-    category: 'juice',
-    name: 'Pine Fusion',
-    emoji: '🍍',
-    image: productImages.pineFusion,
-    desc: 'Pineapple & ginger — zesty, fresh, energising. Our original bestseller.',
-    price350: 10,
-    price500: 20,
-    bg: 'linear-gradient(135deg,#FFF3CD,#FFD93D)',
-    badge: null,
-    tag: 'Original',
-  },
-  {
-    id: 2,
-    category: 'juice',
-    name: 'Mango Ecstasy',
-    emoji: '🥭',
-    image: productImages.mangoEcstasy,
-    desc: 'Ripe mango & ginger — tropical, bold, divine. You will not stop at one.',
-    price350: 10,
-    price500: 20,
-    bg: 'linear-gradient(135deg,#FFF0CC,#FFB347)',
-    badge: 'Best Seller',
-    tag: null,
-  },
-  {
-    id: 3,
-    category: 'juice',
-    name: 'Pine Mist',
-    emoji: '🌿',
-    image: productImages.pineFusion,
-    desc: 'Pineapple, ginger & mint — refreshing, cool and clean.',
-    price350: 10,
-    price500: 20,
-    bg: 'linear-gradient(135deg,#E8F8E8,#A8E6A8)',
-    badge: null,
-    tag: 'Refreshing',
-  },
-  {
-    id: 4,
-    category: 'special',
-    name: 'Floral Elixir',
-    emoji: '🌺',
-    image: menuImages.sobolo,
-    desc: 'Sobolo (hibiscus) — deep, floral, slightly tart. A Ghanaian classic.',
-    price350: 10,
-    price500: null,
-    bg: 'linear-gradient(135deg,#FFE5E5,#FF9999)',
-    badge: null,
-    tag: null,
-  },
-  {
-    id: 6,
-    category: 'treat',
-    name: 'Spring Rolls',
-    emoji: '🥟',
-    image: productImages.springRolls,
-    desc: 'Golden, perfectly crispy spring rolls with a savoury filling. Pack of 7 pieces.',
-    price: 30,
-    isCombo: true,
-    bg: 'linear-gradient(135deg,#FFF0E0,#FFB870)',
-    badge: 'Pack of 7',
-    tag: null,
-  },
-  {
-    id: 7,
-    category: 'treat',
-    name: 'Samosa',
-    emoji: '🫔',
-    image: productImages.samosa,
-    desc: 'Flaky, golden samosas with spiced filling. Crispy on the outside, soft inside. Pack of 6.',
-    price: 30,
-    isCombo: true,
-    bg: 'linear-gradient(135deg,#FFF3E0,#FFC97A)',
-    badge: 'Pack of 6',
-    tag: null,
-  },
-  {
-    id: 8,
-    category: 'special',
-    name: 'MashKe',
-    emoji: '☕',
-    image: menuImages.mashke,
-    desc: "A creamy, warming signature Nibble Nation blend. Ask us about today's flavour.",
-    price: 10,
-    bg: 'linear-gradient(135deg,#FFF8E0,#FFE680)',
-    badge: 'Signature',
-    tag: null,
-  },
-  {
-    id: 9,
-    category: 'special',
-    name: 'Custom Order',
-    emoji: '✨',
-    image: menuImages.customOrder,
-    desc: "Can't find what you're looking for? Let us create something special just for you.",
-    price: null,
-    bg: 'linear-gradient(135deg,#F5F5F5,#E0E0E0)',
-    badge: 'Your Choice',
-    tag: null,
-  },
-]
 
 const allPages = menuData.map(item => ({
   item,
@@ -158,11 +50,15 @@ function Menu({ onAddToCart }) {
 
   const openWhatsApp = useCallback(() => {
     const message = encodeURIComponent("Hi Nibble Nation! I'd like to place an order.")
-    window.open(`https://wa.me/233247103037?text=${message}`, '_blank', 'noopener,noreferrer')
+    window.open(`${SITE.whatsapp}?text=${message}`, '_blank', 'noopener,noreferrer')
   }, [])
 
   const isMobile = useIsMobile()
   const [cardIndex, setCardIndex] = useState(0)
+  const [browsed, setBrowsed] = useState(false)
+  useEffect(() => {
+    if (cardIndex !== 0) setBrowsed(true)
+  }, [cardIndex])
   const [selectedSize, setSelectedSize] = useState(250)
   const [showSwipeHint, setSwipeHint] = useState(true)
 
@@ -198,27 +94,10 @@ function Menu({ onAddToCart }) {
         style={{
           position: 'relative',
           overflow: 'hidden',
-          background: 'linear-gradient(135deg, #F07500 0%, #FFB347 100%)',
+          background: '#B85000',
           padding: 'clamp(120px, 18vh, 160px) 6vw 72px',
         }}
       >
-        <div
-          aria-hidden="true"
-          style={{
-            position: 'absolute',
-            bottom: 0,
-            right: '6vw',
-            fontFamily: "'Playfair Display', serif",
-            fontSize: 220,
-            color: 'rgba(255,255,255,0.06)',
-            pointerEvents: 'none',
-            lineHeight: 1,
-            userSelect: 'none',
-          }}
-        >
-          08
-        </div>
-
         <div
           style={{
             maxWidth: 1080,
@@ -234,9 +113,7 @@ function Menu({ onAddToCart }) {
         >
           <div style={{ minWidth: 280 }}>
             <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, ease: [0.4, 0, 0.2, 1] }}
+              initial={false}
               style={{
                 color: 'white',
                 fontFamily: "'Playfair Display', serif",
@@ -251,9 +128,7 @@ function Menu({ onAddToCart }) {
               What We Serve
             </motion.div>
             <motion.h1
-              initial={{ opacity: 0, y: 36 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.75, ease: [0.4, 0, 0.2, 1], delay: 0.08 }}
+              initial={false}
               style={{
                 margin: 0,
                 fontFamily: "'Playfair Display', serif",
@@ -274,7 +149,7 @@ function Menu({ onAddToCart }) {
       </section>
 
       <div style={{
-        background: 'linear-gradient(160deg, #1A0E00 0%, #2C1800 60%, #0D0700 100%)',
+        background: 'var(--dark)',
         padding: 'clamp(40px, 6vw, 80px) clamp(16px, 5vw, 6vw) clamp(60px, 8vw, 100px)',
         display: 'flex',
         flexDirection: 'column',
@@ -346,11 +221,11 @@ function Menu({ onAddToCart }) {
             <motion.div
               key={cardIndex}
               custom={direction}
-              initial={{
+              initial={browsed ? {
                 opacity: 0,
                 x: direction > 0 ? 80 : -80,
                 scale: 0.96,
-              }}
+              } : false}
               animate={{
                 opacity: 1,
                 x: 0,
@@ -361,7 +236,7 @@ function Menu({ onAddToCart }) {
                 x: direction > 0 ? -80 : 80,
                 scale: 0.96,
               }}
-              transition={{ duration: 0.38, ease: [0.4, 0, 0.2, 1] }}
+              transition={QUICK}
               drag="x"
               dragConstraints={{ left: 0, right: 0 }}
               dragElastic={0.18}
@@ -405,9 +280,12 @@ function Menu({ onAddToCart }) {
                 background: allPages[cardIndex].item.bg,
               }}>
                 {allPages[cardIndex].item.image ? (
-                  <img
-                    src={allPages[cardIndex].item.image.src}
+                  <ResponsiveImage
+                    image={allPages[cardIndex].item.image}
+                    sizes="min(88vw, 700px)"
+                    priority={cardIndex === 0}
                     alt={allPages[cardIndex].item.name}
+                    draggable={false}
                     style={{
                       width: '100%',
                       height: '100%',
@@ -586,12 +464,14 @@ function Menu({ onAddToCart }) {
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                         <div style={{ display: 'flex', gap: '8px' }}>
                           {[
-                            { label: '250ml', size: 250, price: allPages[cardIndex].item.price350 },
-                            { label: '500ml', size: 500, price: allPages[cardIndex].item.price500 },
+                            { label: '250 ml', size: 250, price: allPages[cardIndex].item.price350 },
+                            { label: '500 ml', size: 500, price: allPages[cardIndex].item.price500 },
                           ].map(opt => (
                             <motion.button
                               key={opt.size}
-                              whileTap={{ scale: 0.95 }}
+                              type="button"
+                              aria-pressed={selectedSize === opt.size}
+                              whileTap={{ scale: 0.97 }}
                               onClick={() => setSelectedSize(opt.size)}
                               style={{
                                 padding: 'clamp(6px, 1vw, 10px) clamp(14px, 2vw, 20px)',
@@ -667,15 +547,15 @@ function Menu({ onAddToCart }) {
 
                   {/* Add to Order button */}
                   <motion.button
-                    whileHover={{ scale: 1.04 }}
-                    whileTap={{ scale: 0.94 }}
+                    type="button"
+                    whileTap={{ scale: 0.97 }}
                     onClick={() => {
                       const item = allPages[cardIndex].item
                       const price = item.price350 && item.price500
                         ? (selectedSize === 500 ? item.price500 : item.price350)
                         : item.price350 || item.price || 0
                       const label = item.price350 && item.price500
-                        ? `${item.name} (${selectedSize}ml)`
+                        ? `${item.name} (${selectedSize} ml)`
                         : item.name
                       onAddToCart(label, price)
                       showToast(item.name)
@@ -715,13 +595,6 @@ function Menu({ onAddToCart }) {
                 alignItems: 'center',
                 zIndex: 1,
               }}>
-                <span style={{
-                  fontFamily: "'Bebas Neue', sans-serif",
-                  fontSize: 'clamp(12px, 1.5vw, 15px)',
-                  color: 'rgba(26,14,0,0.18)',
-                }}>
-                  0{cardIndex + 1}
-                </span>
                 <div style={{
                   width: 'clamp(28px, 5vw, 48px)',
                   height: '1px',
@@ -745,7 +618,7 @@ function Menu({ onAddToCart }) {
         <AnimatePresence>
           {showSwipeHint && (
             <motion.div
-              initial={{ opacity: 0, y: 8 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
               style={{
@@ -777,7 +650,9 @@ function Menu({ onAddToCart }) {
         }}>
 
           <motion.button
-            whileTap={{ scale: 0.9 }}
+            type="button"
+            aria-label="Previous item"
+            whileTap={{ scale: 0.97 }}
             disabled={cardIndex === 0}
             onClick={() => {
               if (cardIndex === 0) return
@@ -805,32 +680,51 @@ function Menu({ onAddToCart }) {
             <IoChevronBack size={20} />
           </motion.button>
 
-          <div style={{ display: 'flex', gap: 'clamp(5px, 1vw, 8px)', alignItems: 'center' }}>
-            {allPages.map((_, i) => (
-              <motion.div
-                key={i}
+          <div style={{ display: 'flex', gap: 0, alignItems: 'center' }}>
+            {allPages.map((page, i) => (
+              <button
+                key={page.item.id}
+                type="button"
+                aria-label={page.item.name}
+                aria-current={i === cardIndex ? 'true' : undefined}
+                onClick={() => {
+                  setDirection(i > cardIndex ? 1 : -1)
+                  setCardIndex(i)
+                }}
+                style={{
+                  minWidth: 24,
+                  height: 24,
+                  padding: 0,
+                  border: 'none',
+                  background: 'transparent',
+                  display: 'grid',
+                  placeItems: 'center',
+                  cursor: 'pointer',
+                }}
+              >
+              <motion.span
+                aria-hidden="true"
                 animate={{
                   width: i === cardIndex ? 'clamp(20px, 3vw, 32px)' : 'clamp(5px, 1vw, 8px)',
                   background: i === cardIndex
                     ? '#FFD93D'
                     : 'rgba(255,255,255,0.25)',
                 }}
-                transition={{ duration: 0.3 }}
-                onClick={() => {
-                  setDirection(i > cardIndex ? 1 : -1)
-                  setCardIndex(i)
-                }}
+                transition={QUICK}
                 style={{
+                  display: 'block',
                   height: 'clamp(5px, 1vw, 8px)',
                   borderRadius: '4px',
-                  cursor: 'pointer',
                 }}
               />
+              </button>
             ))}
           </div>
 
           <motion.button
-            whileTap={{ scale: 0.9 }}
+            type="button"
+            aria-label="Next item"
+            whileTap={{ scale: 0.97 }}
             disabled={cardIndex === totalCards - 1}
             onClick={() => {
               if (cardIndex === totalCards - 1) return
@@ -1004,7 +898,7 @@ function Menu({ onAddToCart }) {
               lineHeight: 1.6,
             }}
           >
-            Call 0247103037 — or order via Snapchat: ella.xion / joihr2020
+            Call 024 710 3037, or order on Snapchat: ella.xion / joihr2020
           </p>
 
           <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
@@ -1013,8 +907,7 @@ function Menu({ onAddToCart }) {
               onClick={() => {
                 window.location.href = 'tel:0247103037'
               }}
-              whileHover={{ y: -3, scale: 1.03 }}
-              whileTap={{ scale: 0.98 }}
+              whileTap={{ scale: 0.97 }}
               style={{
                 border: 'none',
                 cursor: 'pointer',
@@ -1035,7 +928,6 @@ function Menu({ onAddToCart }) {
             <motion.button
               type="button"
               onClick={openWhatsApp}
-              whileHover={{ y: -3, scale: 1.03, backgroundColor: 'var(--dark)' }}
               whileTap={{ scale: 0.97 }}
               style={{
                 border: 'none',

@@ -1,22 +1,16 @@
 import { motion } from 'framer-motion'
 import { IoCallOutline, IoRestaurantOutline } from 'react-icons/io5'
 
-import OptimizedPicture from '../components/OptimizedPicture.jsx'
+import ResponsiveImage from '../components/ResponsiveImage.jsx'
 import useMediaQuery from '../hooks/useMediaQuery.js'
-import { aboutImages, menuImages } from '../assets/imageSources.js'
+import { aboutImages, menuImages } from '../imageSources.js'
 
-const revealProps = (delay = 0) => ({
-  initial: { opacity: 0, y: 48 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: '-80px' },
-  transition: { duration: 0.7, delay },
-})
+import { reveal } from '../hooks/useReveal.js'
 
 const stats = [
-  { value: '5+', label: 'Juice Flavours' },
+  { value: '4', label: 'Drinks on the menu' },
   { value: '100%', label: 'Natural Ingredients' },
-  { value: '2', label: 'Campus Locations (coming soon)' },
-  { value: '★★★★★', label: 'Student Rating' },
+  // TODO(owner): a rating, locations or other numbers only once they are real.
 ]
 
 const values = [
@@ -45,7 +39,7 @@ export default function About() {
   const isSmUp = useMediaQuery('(min-width: 560px)')
 
   const originColumns = isLgUp ? '1.1fr 0.9fr' : '1fr'
-  const statsColumns = isLgUp ? 'repeat(4, 1fr)' : isSmUp ? 'repeat(2, 1fr)' : '1fr'
+  const statsColumns = isSmUp ? `repeat(${stats.length}, 1fr)` : '1fr'
   const valueColumns = isLgUp ? 'repeat(3, 1fr)' : '1fr'
 
   return (
@@ -55,14 +49,13 @@ export default function About() {
         style={{
           position: 'relative',
           overflow: 'hidden',
-          background: 'linear-gradient(135deg, #E06500 0%, #C07000 100%)',
+          background: '#B85000',
           padding: 'clamp(120px, 18vh, 160px) 6vw 80px',
         }}
       >
         <div style={{ maxWidth: 1080, margin: '0 auto', position: 'relative', zIndex: 1 }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
             <motion.div
-              {...revealProps(0)}
               style={{
                 color: 'white',
                 opacity: 0.9,
@@ -77,7 +70,6 @@ export default function About() {
             </motion.div>
 
             <motion.h1
-              {...revealProps(0.1)}
               style={{
                 margin: 0,
                 fontFamily: "'Sketchino', 'Cabin Sketch', cursive",
@@ -93,7 +85,6 @@ export default function About() {
             </motion.h1>
 
             <motion.p
-              {...revealProps(0.2)}
               style={{
                 margin: 0,
                 maxWidth: 520,
@@ -137,9 +128,7 @@ export default function About() {
             ].map((c) => (
               <motion.div
                 key={`about-hero-circle-${c.right}-${c.top ?? c.bottom}`}
-                initial={{ opacity: 0, y: 18, scale: 0.96 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                transition={{ duration: 0.7, delay: c.delay, ease: [0.4, 0, 0.2, 1] }}
+                initial={false}
                 style={{
                   position: 'absolute',
                   top: c.top,
@@ -154,13 +143,11 @@ export default function About() {
                   boxShadow: '0 24px 72px rgba(0,0,0,0.22)',
                 }}
               >
-                <OptimizedPicture
+                <ResponsiveImage
                   showSkeleton
                   skeletonStyle={{ borderRadius: '50%' }}
-                  avifSrcSet={c.image.avifSrcSet}
-                  webpSrcSet={c.image.webpSrcSet}
+                  image={c.image}
                   sizes="220px"
-                  src={c.image.src}
                   alt=""
                   draggable={false}
                   loading="lazy"
@@ -198,7 +185,6 @@ export default function About() {
         >
           <div>
             <motion.div
-              {...revealProps(0)}
               style={{
                 color: 'var(--orange)',
                 fontFamily: "'Syne', sans-serif",
@@ -213,7 +199,6 @@ export default function About() {
             </motion.div>
 
             <motion.h2
-              {...revealProps(0.1)}
               style={{
                 margin: 0,
                 fontFamily: "'Sketchino', 'Cabin Sketch', cursive",
@@ -229,7 +214,6 @@ export default function About() {
             </motion.h2>
 
             <motion.p
-              {...revealProps(0.2)}
               style={{
                 margin: '18px 0 0',
                 fontFamily: "'DM Sans', sans-serif",
@@ -242,7 +226,6 @@ export default function About() {
 
             </motion.p>
             <motion.p
-              {...revealProps(0.3)}
               style={{
                 margin: '16px 0 0',
                 fontFamily: "'DM Sans', sans-serif",
@@ -255,7 +238,6 @@ export default function About() {
 
             </motion.p>
             <motion.p
-              {...revealProps(0.4)}
               style={{
                 margin: '16px 0 0',
                 fontFamily: "'DM Sans', sans-serif",
@@ -271,7 +253,6 @@ export default function About() {
 
           <div style={{ position: 'relative', justifySelf: isLgUp ? 'end' : 'start', width: '100%' }}>
             <motion.div
-              {...revealProps(0.15)}
               style={{
                 position: 'relative',
                 borderRadius: 24,
@@ -279,7 +260,7 @@ export default function About() {
                 aspectRatio: isLgUp ? undefined : '4 / 5',
                 height: isLgUp ? '100%' : undefined,
                 minHeight: isLgUp ? 0 : undefined,
-                background: 'linear-gradient(135deg, var(--orange) 0%, var(--orange-deep) 100%)',
+                background: 'var(--orange-deep)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -287,13 +268,11 @@ export default function About() {
                 marginLeft: isLgUp ? 'auto' : 0,
               }}
             >
-              <OptimizedPicture
+              <ResponsiveImage
                 showSkeleton
                 skeletonStyle={{ borderRadius: 24 }}
-                avifSrcSet={aboutImages.howItStarted.avifSrcSet}
-                webpSrcSet={aboutImages.howItStarted.webpSrcSet}
+                image={aboutImages.howItStarted}
                 sizes="(min-width: 900px) 420px, 86vw"
-                src={aboutImages.howItStarted.src}
                 alt="How it started"
                 draggable={false}
                 loading="lazy"
@@ -312,15 +291,6 @@ export default function About() {
                   transform: 'scale(1.03)',
                   userSelect: 'none',
                   WebkitUserDrag: 'none',
-                }}
-              />
-              <div
-                aria-hidden="true"
-                style={{
-                  position: 'absolute',
-                  inset: 0,
-                  background:
-                    'radial-gradient(circle at 30% 20%, rgba(255,217,61,0.25) 0%, rgba(255,217,61,0) 65%)',
                 }}
               />
               <div
@@ -345,7 +315,7 @@ export default function About() {
         <div style={{ maxWidth: 1080, margin: '0 auto' }}>
           <div style={{ display: 'grid', gridTemplateColumns: statsColumns, gap: 24 }}>
             {stats.map((stat, index) => (
-              <motion.div key={stat.label} {...revealProps(index * 0.1)}>
+              <motion.div key={stat.label}>
                 <motion.div
                   initial="rest"
                   animate="rest"
@@ -402,7 +372,6 @@ export default function About() {
         <div style={{ maxWidth: 1080, margin: '0 auto' }}>
           <div style={{ textAlign: 'center', marginBottom: 44 }}>
             <motion.div
-              {...revealProps(0)}
               style={{
                 fontFamily: "'Inter', sans-serif",
                 fontWeight: 700,
@@ -415,7 +384,6 @@ export default function About() {
               Our Values
             </motion.div>
             <motion.div
-              {...revealProps(0.1)}
               style={{
                 marginTop: 12,
                 fontFamily: "'Sketchino', 'Cabin Sketch', cursive",
@@ -434,8 +402,7 @@ export default function About() {
             {values.map((value, index) => (
               <motion.div
                 key={value.title}
-                {...revealProps(index * 0.1)}
-                whileHover={{ y: -8, boxShadow: '0 20px 60px rgba(240,117,0,0.15)' }}
+                {...reveal(index)}
                 style={{
                   background: 'white',
                   borderRadius: 28,
@@ -491,7 +458,6 @@ export default function About() {
 
         <div style={{ maxWidth: 1080, margin: '0 auto', textAlign: 'center', position: 'relative', zIndex: 1 }}>
           <motion.div
-            {...revealProps(0)}
             style={{
               fontFamily: "'Sketchino', 'Cabin Sketch', cursive",
               fontWeight: 700,
@@ -504,7 +470,6 @@ export default function About() {
             The Team Behind the Taste
           </motion.div>
           <motion.p
-            {...revealProps(0.1)}
             style={{
               margin: '16px auto 0',
               maxWidth: 760,
@@ -519,13 +484,11 @@ export default function About() {
 
           <div style={{ marginTop: 26, display: 'flex', justifyContent: 'center', gap: 12, flexWrap: 'wrap' }}>
             {[
-              { phone: '0247103037', delay: 0.2 },
+              { phone: '0247103037', label: '024 710 3037', delay: 0.2 },
             ].map((pill) => (
               <motion.button
                 key={pill.phone}
                 type="button"
-                {...revealProps(pill.delay)}
-                whileHover={{ y: -3, scale: 1.03 }}
                 whileTap={{ scale: 0.97 }}
                 onClick={() => {
                   window.location.href = `tel:${pill.phone}`
@@ -563,7 +526,7 @@ export default function About() {
                 >
                   <IoCallOutline size={18} />
                 </span>
-                {pill.phone}
+                {pill.label}
               </motion.button>
             ))}
           </div>
