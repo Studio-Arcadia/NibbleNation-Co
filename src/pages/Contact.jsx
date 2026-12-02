@@ -14,12 +14,7 @@ import {
 
 import useMediaQuery from '../hooks/useMediaQuery.js'
 
-const revealProps = (delay = 0) => ({
-  initial: { opacity: 0, y: 48 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: '-80px' },
-  transition: { duration: 0.7, delay },
-})
+import { SITE } from '../content/site.js'
 
 export default function Contact() {
   const isLgUp = useMediaQuery('(min-width: 900px)')
@@ -68,7 +63,7 @@ export default function Contact() {
 
   const openWhatsApp = () => {
     const message = encodeURIComponent("Hi Nibble Nation! I'd like to place an order.")
-    window.open(`https://wa.me/233247103037?text=${message}`, '_blank', 'noopener,noreferrer')
+    window.open(`${SITE.whatsapp}?text=${message}`, '_blank', 'noopener,noreferrer')
   }
 
   const resetForm = () => {
@@ -86,6 +81,17 @@ export default function Contact() {
       await submitControls.start({ x: [0, -8, 8, -8, 8, 0], transition: { duration: 0.4 } })
       return
     }
+    const lines = [
+      "Hi Nibble Nation! I'd like to place an order.",
+      '',
+      `Your Name: ${name.trim()}`,
+      `Phone / Snapchat: ${handle.trim()}`,
+      room.trim() && `Room & Block: ${room.trim()}`,
+      `What are you ordering?: ${order}`,
+      notes.trim() && `Message / Special Notes: ${notes.trim()}`,
+    ].filter((line) => line !== false && line !== '')
+    lines.splice(1, 0, '')
+    window.open(`${SITE.whatsapp}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener,noreferrer')
     setSubmitted(true)
   }
 
@@ -103,7 +109,6 @@ export default function Contact() {
         <div style={{ maxWidth: 1080, margin: '0 auto', position: 'relative', zIndex: 1 }}>
           <div style={{ width: showHeroDecor ? '55%' : '100%' }}>
             <motion.div
-              {...revealProps(0)}
               style={{
                 color: 'var(--orange)',
                 fontSize: 11,
@@ -118,7 +123,6 @@ export default function Contact() {
             </motion.div>
 
             <motion.h1
-              {...revealProps(0.1)}
               style={{
                 margin: 0,
                 fontFamily: "'Bebas Neue', sans-serif",
@@ -134,7 +138,6 @@ export default function Contact() {
             </motion.h1>
 
             <motion.p
-              {...revealProps(0.2)}
               style={{
                 margin: '18px 0 0',
                 maxWidth: 440,
@@ -167,9 +170,7 @@ export default function Contact() {
             </div>
 
             <motion.div
-              initial={{ x: 40, opacity: 0 }}
-              animate={{ x: 0, opacity: 1 }}
-              transition={{ duration: 0.7, delay: 0.4 }}
+              initial={false}
               style={{
                 position: 'absolute',
                 top: '30%',
@@ -190,9 +191,7 @@ export default function Contact() {
             </motion.div>
 
             <motion.div
-              initial={{ x: 40, opacity: 0 }}
-              animate={{ x: 0, opacity: 1 }}
-              transition={{ duration: 0.7, delay: 0.6 }}
+              initial={false}
               style={{
                 position: 'absolute',
                 top: '55%',
@@ -230,7 +229,6 @@ export default function Contact() {
           {/* LEFT — Contact info */}
           <div>
             <motion.div
-              {...revealProps(0)}
               style={{
                 fontFamily: "'Syne', sans-serif",
                 fontWeight: 700,
@@ -241,7 +239,6 @@ export default function Contact() {
               Find Us Anytime
             </motion.div>
             <motion.p
-              {...revealProps(0.1)}
               style={{
                 margin: '10px 0 36px',
                 fontFamily: "'DM Sans', sans-serif",
@@ -257,10 +254,6 @@ export default function Contact() {
               {infoItems.map((item, index) => (
                 <motion.div
                   key={item.label}
-                  initial={{ x: -20, opacity: 0 }}
-                  whileInView={{ x: 0, opacity: 1 }}
-                  viewport={{ once: true, margin: '-80px' }}
-                  transition={{ duration: 0.7, delay: index * 0.1 }}
                   style={{ display: 'flex', alignItems: 'flex-start', gap: 16 }}
                 >
                   <div
@@ -310,7 +303,6 @@ export default function Contact() {
             </div>
 
             <motion.div
-              {...revealProps(0.2)}
               style={{
                 borderRadius: 20,
                 padding: 28,
@@ -343,7 +335,6 @@ export default function Contact() {
               <motion.button
                 type="button"
                 onClick={openWhatsApp}
-                whileHover={{ scale: 1.03 }}
                 whileTap={{ scale: 0.97 }}
                 style={{
                   width: '100%',
@@ -371,7 +362,6 @@ export default function Contact() {
           {/* RIGHT — Contact form */}
           <div>
             <motion.div
-              {...revealProps(0)}
               style={{
                 fontFamily: "'Syne', sans-serif",
                 fontWeight: 700,
@@ -385,7 +375,6 @@ export default function Contact() {
 
             {submitted ? (
               <motion.div
-                {...revealProps(0.1)}
                 style={{
                   background: 'white',
                   borderRadius: 24,
@@ -421,7 +410,6 @@ export default function Contact() {
                 <motion.button
                   type="button"
                   onClick={resetForm}
-                  whileHover={{ scale: 1.03 }}
                   whileTap={{ scale: 0.97 }}
                   style={{
                     marginTop: 22,
@@ -447,7 +435,6 @@ export default function Contact() {
               </motion.div>
             ) : (
               <motion.form
-                {...revealProps(0.1)}
                 onSubmit={onSubmit}
                 style={{ display: 'flex', flexDirection: 'column', gap: 18 }}
               >
@@ -587,11 +574,10 @@ export default function Contact() {
                   />
                 </div>
 
-                <motion.div {...revealProps(0.15)} style={{ marginTop: 8 }}>
+                <motion.div style={{ marginTop: 8 }}>
                   <motion.button
                     type="submit"
                     animate={submitControls}
-                    whileHover={{ scale: 1.03 }}
                     whileTap={{ scale: 0.97 }}
                     style={{
                       width: '100%',
@@ -635,7 +621,6 @@ export default function Contact() {
         >
           <div style={{ flex: '1 1 280px', minWidth: 280 }}>
             <motion.div
-              {...revealProps(0)}
               style={{
                 color: 'var(--orange)',
                 fontFamily: "'Syne', sans-serif",
@@ -649,7 +634,6 @@ export default function Contact() {
               Where to Find Us
             </motion.div>
             <motion.div
-              {...revealProps(0.1)}
               style={{
                 fontFamily: "'Bebas Neue', sans-serif",
                 fontSize: 52,
@@ -663,7 +647,6 @@ export default function Contact() {
               University of Ghana
             </motion.div>
             <motion.p
-              {...revealProps(0.2)}
               style={{
                 margin: '16px 0 0',
                 fontFamily: "'DM Sans', sans-serif",
@@ -678,7 +661,6 @@ export default function Contact() {
             </motion.p>
 
             <motion.div
-              {...revealProps(0.3)}
               style={{ marginTop: 28, display: 'flex', gap: 12, flexWrap: 'wrap' }}
             >
               {[
@@ -711,7 +693,6 @@ export default function Contact() {
 
           <div style={{ flex: '1 1 280px', minWidth: 280 }}>
             <motion.div
-              {...revealProps(0.15)}
               style={{
                 borderRadius: 24,
                 overflow: 'hidden',

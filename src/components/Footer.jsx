@@ -2,6 +2,8 @@ import { motion } from 'framer-motion'
 import { IoCallOutline, IoLogoInstagram, IoLogoSnapchat } from 'react-icons/io5'
 import { NavLink } from 'react-router-dom'
 
+import { SITE } from '../content/site.js'
+
 const navLinks = [
   { to: '/', label: 'Home', end: true },
   { to: '/about', label: 'About Us' },
@@ -21,12 +23,7 @@ export default function Footer() {
   return (
     <footer className="nn-footer">
       <div className="nn-footer-container">
-        <motion.div
-          initial={{ opacity: 0, y: 32 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-        >
+        <div>
           <div className="nn-footer-grid">
             <div className="nn-footer-brand">
               <NavLink to="/" end className="nn-footer-logo">
@@ -59,7 +56,7 @@ export default function Footer() {
                   className="nn-footer-iconBtn"
                   aria-label="Snapchat"
                   onClick={openSnapchat}
-                  whileTap={{ scale: 0.96 }}
+                  whileTap={{ scale: 0.97 }}
                 >
                   <IoLogoSnapchat size={18} />
                 </motion.button>
@@ -68,7 +65,7 @@ export default function Footer() {
                   className="nn-footer-iconBtn"
                   aria-label="Call"
                   onClick={callPhone}
-                  whileTap={{ scale: 0.96 }}
+                  whileTap={{ scale: 0.97 }}
                 >
                   <IoCallOutline size={18} />
                 </motion.button>
@@ -77,7 +74,7 @@ export default function Footer() {
                   className="nn-footer-iconBtn"
                   aria-label="Instagram"
                   onClick={openInstagram}
-                  whileTap={{ scale: 0.96 }}
+                  whileTap={{ scale: 0.97 }}
                 >
                   <IoLogoInstagram size={18} />
                 </motion.button>
@@ -112,12 +109,14 @@ export default function Footer() {
               </div>
             </div>
           </div>
-        </motion.div>
+        </div>
 
         <div className="nn-footer-bottom">
           <div className="nn-footer-bottomText">© 2026 Nibble Nation. All rights reserved.</div>
           <div className="nn-footer-bottomRight">
-            <span>Developed by Arcadia</span>
+            <a className="nn-footer-credit" href={SITE.builtBy.url} target="_blank" rel="noopener">
+              Developed by Arcadia
+            </a>
           </div>
         </div>
       </div>

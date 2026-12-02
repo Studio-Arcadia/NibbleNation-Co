@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 
 const srcSet = (image, ext) => image.widths.map((w) => `${image.src}-${w}.${ext} ${w}w`).join(', ')
 
@@ -30,6 +30,12 @@ export default function ResponsiveImage({
   ...imgProps
 }) {
   const [loaded, setLoaded] = useState(!showSkeleton)
+  const imgRef = useRef(null)
+
+  // A prerendered image can finish loading before React hydrates and misses onLoad: check once.
+  useEffect(() => {
+    if (imgRef.current?.complete) setLoaded(true)
+  }, [])
 
   const handleLoad = useCallback(
     (e) => {
@@ -58,6 +64,7 @@ export default function ResponsiveImage({
         <source type="image/avif" srcSet={srcSet(image, 'avif')} sizes={sizes} />
         <source type="image/webp" srcSet={srcSet(image, 'webp')} sizes={sizes} />
         <Img
+          ref={imgRef}
           src={imageUrl(image, image.widths[Math.min(1, image.widths.length - 1)])}
           alt={alt}
           width={image.width}

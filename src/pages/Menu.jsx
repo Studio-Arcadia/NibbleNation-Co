@@ -5,6 +5,10 @@ import { useIsMobile } from '../hooks/useMediaQuery.js'
 
 import ResponsiveImage from '../components/ResponsiveImage.jsx'
 import { menuData } from '../content/menu.js'
+import { SITE } from '../content/site.js'
+
+/** Strong ease-out; UI motion stays under 300 ms. */
+const QUICK = { duration: 0.24, ease: [0.23, 1, 0.32, 1] }
 
 
 const allPages = menuData.map(item => ({
@@ -46,11 +50,15 @@ function Menu({ onAddToCart }) {
 
   const openWhatsApp = useCallback(() => {
     const message = encodeURIComponent("Hi Nibble Nation! I'd like to place an order.")
-    window.open(`https://wa.me/233247103037?text=${message}`, '_blank', 'noopener,noreferrer')
+    window.open(`${SITE.whatsapp}?text=${message}`, '_blank', 'noopener,noreferrer')
   }, [])
 
   const isMobile = useIsMobile()
   const [cardIndex, setCardIndex] = useState(0)
+  const [browsed, setBrowsed] = useState(false)
+  useEffect(() => {
+    if (cardIndex !== 0) setBrowsed(true)
+  }, [cardIndex])
   const [selectedSize, setSelectedSize] = useState(250)
   const [showSwipeHint, setSwipeHint] = useState(true)
 
@@ -122,9 +130,7 @@ function Menu({ onAddToCart }) {
         >
           <div style={{ minWidth: 280 }}>
             <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, ease: [0.4, 0, 0.2, 1] }}
+              initial={false}
               style={{
                 color: 'white',
                 fontFamily: "'Playfair Display', serif",
@@ -139,9 +145,7 @@ function Menu({ onAddToCart }) {
               What We Serve
             </motion.div>
             <motion.h1
-              initial={{ opacity: 0, y: 36 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.75, ease: [0.4, 0, 0.2, 1], delay: 0.08 }}
+              initial={false}
               style={{
                 margin: 0,
                 fontFamily: "'Playfair Display', serif",
@@ -234,11 +238,11 @@ function Menu({ onAddToCart }) {
             <motion.div
               key={cardIndex}
               custom={direction}
-              initial={{
+              initial={browsed ? {
                 opacity: 0,
                 x: direction > 0 ? 80 : -80,
                 scale: 0.96,
-              }}
+              } : false}
               animate={{
                 opacity: 1,
                 x: 0,
@@ -249,7 +253,7 @@ function Menu({ onAddToCart }) {
                 x: direction > 0 ? -80 : 80,
                 scale: 0.96,
               }}
-              transition={{ duration: 0.38, ease: [0.4, 0, 0.2, 1] }}
+              transition={QUICK}
               drag="x"
               dragConstraints={{ left: 0, right: 0 }}
               dragElastic={0.18}
@@ -482,7 +486,9 @@ function Menu({ onAddToCart }) {
                           ].map(opt => (
                             <motion.button
                               key={opt.size}
-                              whileTap={{ scale: 0.95 }}
+                              type="button"
+                              aria-pressed={selectedSize === opt.size}
+                              whileTap={{ scale: 0.97 }}
                               onClick={() => setSelectedSize(opt.size)}
                               style={{
                                 padding: 'clamp(6px, 1vw, 10px) clamp(14px, 2vw, 20px)',
@@ -558,8 +564,8 @@ function Menu({ onAddToCart }) {
 
                   {/* Add to Order button */}
                   <motion.button
-                    whileHover={{ scale: 1.04 }}
-                    whileTap={{ scale: 0.94 }}
+                    type="button"
+                    whileTap={{ scale: 0.97 }}
                     onClick={() => {
                       const item = allPages[cardIndex].item
                       const price = item.price350 && item.price500
@@ -636,7 +642,7 @@ function Menu({ onAddToCart }) {
         <AnimatePresence>
           {showSwipeHint && (
             <motion.div
-              initial={{ opacity: 0, y: 8 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
               style={{
@@ -668,7 +674,9 @@ function Menu({ onAddToCart }) {
         }}>
 
           <motion.button
-            whileTap={{ scale: 0.9 }}
+            type="button"
+            aria-label="Previous item"
+            whileTap={{ scale: 0.97 }}
             disabled={cardIndex === 0}
             onClick={() => {
               if (cardIndex === 0) return
@@ -696,32 +704,51 @@ function Menu({ onAddToCart }) {
             <IoChevronBack size={20} />
           </motion.button>
 
-          <div style={{ display: 'flex', gap: 'clamp(5px, 1vw, 8px)', alignItems: 'center' }}>
-            {allPages.map((_, i) => (
-              <motion.div
-                key={i}
+          <div style={{ display: 'flex', gap: 0, alignItems: 'center' }}>
+            {allPages.map((page, i) => (
+              <button
+                key={page.item.id}
+                type="button"
+                aria-label={page.item.name}
+                aria-current={i === cardIndex ? 'true' : undefined}
+                onClick={() => {
+                  setDirection(i > cardIndex ? 1 : -1)
+                  setCardIndex(i)
+                }}
+                style={{
+                  minWidth: 24,
+                  height: 24,
+                  padding: 0,
+                  border: 'none',
+                  background: 'transparent',
+                  display: 'grid',
+                  placeItems: 'center',
+                  cursor: 'pointer',
+                }}
+              >
+              <motion.span
+                aria-hidden="true"
                 animate={{
                   width: i === cardIndex ? 'clamp(20px, 3vw, 32px)' : 'clamp(5px, 1vw, 8px)',
                   background: i === cardIndex
                     ? '#FFD93D'
                     : 'rgba(255,255,255,0.25)',
                 }}
-                transition={{ duration: 0.3 }}
-                onClick={() => {
-                  setDirection(i > cardIndex ? 1 : -1)
-                  setCardIndex(i)
-                }}
+                transition={QUICK}
                 style={{
+                  display: 'block',
                   height: 'clamp(5px, 1vw, 8px)',
                   borderRadius: '4px',
-                  cursor: 'pointer',
                 }}
               />
+              </button>
             ))}
           </div>
 
           <motion.button
-            whileTap={{ scale: 0.9 }}
+            type="button"
+            aria-label="Next item"
+            whileTap={{ scale: 0.97 }}
             disabled={cardIndex === totalCards - 1}
             onClick={() => {
               if (cardIndex === totalCards - 1) return
@@ -904,8 +931,7 @@ function Menu({ onAddToCart }) {
               onClick={() => {
                 window.location.href = 'tel:0247103037'
               }}
-              whileHover={{ y: -3, scale: 1.03 }}
-              whileTap={{ scale: 0.98 }}
+              whileTap={{ scale: 0.97 }}
               style={{
                 border: 'none',
                 cursor: 'pointer',
@@ -926,7 +952,6 @@ function Menu({ onAddToCart }) {
             <motion.button
               type="button"
               onClick={openWhatsApp}
-              whileHover={{ y: -3, scale: 1.03, backgroundColor: 'var(--dark)' }}
               whileTap={{ scale: 0.97 }}
               style={{
                 border: 'none',

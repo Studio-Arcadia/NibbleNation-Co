@@ -15,11 +15,32 @@ body { font-family: 'DM Sans', sans-serif; background: #FFF8EE; color: #1A0E00; 
   --white: #FFFFFF;
   --text-muted: #7A5C3A;
   --border: rgba(240,117,0,0.2);
+  /* Strong ease-out for UI motion (enter, hover, press). */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
+/*
+ * Scroll entrances ([data-reveal], see src/hooks/useReveal.js). Content is visible by default, with or
+ * without JavaScript; an element below the fold plays a short rise once, just before it scrolls in.
+ * Anything jumped past stays visible. Reduced motion: never animates.
+ */
+@keyframes nn-rise {
+  from { opacity: 0; transform: translateY(16px); }
+}
+
+[data-reveal][data-reveal-state='in'] {
+  animation: nn-rise 280ms var(--ease-out) backwards;
+}
+/* data-reveal="1".."3" staggers siblings by 50 ms each. */
+[data-reveal='1'][data-reveal-state='in'] { animation-delay: 50ms; }
+[data-reveal='2'][data-reveal-state='in'] { animation-delay: 100ms; }
+[data-reveal='3'][data-reveal-state='in'] { animation-delay: 150ms; }
+
 :where(a, button, input, select, textarea, [tabindex]:not([tabindex="-1"])):focus-visible {
-  outline: 3px solid rgba(240, 117, 0, 0.55);
-  outline-offset: 3px;
+  /* Dark ring with a white halo: visible on cream, white and the orange hero alike. */
+  outline: 3px solid var(--dark);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px #fff;
 }
 
 .nn-skipLink {
@@ -535,7 +556,7 @@ body { font-family: 'DM Sans', sans-serif; background: #FFF8EE; color: #1A0E00; 
   margin: 0;
   font-family: 'DM Sans', sans-serif;
   font-size: 14px;
-  color: rgba(255,255,255,0.4);
+  color: rgba(255,255,255,0.72);
   line-height: 1.75;
   max-width: 280px;
 }
@@ -587,7 +608,7 @@ body { font-family: 'DM Sans', sans-serif; background: #FFF8EE; color: #1A0E00; 
 .nn-footer-link {
   font-family: 'DM Sans', sans-serif;
   font-size: 14px;
-  color: rgba(255,255,255,0.45);
+  color: rgba(255,255,255,0.72);
   text-decoration: none;
   transition: color 0.2s ease;
 }
@@ -609,7 +630,7 @@ body { font-family: 'DM Sans', sans-serif; background: #FFF8EE; color: #1A0E00; 
 .nn-footer-bottomText {
   font-family: 'DM Sans', sans-serif;
   font-size: 13px;
-  color: rgba(255,255,255,0.3);
+  color: rgba(255,255,255,0.62);
 }
 
 .nn-footer-bottomRight {
@@ -618,7 +639,7 @@ body { font-family: 'DM Sans', sans-serif; background: #FFF8EE; color: #1A0E00; 
   flex-wrap: wrap;
   font-family: 'DM Sans', sans-serif;
   font-size: 13px;
-  color: rgba(255,255,255,0.3);
+  color: rgba(255,255,255,0.62);
 }
 
 .nn-footer-pill {
@@ -666,4 +687,38 @@ body { font-family: 'DM Sans', sans-serif; background: #FFF8EE; color: #1A0E00; 
   .nn-footerBrandName {
     font-size: 26px;
   }
+}
+
+/* Quiet hover layer (pointer devices only) and the standard press, transform-only. */
+.nn-press {
+  transition: transform 160ms var(--ease-out);
+}
+.nn-press:active {
+  transform: scale(0.97);
+}
+.nn-nudge {
+  transition: transform 200ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .nn-card {
+    transition: transform 200ms var(--ease-out);
+  }
+  .nn-card:hover {
+    transform: translateY(-4px);
+  }
+  .nn-card:active {
+    transform: translateY(-4px) scale(0.97);
+  }
+  a:hover > div > .nn-nudge {
+    transform: translateX(4px);
+  }
+}
+
+.nn-footer-credit {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.nn-footer-credit:hover {
+  color: var(--orange);
 }
