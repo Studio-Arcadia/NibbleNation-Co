@@ -5,3 +5,11 @@ dist
 *.log
 .env
 .env.*
+
+# Local Claude Code settings
+.claude/settings.local.json
+
+# Design skills: reinstall from skills-lock.json (npx skills add ...). They bring tens of MB of demo assets.
+.claude/skills/
+.taste-skill/
+.impeccable/sketches/
